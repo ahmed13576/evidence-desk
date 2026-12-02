@@ -13,7 +13,7 @@ The user's apple-design, frontend-ui-engineering and emil-design-eng skills info
 4. Test the chosen interaction with realistic long IDs, multiple candidates and missing context before expanding the component system.
 5. Review screenshots and keyboard behavior against this contract. A beautiful initial screen cannot compensate for broken recovery or a misleading status.
 
-No reference study or prototype comparison has been performed in this planning pass.
+Status 2026-12-02: a reference study was performed on a proposed pair and is awaiting owner selection (.planning/phases/00-product-and-interaction-contract/00-DESIGN-REFERENCES.md). No prototype comparison has been performed; the layout choice is provisional (D18).
 
 ## Visual system to implement
 | Layer | Direction | Required constraint |
@@ -116,7 +116,16 @@ Single-letter shortcuts are not used. Text fields never lose typed characters to
 | Comparison handle drag | Occasional | 1:1 with pointer, pointer capture, grab offset kept, extra touches ignored; no easing during drag; release does not commit anything |
 | Revision rail pointer scrub | Occasional | Direct follow; snaps to stored revisions only, no-bounce settle ≤200 ms |
 | Save/validation status | Per action | Static text change; no toast animation |
-Never animated: numbers, warnings, data rows, layout height. `prefers-reduced-motion: reduce` sets all durations to 0 with the same end states. Opaque surfaces are the default for every evidence surface. Translucency on the floating toolbar is added only as progressive enhancement and is removed under `prefers-contrast: more` and, where supported, `prefers-reduced-transparency`. Browser support for that query must be checked against current documentation (MDN or Context7) in the UI phase before relying on it. 2 px focus/selection outlines in all modes.
+| Press feedback on any button/control | Every use | Immediate `:active` response (`scale(0.97)`, 100–160 ms ease-out) on pointer-down; no wait for release. The starter has no `:active` rule (measured), so this is new work |
+| Hover emphasis | Tens/day | Only inside `@media (hover: hover) and (pointer: fine)`; never the only way to reach an action |
+
+**Easing and timing rules (Emil, Apple).** Entering/exiting UI uses ease-out with a custom curve such as `cubic-bezier(0.23, 1, 0.32, 1)`. Never `ease-in` on UI. Never `transition: all`; name properties. Nothing animates from `scale(0)`: start at 0.95 with opacity 0. Routine chrome stays under 300 ms and exit is faster than enter. Rapidly repeated state uses CSS transitions, not keyframes, because keyframes restart from zero. Gesture-driven motion uses a spring that starts from the live on-screen value and carries release velocity (damping 1.0 by default; at most about 0.8 and only after a flick). Never bounce data. A modal keeps `transform-origin: center`; a popover or drawer originates from its trigger and **exits along the path it entered**.
+
+**Reduced motion is gentler, not absent.** Under `prefers-reduced-motion: reduce`, remove slides, springs, scale and parallax. Keep a short opacity cross-fade (about 120–200 ms) where it helps people see that something changed, because both reference skills keep comprehension cues. Selection, focus and status stay static. Never-animated items stay never-animated.
+
+**Opaque by default.** Opaque surfaces are the default for every evidence surface. Translucency is limited to the floating toolbar as progressive enhancement. It is removed under `prefers-contrast: more` and under `prefers-reduced-transparency: reduce`. MDN (checked 2026-12-02) lists that query as Limited availability and Experimental, so it can never be the only fallback. The opaque default is the real fallback. Use 2 px focus and selection outlines in every mode.
+
+**Starter measurements that become targets.** The starter's focus ring is `solid 3px #8b4904` (6.20:1 on the page) and was seen on every control by keyboard. The disabled "Load documented correction" button is white on a 60%-opacity green (3.55:1). Disabled controls are exempt from WCAG text contrast, but the new desk must not rely on a disabled look to say "already applied". Use text.
 
 ### Failure and recovery states every view must render
 Loading (labeled with target), empty, parse error list (navigable), storage unavailable, not saved (draft kept + retry), revision conflict (reload current, keep draft), stale review, outdated handoff, restore rejected (reason, current data untouched), historical view (banner + disabled commit actions, "Return to current"). Each has a fixture or injected failure named in its phase PLAN.

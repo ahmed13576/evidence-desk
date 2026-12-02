@@ -17,3 +17,29 @@ Phase 00 stays a documented product/design preflight. Do not renumber phases or 
 
 ## Maintenance
 The patch touches the vendored registry export, runtime label table, alias manifest and model-runtime set, plus a separate descriptor JSON. Regeneration or upgrade of upstream artifacts can overwrite it: reapply intentionally and rerun regression checks. Do not run the installer to regenerate agents or alter the local Kiro home. Preserve the repository patch and record its revision in Phase 00 evidence.
+
+## Linux sandbox verification and limits (Kiro Web session, 2026-12-02)
+Added by the Phase 00 cloud session. The text above is Codex's and is unchanged. Results and commands: `.planning/phases/00-product-and-interaction-contract/00-VERIFICATION.md`.
+
+**Verified on Linux, Node 24.22.1:** `node test/gsd-kiro-compatibility.cjs` passes after one test-environment correction (below). Fresh-process `init plan-phase` for phases 1–7 exits 0 with no stderr, `agent_runtime: kiro`, empty model fields and no Claude model ID. `GSD_RUNTIME=evidence-unknown-runtime` is still refused. `roadmap.analyze` reports phases 1–7 with no checkbox conflict.
+
+**Test correction.** The delivered test failed on Linux with all 35 agents listed as missing, and also reported phase 0 as found. GSD only reads project agents when `.kiro/gsd-file-manifest.json` exists, else it reads the global `~/.kiro/agents`, which exists on the Windows machine and not in the cloud sandbox. The test now sets `GSD_AGENTS_DIR` to its fixture copy of the project agents. It also leaves `phases/00-*` out of the fixture, because phase 0 is reserved only while no such directory exists. Both changes touch only `test/gsd-kiro-compatibility.cjs`. The Windows result was therefore not exercising project-agent discovery.
+
+**Fragility measured (fresh fixtures).** The "no Claude model IDs" guarantee depends on `.planning/config.json`:
+| Config | researcher / planner / checker model |
+|---|---|
+| shipped (`runtime kiro`, `resolve_model_ids omit`, `model_profile inherit`) | empty, empty, empty |
+| file missing | `sonnet`, `opus`, `sonnet` |
+| only `{"runtime":"kiro"}` | `sonnet`, `opus`, `sonnet` |
+| `model_profile: quality` | `opus`, `opus`, `sonnet` |
+| `GSD_RUNTIME=kiro`, no config file | `sonnet`, `opus`, `sonnet` |
+So `config.json` is a required part of the patch, not an optional file. Anything that recreates or replaces it must keep the three keys. The `kiro-cli` alias is registered, but the config validator warns that `runtime: "kiro-cli"` is an unknown value, so use `kiro`.
+
+**Provenance and maintenance limits.**
+- `evidence-kiro-capability.json` states `version: 1.19.0` and `engines.gsd >=1.6.0`. Those describe the engine it patches, not the local fork (`@aslan_z/gsd-core-kiro`) it was derived from. No fork version is recorded in the descriptor.
+- Its top-level keys differ from the shipped codex descriptor: it has no `reviewer` or `config` object, and its runtime block has no `hookEvents` or `orchestratorExec`. The `orchestratorExec` omission is deliberate. The effect of the missing `reviewer` and `config` objects on review-lane and config features was not tested.
+- The repository's own registry validator checks only `docs/registries/*.json`, which this repo does not contain, so **no schema validation of the Kiro descriptor exists**.
+- The patch appends to a generated registry file and edits three other runtime tables. A regenerate or upgrade of `gsd-core` overwrites it silently. The regression test is the only guard. Reapply deliberately and rerun it.
+- Existing agent frontmatter: `gsd-verifier`, `gsd-code-reviewer` and `gsd-code-fixer` had an unquoted `@mcp` that is invalid YAML. They are fixed here in the repository. The personal cloud bundle still has the invalid files. Until it is corrected and a new session starts, these three agents are not dispatchable (observed: "not registered").
+- `validate.health` still reports W010 in the cloud sandbox because there is no global `~/.kiro/agents`. Project agents resolve through `GSD_AGENTS_DIR` or a manifest only.
+- Success of `init` is metadata initialization. This session did not run a native `/gsd-plan-phase`, `/gsd-verify-work` or `/gsd-code-review` end to end, since that would start work on a later phase.

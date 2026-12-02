@@ -1,52 +1,34 @@
 # Inspection Replay Lab state
-Updated: 2026-12-02 (Kiro Web cloud session)
-Mode: PHASE 00 PLANNING ONLY (cloud authorization below)
+Updated: 2026-12-02 (Kiro Web cloud session, second Phase 00 pass). **Status: review candidate, not final.**
+Mode: PHASE 00 ONLY (cloud authorization below)
 Milestone: Evidence Desk — closed inspection evidence lifecycle
-Baseline: main @ 79e42716da5a23c5e355fd75c03e64166f70e1c0 (the earlier local baseline 651a6b6 is historical)
-Session branch: kiro/phase-00-planning. Phase 00 artifacts are in local commit d7ba4c5 and the follow-up STATE commit. **Not pushed:** Kiro's action check blocked `git push` in this session, and I did not retry. No PR, no merge.
-Current phase: 00 — product and interaction contract, **in progress, awaiting owner decision**
+Baseline: main @ 79e42716da5a23c5e355fd75c03e64166f70e1c0 (earlier local baseline 651a6b6 is historical)
+Session branch: kiro/phase-00-planning. Includes Codex compatibility patch ce7561e (merge 290d1c8). Not merged to main.
+Current phase: 00 — product and interaction contract. **Open**, see "Open gates".
 
 ## Authorization recorded
-2026-12-02 owner instruction: execute only Phase 00 (cloud readiness, design and planning preflight). Phase 00 planning artifacts may be updated and committed on a session feature branch. No application code, dependency installation, permission edits, paid calls, deployment, merge to main, changes to the local fallback, or Phase 01+. Miro standalone MCP save left untouched. Under the cloud adapter, this overrides the historical no-planning-commits note for this session only.
+1. 2026-12-02 first instruction: execute only Phase 00; planning/design artifacts only; commit on a session feature branch.
+2. 2026-12-02 follow-up: complete and verify all Phase 00 gates only; Phase 01+ stays stopped. Publish only `kiro/phase-00-planning` to origin (no main update, force-push, deletion or deployment). If a safety check rejects it, record the exact refusal and stop that action. Incorporate ce7561e; do not set runtime claude; never run an installer or change permissions; no application implementation.
+Phase-1 `init` calls were read-only metadata and are not authorization to plan Phase 01. Cloud-only: commit_docs true; the local fallback preference is unchanged.
 
-## Observed baseline
-Starter (four-row replay + WBT-S6 point register) passes 2/2 tests on Node 22.23.4 and 24.22.1. Browser click-through passed at 1440 and 320 px with no console errors. Expanded features are not implemented. Details: phases/00-product-and-interaction-contract/00-PREFLIGHT.md.
+## What was done this pass (evidence in VER)
+Merged ce7561e cleanly. Found and fixed (test file only) two Linux-only failures in the delivered compat test. Verified on Linux Node 24.22.1 in fresh processes: compat test, starter tests, init phases 1–7 with no Claude model IDs, unknown-runtime refusal, roadmap.analyze. Measured that the no-Claude-ID guarantee depends on `.planning/config.json`. Found 3 agent files with invalid YAML (fixed in repo; dispatch not working this session; personal bundle still bad). Dispatched two read-only probes (gsd-planner, gsd-plan-checker). Observed the PostFileSave hook firing 3 times (its action fails: wrong cwd). Re-ran starter browser checks on Node 24 at 5 widths, with keyboard focus, reduced motion, glyph and contrast checks. Loaded the three design skills and corrected the interaction spec. Reference study proposed (REF). Added missing contract rules (reimport, packet/return/bundle schemas, receiver-limit IDs, bounded permutations, release gates). Built the exit matrix.
 
-## Phase 00 artifacts
-| Artifact | Purpose |
-|---|---|
-| phases/00-product-and-interaction-contract/00-CONTEXT.md | Authorization, locked inputs, open inputs |
-| 00-PREFLIGHT.md + evidence/ | Inventory, commands, browser results, 7 screenshots, 2 downloads |
-| 00-LIFECYCLE-CONTRACT.md | Lifecycle events, identity, comparison, staleness, readiness, failure/recovery, release slice, GSD reconciliation |
-| 00-LAYOUT-ALTERNATIVES.md | Register-led vs revision-led paper evaluation + prototype test |
-| 00-01-PLAN.md | Phase 00 tasks and exit gates |
-| 00-REVIEW.md + 00-REVIEW-RAW.md | Independent gsd-plan-checker review (NEEDS_CHANGES, 18 findings) and dispositions; fixes not re-reviewed |
-| docs/DESIGN-CONTRACT.md (appended section) | Linked panes, keyboard map, narrow states, motion by frequency, failure states |
-| docs/KIRO-EVIDENCE.md | Kiro-only contribution record |
-Also updated: REQUIREMENTS.md (traceability), DECISIONS.md (D15–D24), ROADMAP.md (Phase 00 plan/status), spec tasks.md (T00 notes, unchecked), spec design.md (pointer to lifecycle contract).
+## Artifacts (phases/00-product-and-interaction-contract/)
+00-CONTEXT, 00-PREFLIGHT, 00-VERIFICATION, 00-LIFECYCLE-CONTRACT, 00-LAYOUT-ALTERNATIVES, 00-DESIGN-REFERENCES, 00-EXIT-MATRIX, 00-01-PLAN, 00-REVIEW (+ 00-REVIEW-RAW), evidence/. Also: docs/DESIGN-CONTRACT.md (Phase 00 section), docs/KIRO-EVIDENCE.md, docs/GSD-CLOUD-COMPATIBILITY.md (limits section appended), REQUIREMENTS.md, DECISIONS.md D15–D24, ROADMAP.md, PROJECT.md (template headings), spec tasks.md (T00 notes, **unchecked**) and design.md.
 
-## Checks run this session
-`node gsd-core/bin/gsd-tools.cjs runtime-identity` → @opengsd/gsd-core 1.19.0 · `query roadmap.analyze` → 7 phases (1–7), next "1", no checkbox conflicts (re-run after edits: unchanged) · `query init.plan-phase 1` → runtime "kiro" not registered · `query validate.health` → degraded (W001×2, W003, W019) · `npm test` (Node 22) and `node --test` (Node 24) → 2/2 pass · server allow-list curl → expected 200/404 · Playwright MCP click-through on Node 22 and core re-run on Node 24 → see 00-PREFLIGHT.md · independent review wf_21c91a01271f2a4b → NEEDS_CHANGES; F01–F18 dispositioned.
+## Open gates (owner)
+1. **Reference screens:** owner must approve, replace or reject the proposed pair in REF.
+2. **Interactive prototype gate:** two layouts are compared on paper only. A rendered prototype is not permitted in Phase 00 and is assigned to Phase 02. The owner decides whether Phase 00 may close with that gate deferred in writing.
+3. **Deadline:** no date exists in the repo, so the roadmap's "evaluate remaining time after 00" cannot be computed.
+4. **Toolchain:** the spec assumes TypeScript/React/IndexedDB/Playwright; the repo has no dependencies. Decide at Phase 01 start.
+5. **Personal agent bundle:** correct the three invalid agent files in the personal upload, then start a new session to verify dispatch.
 
-## Blockers
-1. **Native GSD init blocked:** gsd-core/.gsd-runtime = `kiro` is not in the 1.19.0 capability registry (registered ids include claude, codex, cursor and others, but not kiro). `init.*` and therefore /gsd-plan-phase and /gsd-execute-phase fail. In a scratch copy outside the repo, `"runtime":"claude"` in .planning/config.json made `init.plan-phase 1` succeed, but it resolves Claude model aliases (opus/sonnet), which are not the models used in Kiro.
-2. **Reference screens:** the owner has not named two permitted reference screens, so the T00 reference study is not done.
-3. Phase 0 cannot be discovered natively (sentinel). Resolved by D15, not a blocker.
-
-## Not verified / limitations
-Native Windows dialogs/print, real 200% zoom, screen reader, touch, Chrome DevTools MCP, kiro-cli headless, personal skill upload completeness, exact model identity, hook invocation. Sandbox: background processes do not survive a shell call. The headless font lacks a "→" glyph.
-
-## Review status
-Major findings F01–F08 and F10 were fixed in the artifacts, and the minor ones were fixed or deferred. No second independent pass has been made. Recommended before Phase 01 planning.
-
-## Next owner decision
-How to make native GSD runtime resolution work for Phase 1 (see the question in the session report). After that, name or waive the two reference screens. Then Phase 00 can close with SUMMARY/LEARNINGS and T00 checked. Phase 01 requires separate authorization.
+## Not verified
+Native Windows dialogs/print, real 200% zoom, screen reader, touch, physical device, Chrome DevTools MCP, headless kiro-cli, native end-to-end /gsd-plan-phase, /gsd-verify-work and /gsd-code-review hand-offs, dispatch of gsd-verifier/gsd-code-reviewer/gsd-code-fixer, parent/child permission matching, Windows Node 24.14.1 results (Codex's), personal-skill upload completeness. Figma and Miro were not used and nothing was repaired.
 
 ## Scope boundaries
-Standalone repository; no changes to Nebuis/FlawCheck/Netlify. No hard deletion, paid call, deployment, publication or permission modification.
+Standalone repository; nothing outside it touched. No hard deletion, paid call, deployment, publication of main, permission edit or installer run. A scratch folder `/projects/sandbox/.scratch-gsd` (outside the repo) was left in place.
 
 ## Completion rule
-Check off a task only with matching observed evidence at the tested revision. Kiro spec checkboxes are authoritative task completion; ROADMAP/STATE summarize them. Starter test counts never validate planned features.
-
-## Installed workflow context
-Cloud: vendored gsd-core 1.19.0 at repo root; 73 skill dirs, 35 agents, 2 hooks under .kiro. The local fallback (Kiro IDE 1.4.154 under LOCAL_KIRO_HOME with C:/D: junctions) is unchanged and was not inspected from the cloud.
+Check off a task only with matching observed evidence at the tested revision. Kiro spec checkboxes are authoritative; ROADMAP/STATE summarize them. Starter test counts never validate planned features. No SUMMARY or LEARNINGS file is written until Phase 00 actually closes.
