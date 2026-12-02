@@ -1,3 +1,4 @@
+work copy: /tmp/evidence-mut-4o0IbT
 M0 pristine copy (expect exit=0):   exit=0 | 
 M1 config lacks resolve_model_ids:  exit=1 | AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
 M2 unquoted @mcp in an agent file:  exit=1 | AssertionError [ERR_ASSERTION]: gsd-verifier.md: unquoted tools element @mcp
@@ -7,8 +8,13 @@ M5 config.json deleted:             exit=1 | AssertionError [ERR_ASSERTION]: Exp
 M6 descriptor converters set to null: exit=1 | AssertionError [ERR_ASSERTION]: expected exactly the four known converter-name errors, got: 
 M7 skills use the Claude converter:  exit=1 | AssertionError [ERR_ASSERTION]: expected exactly the four known converter-name errors, got: capability "kiro" 
 M8 unknown-runtime guard removed:    exit=1 | AssertionError [ERR_ASSERTION]: Missing expected exception.
+M10 parallelization set to true:    exit=1 | AssertionError [ERR_ASSERTION]: config.json parallelization must be false: the descriptor declares orchestrato
 M9 all restored (expect exit=0):    exit=0 | 
 U0 starter UI test, pristine (expect 0): exit=0 | 
-U1 original disabled=true restored:      exit=1 | ✖ the correction button stays focusable after it is used (103.319642ms)
-U2 original arrow glyph restored:        exit=1 | ✖ order labels are plain Latin-1 text and unique (1.689229ms)
+U1 original disabled=true restored:      exit=1 | ✖ the correction button stays focusable after it is used (102.876658ms)
+U2 original arrow glyph restored:        exit=1 | ✖ order labels are plain Latin-1 text and unique (1.558969ms)
 U3 restored (expect 0):                  exit=0 | 
+H0 helper tests, pristine (expect 0):    exit=0 | 
+H1 symlink refusal removed:              exit=1 | ✖ a symlink at the lock path is refused and the link target is untouched (43.516874ms)
+H2 queued-rerun loop removed:            exit=1 | ✖ the running process reruns once when a save arrives during the run (55.646684ms)
+H3 restored (expect 0):                  exit=0 | 

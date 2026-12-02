@@ -56,7 +56,7 @@ Layout A (register-led) borrows the file-browser idea (a full list with changed 
 
 ## Limits of this reference study
 - Two documentation pages were studied, not the live products. This is the minimum evidence DESIGN-CONTRACT step 1 asks for. It is not usability testing.
-- Licensing of the two sources was not verified. Using them as references is for the owner to permit.
+- Licences verified on 2026-12-02: GitLab docs are CC BY-SA 4.0 (repo LICENSE, `doc/`), GOV.UK content is OGL v3.0. The owner accepted both as interaction-research references only (D26). No reference asset is copied into this repo.
 - The study does not show how either reference performs with long IDs, many candidates or missing context. The prototype test is where that gets checked (DESIGN-CONTRACT step 4).
 
 ## Owner decision (recorded)

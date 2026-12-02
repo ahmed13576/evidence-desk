@@ -1,6 +1,6 @@
 # Requirement ownership and evidence index
 Authoritative acceptance wording: ../.kiro/specs/inspection-replay-lab/requirements.md.
-All expanded capabilities are planned, not verified. Rules and examples behind each row: phases/00-product-and-interaction-contract/00-LIFECYCLE-CONTRACT.md (LC §n) and docs/DESIGN-CONTRACT.md "Phase 00 interaction specification" (DC).
+All expanded capabilities are planned, not verified. Phase planning rule (D28): Phase 00 may use document and research tasks; every implementation phase (01 onward) must be planned as vertical user workflows that cross storage, domain, UI and verification, not as horizontal layers. Rules and examples behind each row: phases/00-product-and-interaction-contract/00-LIFECYCLE-CONTRACT.md (LC §n) and docs/DESIGN-CONTRACT.md "Phase 00 interaction specification" (DC).
 
 | Requirement | Primary phase | Mandatory verification example | Rule source | Evidence location (when run) |
 |---|---|---|---|---|

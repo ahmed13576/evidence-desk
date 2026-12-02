@@ -76,8 +76,8 @@ I checked the reviewer's claims before acting. R01, R08 (22 non-MET rows, 7 N/A-
 | ID | Sev. | Issue | Disposition |
 |---|---|---|---|
 | R01 | major | REQUIREMENTS R7 row kept the old per-point staleness rule | **Fixed** (row now matches LC §4) |
-| R02 | major | `baseRevision` undefined relative to the export event; stale is routine; Accept-from-stale unspecified | **Fixed in LC §4.** `baseRevision` is the export event's resulting revision. Stale review is stated as a normal non-blocking state; Accept needs acknowledgement of the cause label. Making unrelated activity not stale would need an owner amendment of R7.4, which is **offered to the owner as a question, not applied** |
-| R03 | major | Restored case revision numbering undefined | **Fixed.** Restored case continues the original's sequence; pre-export returns are labelled "case restored since the request" |
+| R02 | major | `baseRevision` undefined relative to the export event; stale is routine; Accept-from-stale unspecified | **Superseded by D25 and the round 4 rewrite of LC §4 (see round 4, W01–W09).** Original disposition, kept for the record: Fixed in LC §4. `baseRevision` is the export event's resulting revision. Stale review is stated as a normal non-blocking state; Accept needs acknowledgement of the cause label. Making unrelated activity not stale would need an owner amendment of R7.4, which is **offered to the owner as a question, not applied** |
+| R03 | major | Restored case revision numbering undefined | **Superseded in part by LC §4/§6 as rewritten in the third run** (restored cases get a new case ID and `restoredFrom`; see W19). Original disposition: Fixed. Restored case continues the original's sequence; pre-export returns are labelled "case restored since the request" |
 | R04 | major | Cross-case duplicate race, differing digests, re-imported conflicts, lookup order, cross-browser limit | **Fixed in LC §6/§4.** Unique-key index written in the same transaction; conflicts detected by packetId across cases; re-import of a noted conflict appends nothing; current case checked first; cross-browser duplicates declared undetectable |
 | R05 | minor | Dead end after "already received in case A" | **Fixed.** The message names where the return lives |
 | R06 | minor | Canonical JSON undefined; mismatch outcome; date edge cases | **Fixed.** RFC 8785 (checked at rfc-editor.org); recompute and reject on mismatch; every row must match the confirmed format; preview shows the canonical date |
@@ -86,6 +86,50 @@ I checked the reviewer's claims before acting. R01, R08 (22 non-MET rows, 7 N/A-
 | R09 | minor | VER named an uncommitted state; mutation claim unrecorded | **Fixed.** VER corrected; `evidence/mutation-check.sh` and its real output are committed |
 Also: D3 downgraded to PARTIAL because the delegation packet text is not in the repo.
 **These fixes are not independently re-reviewed.** The loop cap is reached. The owner can accept them or grant one more review pass.
+
+## Round 4 (third run): two fresh independent reviewers
+Both ran in separate contexts on commit `2244316`, read-only, with packets saved before dispatch (`delegation-packets/R01`, `R02`). Launcher-reported model `claude-sonnet-5.5`; the agents did not confirm it. Raw reports, copied verbatim: `00-REVIEW-ROUND4-DOCS-RAW.md` (docs and domain, wf_f80ffca74ff48661) and `00-REVIEW-ROUND4-ADAPTER-RAW.md` (adapter, hook, UI, prototypes, wf_f523be1e9e9dba32). Both reviewers rechecked every earlier finding F, N, A, R and recomputed the numbers (420, 40, 397, 23, 17, 171, 226) as correct.
+**Verdicts: docs/domain NEEDS_CHANGES (0 blocker, 8 major W01–W05 and W10–W12, 14 minor). Adapter/UI NEEDS_CHANGES (0 blocker, 1 major X01, 9 minor).** Neither reviewer counted its own review as the recheck of its findings.
+I reproduced X01 myself by trace before changing anything. The other findings were checked against the cited lines.
+### Docs and domain findings
+| ID | Sev. | Issue | Disposition |
+|---|---|---|---|
+| W01 | major | Staleness evaluated only at import | **Fixed** in LC §4: evaluated on import, on every render and again inside the Accept transaction; a changed label at commit rejects the commit with the cause |
+| W02 | major | `dependencyDigest` validation referenced a field Return v1 lacks; `baseRevision` unused | **Fixed.** Snapshot stored by `packetId`; Return v1 echoes `packetDigest`; `baseRevision` informational |
+| W03 | major | `candidateSetFingerprint` undefined | **Fixed.** Defined (RFC 8785 over sorted candidates); snapshot is a set of key→fingerprint compared by set equality, naming added and removed keys |
+| W04 | major | Mapping version over-invalidates; "re-imported" conflicts with R2.4 | **Fixed.** `mappingSliceDigest` over the cited rows' assignments; exact reimport is not an event |
+| W05 | major | Counterexamples untested; return digest undefined | **Fixed.** 25 acceptance examples; return digest = SHA-256 of the raw file bytes |
+| W06 | minor | Change-and-back | **Fixed.** Effective state is compared; a restored decision is current |
+| W07 | minor | Oversized snapshot | **Fixed.** Full snapshot kept in the case and bundle; packet carries the digest only; refusal with reason, never truncation |
+| W08 | minor | Event ID namespace and index holders | **Fixed.** `(caseId,eventId)` identity; index keyed `(packetId, raw-bytes digest)` |
+| W09 | minor | Schema bump reported as wrong point | **Fixed.** Identity-schema check precedes the point check |
+| W10 | major | PLAN and CONTEXT kept first-run authorization and "open gates" wording | **Fixed.** Rewritten to point at the Execution policy, D26, D27, D29 and the prototype results |
+| W11 | major | P04–P06 packets listed but absent | **Accepted as a gap, not repaired.** I cannot recover their text and will not invent it. README says so; D3 and I12 are PARTIAL (owner accepts or waives) |
+| W12 | major | I9 MET although verify and review entry points were not demonstrated | **Fixed.** I9 is PARTIAL (owner-side agent fix and a new session) |
+| W13 | minor | D28 not in REQUIREMENTS | **Fixed** |
+| W14 | minor | B8, B11 claim exercised behaviour | **Fixed.** Reworded to "implemented, not exercised" |
+| W15 | minor | Stale "licensing not verified" | **Fixed** |
+| W16 | minor | Deadline source not committed | **Fixed.** `evidence/deadline-source.txt` (quoted text, URL, retrieval time). Devpost still unread; owner to confirm |
+| W17 | minor | Mutation count | **Fixed.** Counts restated: nine adapter, two UI, two helper mutations, with the uncovered list in the script |
+| W18 | minor | LAY task list differs from tasks run | **Fixed.** LAY lists the tasks actually run, states "review a return" was not tested, and T4 is disclosed once |
+| W19 | minor | R02/R03 dispositions contradict D25; D02 pointer; amendment record's review cite | **Fixed** (R02, R03 marked superseded; D02 pointer added). The requirements.md amendment record points at round 5 |
+| W20 | minor | Final SHA not in STATE or VER | **Fixed in part.** Revision log lists intermediate SHAs. The final SHA is in the final status message, since a commit cannot contain its own hash |
+| W21 | minor | Hook "not loaded" claim from one unrecorded experiment | **Fixed.** Reworded as one observation, output not kept |
+| W22 | minor | KIRO-EVIDENCE lacks SHAs and version | **Fixed.** SHAs per contribution; "Kiro Web version not observable" |
+### Adapter, hook, UI and prototype findings
+| ID | Sev. | Issue | Disposition |
+|---|---|---|---|
+| X01 | major | Driver pressed Tab twice on the register-led keyboard path, inflating layout A by 6 presses per run | **Fixed and rerun.** Confirmed by my own trace (`prototypes/x01-trace.js`). T1–T3 now A 94 / B 68, T4 A 21 / B 25, combined A 115 / B 93. B still wins by the pre-registered rule. The first margin (55) was wrong; the corrected margin is 22 |
+| X02 | minor | Global lock; skipped saves exit 0 silently | **Fixed.** Per-repo lock; queued rerun; message says the trigger did not run tests. 8 helper tests |
+| X03 | minor | Lock truncation follows symlinks | **Fixed.** `mkdir` lock inside the git directory; symlink refused; tested |
+| X04 | minor | First helper copy found, not the repo's | **Accepted** and documented in OWNER-HANDOFF; tests never ran in the wrong repo |
+| X05 | minor | `GSD_AGENTS_DIR` disables the refusal on every init path; manifest route | **Documented and pinned.** Manifest route tested in a fixture copy only. Not committed: owner decision |
+| X06 | minor | Test headline vs content; stage argument; vacuous check | **Fixed.** Every CLI call uses empty HOME; staging gets a resolved profile; vacuous check removed. Temp fixtures are still not deleted, by earlier decision (no recursive cleanup) |
+| X07 | minor | Contradictory layers in the compat doc | **Fixed.** Superseded sentences struck or annotated in place |
+| X08 | minor | `parallelization: true` with unexercised isolation | **Fixed.** `parallelization: false` in config; asserted; mutation M10 |
+| X09 | minor | Mutation script safety and coverage | **Fixed.** `mktemp -d` work copy and outputs, no `rm -rf`; uncovered breakages listed; helper mutations added |
+| X10 | minor | Prototype a11y gaps shared by both layouts | **Noted** in 00-PROTOTYPE-RESULTS.md. Disposable prototypes, not product code |
+**Not yet rechecked:** every repair above. Round 5 (a fresh recheck) follows. A remaining blocker keeps Phase 00 open, and the review cap is not a passing verdict.
 
 ## Final standing
 No blocker in any round. Round 3 judged that none of its findings blocks closing Phase 00 *as described* (open, with owner gates). Phase 00 is still **not closed**, for the owner gates in STATE, not for review reasons.

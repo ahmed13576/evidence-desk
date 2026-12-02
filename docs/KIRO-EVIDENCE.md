@@ -20,9 +20,9 @@ Records only work actually performed in Kiro sessions. The starter application, 
 - Not done by Kiro: no application code; no native `/gsd-plan-phase`, `/gsd-verify-work` or `/gsd-code-review` run; no prototype; Figma and Miro untouched; no push until the owner authorized it (see STATE).
 
 ## 2026-12-02 pass 3: completion run
-- Environment: Kiro Web, orchestrator "Claude Sonnet 5.5". Dispatched steps reported `claude-sonnet-5.5`, effort high, by the launcher; no agent confirmed its own model.
+- Environment: Kiro Web, orchestrator "Claude Sonnet 5.5". Kiro Web version: not observable from inside the session. Commits: contribution 1 `1f18b24` (test; earlier steps `e2182cb`, `25b10b4`), 2 `1f18b24`, 3 `1f18b24`, 4 `1f18b24`, 5 `1f18b24`, 6 `1f18b24` and `9bb337e`, 7 `1f18b24`. Round 4 repairs are in the commits after `9bb337e`; the final SHA is in `.planning/STATE.md`. Dispatched steps reported `claude-sonnet-5.5`, effort high, by the launcher; no agent confirmed its own model.
 - **Genuine Kiro-session contributions, each with a before and an after:**
-  1. *Compatibility test did not exercise project-agent discovery.* Before: it passed on Windows only because `~/.kiro/agents` exists there. After: clean-HOME test, config mutations, validator pin, layout refusal pin; nine mutation checks. Found along the way: `GSD_AGENTS_DIR` disables the unknown-runtime refusal.
+  1. *Compatibility test did not exercise project-agent discovery.* Before: it passed on Windows only because `~/.kiro/agents` exists there. After: clean-HOME test, config mutations, validator pin, layout refusal pin; nine adapter mutations (M1–M8, M10), two UI mutations (U1, U2) and two hook-helper mutations (H1, H2), each failing as intended. Found along the way: `GSD_AGENTS_DIR` disables the unknown-runtime refusal.
   2. *The descriptor's converter names are not in the engine.* Three substitutions were tested; none is correct. Installation is declared unsupported and pinned.
   3. *Enter on the correction button dropped keyboard focus to the page body, and `→` rendered as an empty box.* Both repaired with stub-DOM regression tests that fail when the old code returns.
   4. *The prototype comparison found a pointer wrong-row bug in its own focus handler* (a click chose the first list item). Reproduced, fixed, whole protocol rerun.

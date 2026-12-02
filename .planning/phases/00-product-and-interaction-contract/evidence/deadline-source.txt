@@ -1,0 +1,7 @@
+Source: https://kiro.dev/events/  (title "Events - Kiro")
+Retrieved: 2026-12-02T20:18:09Z by headless Chrome (Playwright), page.innerText; a plain HTTP fetch returns no event text because the page renders client-side.
+Quoted entry (verbatim, ~35 words):
+  Kiroween 2026 | OCT 30-DEC 4, 2026 UTC | HACKATHON | REMOTE
+  "Kiro's annual Halloween-themed hackathon returns with $100,000 in cash prizes. Register now, start building new projects when submissions open October 30, and submit by December 4 at 2:00 PM PT."
+Derived: 2:00 PM PT on 2026-12-04 is PST (UTC-8) = 2026-12-04T22:00:00Z. From 2026-12-02T20:18:09Z that is 49 h 41 min.
+Not read: the Devpost rules page (HTTP 403 from Cloudflare; not bypassed). The owner should confirm the deadline and the submission requirements there.

@@ -2,5 +2,6 @@
   "runtime": "kiro",
   "resolve_model_ids": "omit",
   "model_profile": "inherit",
-  "commit_docs": true
+  "commit_docs": true,
+  "parallelization": false
 }

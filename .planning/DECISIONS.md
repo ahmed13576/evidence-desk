@@ -2,7 +2,7 @@
 | ID | Decision | Reason and consequence |
 |---|---|---|
 | D01 | Evidence Desk is the product direction; Inspection Replay Lab remains project name | Builds a daily revision/request/handoff lifecycle around the replay insight |
-| D02 | No application code in this pass | User explicitly reserved implementation for Kiro |
+| D02 | No application code in this pass | User explicitly reserved implementation for Kiro. Still true for product code. Narrowed exceptions for Phase 00: disposable prototypes and two starter repairs (D27), adapter/hook/agent-definition repairs (D29), R7.4 amendment (D25, D30). Authoritative scope: STATE.md Execution policy |
 | D03 | One case selection links changes, history, source and decisions | Distinctive interaction with practical value; prevents disconnected dashboard panels |
 | D04 | Portfolio of six capabilities, one vertical lifecycle | Depth comes from reliable transitions and recovery, not unrelated features |
 | D05 | No safety score, geometric tank map or implied campaign schedule from absent data | Published sample does not establish these facts |

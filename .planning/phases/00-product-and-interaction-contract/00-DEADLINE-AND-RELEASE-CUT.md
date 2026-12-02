@@ -4,12 +4,12 @@ Recorded 2026-12-02 19:35 UTC. This is a **proposal for the owner**. It does not
 ## The official deadline
 | Fact | Value | Source and how it was verified |
 |---|---|---|
-| Event | Kiroween 2026 hackathon | kiro.dev/events (rendered in headless Chromium, HTTP 200) |
+| Event | Kiroween 2026 hackathon | kiro.dev/events (rendered in headless Chromium). Quoted text, URL and retrieval time: `evidence/deadline-source.txt` |
 | Submission period | October 30, 2026, 9:00 am Pacific, to **December 4, 2026, 2:00 pm Pacific** | Devpost rules page text as indexed by search. **The Devpost page itself was not readable from here**: it sits behind a Cloudflare challenge (HTTP 403), and I did not try to bypass it |
 | Deadline on kiro.dev | "submit by December 4 at 2:00 PM PT" | kiro.dev/events, read from the rendered page |
 | Same instant in UTC | 2026-12-04 22:00:00 UTC (Pacific Standard Time, UTC−8, in December) | calculated |
 | Time left at 19:35 UTC on 2026-12-02 | **50 h 25 min** (2.1 days) | calculated |
-Two primary-domain sources agree on the date and time. The Devpost wording is a search snippet, not a page I read. Confirm on the Devpost page before relying on the exact hour.
+The kiro.dev page is the only source I read (retrieved 2026-12-02T20:18Z, 49 h 41 min before the deadline). The Devpost wording is a search snippet, not a page I read, so the exact hour is **unconfirmed by the rules page**. The owner should confirm it there; matrix rows A10, I11 and C12 stay PARTIAL on that point.
 
 ## Eligibility, flagged and not decided
 The Devpost text I could see says "Only new projects are eligible" and that projects started before October 30 are not. `docs/SUBMISSION.md` records that this starter was prepared on November 30, which is after October 30, and that FlawCheck started in September 2026. Whether this project is eligible, and whether prior FlawCheck inspiration matters, is **the organizers' decision**, as SUBMISSION.md already says. I make no claim either way. The rules page has more terms I could not read.

@@ -1,6 +1,6 @@
 # Phase 00 verification — observed results
 Run 2026-12-02 in the Kiro Web cloud sandbox (Amazon Linux 2023, kernel 6.1.190, bash under bubblewrap). Node 24 means the explicit binary `/root/.nvm/versions/node/v24.22.1/bin/node` (v24.22.1). The PATH default is v22.23.4, and probes run by dispatched agents used it.
-Tested code/test state: the Linux results in §1–§4 were produced at merge `290d1c8` plus the test-environment fix and three agent-frontmatter fixes (committed in `e2182cb`). The test file gained guards after that (committed in `25b10b4`) and was re-run: `node test/gsd-kiro-compatibility.cjs` and `node --test` passed, with mutation checks in `evidence/mutation-check.sh` and its recorded output `evidence/mutation-check.output.txt`. The final commit SHA is in the revision log at the top of STATE.md. Anything run only on Node 22 is labelled.
+Tested code/test state: the Linux results in §1–§4 were produced at merge `290d1c8` plus the test-environment fix and three agent-frontmatter fixes (committed in `e2182cb`). The test file gained guards after that (committed in `25b10b4`) and was re-run: `node test/gsd-kiro-compatibility.cjs` and `node --test` passed, with mutation checks in `evidence/mutation-check.sh` and its recorded output `evidence/mutation-check.output.txt`. Intermediate SHAs are in the STATE.md revision log. The final SHA is in the final status message, since a commit cannot contain its own hash. Anything run only on Node 22 is labelled.
 All of this verifies the **starter, tooling and planning documents**. It verifies no Evidence Desk feature (R1–R12 implementation acceptance belongs to Phases 01–06).
 
 ## 1. Compatibility patch ce7561e (Codex, merged without conflict)
@@ -91,8 +91,8 @@ Linux sandbox. "Node 24" is the explicit binary v24.22.1. The hook ran on the PA
 | Unknown runtime, default path | exit 1, "not registered", no JSON on stdout |
 | Unknown runtime **with** `GSD_AGENTS_DIR` | **exit 0, echoes the unknown runtime.** The refusal does not hold on this path. Pinned in the test |
 | Converter variants A, B, C | A: validator 4 errors, staging throws. B (all null): validator passes, layout throws. C (Claude converter): passes, emits wrong artifacts. No substitution is correct. See docs/GSD-CLOUD-COMPATIBILITY.md |
-| Compatibility test | exit 0 on Node 24; extended with the pins above. `node --test`: 5 tests, 5 pass |
-| Mutation checks (`evidence/mutation-check.sh`, output in `evidence/mutation-check.output.txt`) | M0 and M9 (pristine, restored) pass; M1 to M8 each fail the intended assertion; U0 and U3 pass, U1 and U2 fail the focus and glyph regressions |
+| Compatibility test | exit 0 on Node 24; every CLI call now runs with an empty HOME. Added in round 4 repairs: unknown-runtime bypass pinned on `plan-phase`, `execute-phase` and `verify-work`; project `gsd-file-manifest.json` route tested in a fixture (agents resolved, `bogus` refused on all three); artifact staging called with a resolved profile `{skills:'*',agents:'*'}` and asserted to throw `Unknown converter`; `config.json` `parallelization:false` asserted. `node --test` (Node 24): 13 tests, 13 pass (compat 1, hook helper 8, starter UI 2, replay 2) |
+| Mutation checks (`evidence/mutation-check.sh`, output in `evidence/mutation-check.output.txt`) | M0, M9 (pristine, restored) pass; M1 to M8 and M10 (parallelization true) each fail the intended assertion; U0 and U3 pass, U1 and U2 fail the focus and glyph regressions; H0 and H3 pass, H1 (symlink refusal removed) and H2 (queued-rerun loop removed) fail the helper tests. Run in a `mktemp -d` copy; uncovered breakages are listed in the script header |
 
 ### 6.2 Starter repairs (authorized narrowly)
 | Check | Observed (Node 24 server, headless Chromium, `evidence/starter-repair-check.js`) |
@@ -108,15 +108,15 @@ Linux sandbox. "Node 24" is the explicit binary v24.22.1. The hook ran on the PA
 | Not shown | pointer click leaves the outline `none`, which is correct for `:focus-visible` |
 
 ### 6.3 Prototypes
-See 00-PROTOTYPE-RESULTS.md. 24 of 24 scripted runs and 8 of 8 sensitivity runs succeeded. The first run exposed a pointer wrong-row defect in the prototype's own focus handler. It was reproduced, fixed and the whole protocol rerun.
+See 00-PROTOTYPE-RESULTS.md. Corrected totals after the round 4 driver fix (reviewer X01, confirmed by trace): T1 to T3 combined layout A 94 actions, B 68; T4 A 21, B 25; T1 to T4 combined A 115, B 93 (not 148 and 93 as first reported); 0 wrong-point selections and 0 orientation losses in both layouts. T4 was added after the selection rule was fixed. 24 of 24 scripted runs and 8 of 8 sensitivity runs succeeded. The first run exposed a pointer wrong-row defect in the prototype's own focus handler. It was reproduced, fixed and the whole protocol rerun.
 
 ### 6.4 Hook
 | Check | Observed |
 |---|---|
-| Which hook copy Kiro loads | The **personal** copy. A marker command in the repo copy never ran. The personal copy ran on the same save |
+| Which hook copy Kiro loads | The **personal** copy. In one marker experiment (output not kept) a marker in the repo copy did not run while the personal copy ran on the same save. Treat as an observation, not a proven rule |
 | Real stdin payload | `{"session_id":..., "hook_event_name":"PostFileSave", "cwd":"/projects/sandbox", "file_path":"<absolute path>"}` |
 | Docs | kiro.dev/docs/hooks: command hooks run in the project root and receive the saved file path on stdin. Hook files are `.kiro/hooks/<id>.json` |
-| Helper unit cases (`scripts/run-tests-for-saved-file.sh`) | correct repo found from the wrong cwd; nested key; no path (exit 2, keys listed); missing directory (exit 2); not JSON (exit 2); duplicate trigger skipped (exit 0); stale lock taken over and removed; failing tests propagate exit 1 |
+| Helper unit cases (`scripts/run-tests-for-saved-file.sh`) | correct repo found from the wrong cwd; nested key; no path (exit 2, keys listed); missing directory (exit 2); not JSON (exit 2); duplicate trigger skipped (exit 0); stale lock taken over and removed; failing tests propagate exit 1. **Round 4 rewrite (X02, X03):** the lock is now a per-repo directory inside the git directory (symlink refused), and a save during a run queues one rerun that the running process performs, instead of exiting 0 silently. 8 cases in `test/hook-helper.test.mjs` (fake `npm`, temp git repo): runs from a parent cwd, exit code propagated, outside-git exit 2, held lock queues and says it is not a pass, rerun performed, stale lock taken over, symlink refused with victim untouched, shell metacharacters in the path inert. The real triggered run below used the earlier helper version (global `/tmp` lock); it has **not** been repeated with the rewritten one, which can only be shown by a new Kiro-triggered save after the owner fixes the personal hook |
 | **Real triggered run** | Save of `test/gsd-kiro-compatibility.cjs` at ~19:38:53 UTC fired the live hook. The helper logged `repo=/projects/sandbox/evidence-desk`, ran `npm test`, 5 of 5 pass, `HELPER-EXIT=0`, npm log `exit 0`. One run per save. **Node was v22.23.4, not 24.** Extract: `evidence/hook-trigger-extract.txt` |
 | What that run does and does not prove | It proves the helper works end to end behind a real Kiro trigger, using the real stdin. It used a **temporary `package.json` at the workspace root (outside the repo, since removed)** that made the live personal hook call the helper, because I cannot edit the personal config. It does **not** prove that Kiro loads the repo's own hook file, which it does not in this nested layout |
 | Timing slip, disclosed | One earlier trigger ran the old capture script because I wrote the replacement 1.4 s after the save. A later save used the right file |
@@ -131,7 +131,7 @@ Three levels are kept apart on purpose.
 Parent and child permissions, read-only: 23 of 35 agents declare both `write` and `shell`, including `gsd-code-reviewer` and `gsd-verifier`. `gsd-plan-checker` is read-only. No definition names a path the parent policy denies, and no trust-all flag exists in `.kiro` or the descriptor. A runtime test of whether the parent policy constrains a child's writes would need an attempted denied write, which I did not make. **Not verified.**
 
 ### 6.6 Deadline
-kiro.dev/events (rendered, HTTP 200) says "submit by December 4 at 2:00 PM PT". Devpost's rules page was behind a Cloudflare challenge and was not read. Calculated 50 h 25 min remaining at 19:35 UTC on 2026-12-02. See 00-DEADLINE-AND-RELEASE-CUT.md.
+kiro.dev/events (rendered; quoted text and retrieval time in `evidence/deadline-source.txt`, retrieved 2026-12-02T20:18Z) says "submit by December 4 at 2:00 PM PT". Devpost's rules page was behind a Cloudflare challenge and was not read. Calculated 50 h 25 min remaining at 19:35 UTC on 2026-12-02. See 00-DEADLINE-AND-RELEASE-CUT.md.
 
 ### 6.7 Tool availability
 No `humanizer` skill exists in this session (explicit `load_resource` refused; filesystem search found none). Prose was not run through it.

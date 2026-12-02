@@ -43,7 +43,10 @@ This section is the only statement of what is authorized in this repository. Oth
 | ce7561e, 290d1c8 | Codex compatibility patch, merged |
 | e2182cb, 25b10b4, fd713a6 | Pass 2: verification, fixes N01 to N16 and A01 to A09, round 3 fixes. fd713a6 was pushed |
 | b7200ed | Merged `docs/neutral-starter-provenance` (82ede59, wording only) |
-| third-run commits | See `git log` on the branch. The SHA reported in the final status message is authoritative, because a commit cannot contain its own hash |
+| 1f18b24 | Third run main commit: prototypes, R7.4 amendment, adapter, hook and starter repairs, matrix, execution policy |
+| 1acbd4f, 2244316 | Round 4 delegation packets saved before dispatch |
+| 9bb337e | Round 4 partial repairs: X01 driver fault, lifecycle section §4 rewrite |
+| later | Round 4 repairs, round 5 recheck. The SHA in the final status message is authoritative, since a commit cannot contain its own hash |
 
 ## Where things are (evidence in 00-VERIFICATION.md and 00-EXIT-MATRIX.md)
 Third run changed: the compatibility test (clean HOME, config mutations, validator and layout pins); two starter repairs with regression tests; the R7.4 amendment; two disposable synthetic layout prototypes and their measurement; reference licences and an original diagram; the deadline and release-cut record; a hook helper and its real triggered run; a native GSD scratch probe; the matrix rewritten with an owning phase for every row; one Execution policy section here, with six conflicting statements elsewhere pointed to it.
@@ -54,13 +57,14 @@ Third run changed: the compatibility test (clean HOME, config mutations, validat
 ## Open gates (each is a row in 00-EXIT-MATRIX.md section H with its closing action)
 **Owner-side, cannot be closed from this session:**
 1. **Personal agent definitions (D2, I5).** `gsd-verifier`, `gsd-code-reviewer`, `gsd-code-fixer` have an unquoted `@mcp` in the personal cloud config, which is read-only here. Fix, then start a new session and run the three probes in OWNER-HANDOFF-agents-and-hook.md. Until then no named verify or review agent can be dispatched.
-2. **Live hook (E7, I6).** The hook Kiro runs is the personal copy (`npm test` from the workspace root, which fails). Replace it with the repaired repo copy and confirm one trigger in a new session. A real successful run through the helper is already captured, but through a temporary shim.
+2. **Live hook (E7, I6).** The hook Kiro runs is the personal copy (`npm test` from the workspace root, which fails). Replace it with the repaired repo copy and confirm one trigger in a new session. A real successful run through the earlier helper version is captured (through a temporary shim). The rewritten helper (per-repo lock, queued rerun) is unit-tested but has not been run behind a real trigger.
 3. **humanizer skill (I14).** Not installed. Install it or release the duty.
 4. **Toolchain (G10).** Needed before any Phase 01 plan, not for Phase 00.
 5. **Release cut (A12).** Choose option A, B or C. No scope was reduced.
 6. **Parent/child permission enforcement (D6).** Needs an attempted denied write, which I did not make.
 **Phase 00 work still open:**
-7. **Round 4 independent review (A3, A8, E10, E11, G4, I8, I13).** Pending. Closes on a fresh review of the final revision with its blockers repaired and rechecked.
+7. **Independent review (A3, A8, E10, E11, G4, I8, I13).** Round 4 ran (docs/domain NEEDS_CHANGES 0 blocker 8 major; adapter/UI NEEDS_CHANGES 0 blocker 1 major). Repairs are applied. Round 5, a fresh recheck of all prior IDs and of the R7.4 domain rules, closes these rows only if it finds no blocker or major.
+8. **Delegation packets P04 to P06 (D3, I12).** Not saved at the time and not recoverable. Owner accepts or waives.
 **Closure:** Phase 00 closes only when every matrix row is MET or N/A-P0. T00 stays unchecked until then, and no SUMMARY or LEARNINGS file exists.
 
 ## Not verified
