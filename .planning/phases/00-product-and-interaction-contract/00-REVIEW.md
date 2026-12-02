@@ -175,5 +175,15 @@ Fresh `wf-design-reviewer` (wf_9657864e221abb10) on `b897bd1`, packet `R05`. Raw
 | V09 | minor | Deadline reference time mismatch | **Repaired.** One reference time, 20:18 UTC, 49 h 41 min |
 **Not yet rechecked:** V01–V09. Round 7 (packet `R06`) rechecks LC §4 only. If it returns a major, the rows stay open and I stop and report. A review cap is not a pass.
 
+## Round 7 (third run): very narrow recheck of LC §4
+Fresh `wf-design-reviewer` (wf_71a8bc05fd217764) on `a8af756`, packet `R06`. Raw report: `00-REVIEW-ROUND7-DOCS-RAW.md`. **NEEDS_CHANGES: 0 blocker, 1 major (W01), 3 minor (W02–W04).** V01–V09 all hold. Trend of docs/domain findings by round: 8 major (round 4), 6 (round 5), 2 (round 6), 1 (round 7).
+| ID | Sev. | Issue | Disposition |
+|---|---|---|---|
+| W01 | major | Evaluation never ended for a reviewed return, so accepting R1 could stale R1 and block readiness forever | **Repaired.** Only `received` and `stale-review` returns are evaluated; `ReturnReviewed` ends evaluation and stores the acknowledged causes; a return's own acceptance is not a change to itself; §5 lists only returns awaiting review; example 40 |
+| W02 | minor | `identityItems` identity and "confirmed" undefined | **Repaired.** `identityItemId` = SHA-256 of RFC 8785 JSON of `{anchor, fromObservationKey, toObservationKey}`, independent of comparison event and review state; example 41 |
+| W03 | minor | Stale round wording in matrix, STATE, plan, amendment record | **Repaired** (round numbers restated; matrix regenerated) |
+| W04 | minor | "Rows the return cites" and "different digest" wording | **Repaired** |
+**Not yet rechecked:** W01–W04. Round 8 (packet `R07`) is the last recheck I will run in this session. A major there leaves the rows open and I report it to the owner. A review cap is not a pass.
+
 ## Final standing
 No blocker in any round. Round 3 judged that none of its findings blocks closing Phase 00 *as described* (open, with owner gates). Phase 00 is still **not closed**, for the owner gates in STATE, not for review reasons.
