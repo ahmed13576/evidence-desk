@@ -1,0 +1,7 @@
+M0 pristine copy (expect exit=0):   exit=0 | 
+M1 config lacks resolve_model_ids:  exit=1 | AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+M2 unquoted @mcp in an agent file:  exit=1 | AssertionError [ERR_ASSERTION]: gsd-verifier.md: unquoted tools element @mcp
+M3 orchestratorExec added:          exit=1 | AssertionError [ERR_ASSERTION]: descriptor must not define orchestratorExec
+M4 alias manifest entry removed:    exit=1 | AssertionError [ERR_ASSERTION]: alias manifest patch missing
+M5 config.json deleted:             exit=1 | AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+M6 all restored (expect exit=0):    exit=0 | 

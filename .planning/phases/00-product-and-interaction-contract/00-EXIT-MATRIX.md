@@ -9,12 +9,12 @@ Evidence paths are relative to `.planning/phases/00-product-and-interaction-cont
 |---|---|---|---|---|
 | A1 | P | Exit evidence: spec traceability | MET | .planning/REQUIREMENTS.md index (R1–R12 → phase, example, LC section). REV records that the reviewer checked R-number citations |
 | A2 | P | Exit evidence: two evaluated layout alternatives "after authorization" | PARTIAL | LAY compares register-led and revision-led on four named tasks, informed by REF. **Written only.** The rendered prototype is DC step 3's "future implementation phase" duty and is assigned to Phase 02. This row is not claimed as the interactive prototype gate |
-| A3 | P | Exit evidence: adversarial plan review | PENDING final review | First review (18 findings, NEEDS_CHANGES) is in REV. The fresh review of the final revision has not run when this row was written |
+| A3 | P | Exit evidence: adversarial plan review | PARTIAL | Rounds 1, 2a, 2b and 3 ran (REV). Round 3 returned NEEDS_CHANGES (4 major). Those fixes are **not independently re-reviewed**, because the runbook's two-loop limit is reached. Reported to the owner |
 | A4 | P | Exit evidence: capability/version inventory | MET | PRE "Capability and version inventory"; VER §1–§3 |
 | A5 | P | No unsupported platform claims | MET | VER §5 "Not tested"; docs/KIRO-EVIDENCE.md separates Kiro from Codex work |
 | A6 | P | Goal: "chosen desk layout, domain cases and version-matched GSD setup" | PARTIAL / OWNER | Domain cases: LC §2–§6. GSD setup: compatibility patch merged and verified (VER §1) with disclosed limits. Layout: **provisional**, confirmed only by the Phase 02 prototype (D18). Owner must also select the reference pair |
 | A7 | P | Success criterion 2: "Proposed only; no prototype or native GSD run recorded" | MET | No prototype built, no native GSD workflow run, `init` is metadata only (VER §1) |
-| A8 | P | Success criterion 3: matching verification and review evidence at the final tested revision | PENDING | Becomes MET only when VER, REV and STATE cite the same final SHA and the final review's verdict is recorded |
+| A8 | P | Success criterion 3: matching verification and review evidence at the final tested revision | PENDING | Becomes MET only when VER, REV and STATE cite the same final SHA. The final review's verdict is NEEDS_CHANGES with fixes unreviewed, so this stays PENDING until the owner accepts that |
 | A9 | P | Phase artifact convention: CONTEXT, PLAN, REVIEW, VERIFICATION, SUMMARY, LEARNINGS "as those steps occur"; "Do not prefill pass reports" | PENDING | SUMMARY and LEARNINGS exist only if the phase closes |
 | A10 | P | Contest cut: "Evaluate remaining time after 00" | PARTIAL / OWNER | Release slice and cut order defined (LC §9). **No deadline date exists in the repo** (grep of docs/SUBMISSION.md, FIELD-PRODUCT-PLAN, ROADMAP, README), so remaining time cannot be computed. The owner supplies the date |
 | A11 | P | Plan sizes "2–4 vertical tasks" (plan convention) | OWNER | 00-01-PLAN has 4 **document** tasks, not vertical slices. Phase 00 delivers no software, so I propose the deviation, but the roadmap convention is the owner's to waive. Listed in STATE open gates |
@@ -33,7 +33,7 @@ Evidence paths are relative to `.planning/phases/00-product-and-interaction-cont
 | B9 | P | Interaction specification table (choose issue, compare, drawer, revision rail, decision, restore, print) | MET | Existing table plus "Motion by frequency" and "Keyboard map" |
 | B10 | P | Skills' tradeoffs resolved (Apple continuity vs Emil frequency) | MET | DC "Motion by frequency" and the new "Easing and timing rules". Written after loading `apple-design`, `emil-design-eng`, `frontend-ui-engineering`; this closed three gaps in my first draft (reduced motion, easing rules, press feedback) |
 | B11 | P | Component and state architecture (shared selection state, one owner of decisions) | MET | DC "Linked selection model": one `Selection` store keyed by `pointKey` / `observationKey` |
-| B12 | F | Finish gate: 320/768/1024/1440 + actual 200% zoom; keyboard-only flow; screen reader; contrast; storage failure; response measurements; interrupted drawer; Before/After/Why | N/A-P0 for features; **starter checked** | Starter checks at 4 viewports on Node 24, keyboard, focus visibility, reduced motion, contrast (VER §4). Real 200% zoom, screen reader, touch **untested** (VER §5) |
+| B12 | F | Finish gate: 320/768/1024/1440 + actual 200% zoom; keyboard-only flow; screen reader; contrast; storage failure; response measurements; interrupted drawer; Before/After/Why | N/A-P0 | Feature acceptance is a later phase. Starter-only checks were run: 4 viewports on Node 24, keyboard, focus visibility, reduced motion, contrast (VER §4). Real 200% zoom, screen reader, touch **untested** (VER §5) |
 | B13 | P | Reduced motion/transparency/contrast fallbacks | MET | DC "Reduced motion is gentler, not absent", "Opaque by default". MDN check recorded for the transparency query (limited availability) |
 
 ## C. docs/FIELD-PRODUCT-PLAN.md
@@ -58,11 +58,11 @@ Evidence paths are relative to `.planning/phases/00-product-and-interaction-cont
 |---|---|---|---|---|
 | D1 | P | One orchestrator; at most two specialists; bound to existing GSD agents; roles with triggers | MET | This session: orchestrator (me) plus reviewers described in REV. VER §2 |
 | D2 | P | "Inspect each selected agent's actual tool/resource frontmatter before dispatch" | PARTIAL | YAML-parsed all 35 agents: 3 invalid (VER §2). Fixed in the repo and guarded by a new test. **Dispatch of those three still fails in this session** and the personal bundle has the same defect, so the duty is met for the repo and open for the bundle |
-| D3 | P | Delegation packet: phase/task, baseline, inputs, outputs, invariants, checks, tools, budget, PASS/NEEDS_CHANGES/BLOCKED, no scope expansion | MET | The two probes and the reviewers received packets with those fields (prompts recorded in the workflow runs) |
+| D3 | P | Delegation packet: phase/task, baseline, inputs, outputs, invariants, checks, tools, budget, PASS/NEEDS_CHANGES/BLOCKED, no scope expansion | PARTIAL | Five packets (two probes, two final reviews, the round 3 recheck) were issued with those fields. **Their text is not committed**: it lives in this session's workflow runs only, so the repo cannot show it. Round 3's reviewer flagged this as weaker than stated |
 | D4 | P | Record the selected model and reason; do not invent IDs | MET | Probes: launcher reported `claude-sonnet-5.5`. Earlier first review: "model auto, not observable". Orchestrator session: "Claude Sonnet 5.5" per session context. Exact model of the first review remains unknown |
 | D5 | P | Children cannot spawn children; only the orchestrator edits shared status | MET | Probes were read-only with "no spawning". STATE edited only by the orchestrator |
 | D6 | P | Verify child permissions match the scoped parent policy before an unattended run | OWNER | Not testable without altering permissions, which is forbidden here. This is a setup-session duty (KIRO-AUTONOMY-PLAN). Not waived: it blocks any unattended run, not Phase 00 |
-| D7 | P | Review/repair limited to two loops | PENDING | Count recorded in REV after the rounds run |
+| D7 | P | Review/repair limited to two loops | MET | One initial review plus two recheck rounds (2a/2b, then 3). The cap is reached; the remaining findings are reported, not looped |
 | D8 | P | No competing framework; do not rerun patch-agents or install | MET | No installer run, no permission change (VER; git diff of .kiro limited to three agent lines) |
 
 ## E. docs/KIRO-RUNBOOK.md
@@ -78,14 +78,14 @@ Evidence paths are relative to `.planning/phases/00-product-and-interaction-cont
 | E8 | P | KIRO-EVIDENCE record, Codex vs Kiro separated | MET | docs/KIRO-EVIDENCE.md |
 | E9 | P | Native GSD invocation map | PARTIAL | 13 skills present and references resolve (VER §1). No end-to-end `/gsd-plan-phase` run, because it would plan Phase 1 |
 | E10 | P | Stop/resume discipline: STATE records phase/task, revision, dirty files, tests, blocker, next action | PENDING | STATE is updated at the final commit; this row becomes MET when STATE carries the final SHA |
-| E11 | P | Adversarial review prompt covers: wrong-asset, changed mapping, stale correction, absent-vs-deleted, duplicate return, partial write, corrupt restore, inaccessible control, misleading readiness | PARTIAL / PENDING | The first reviewer's prompt listed these. The final reviewer's coverage is recorded in REV after it runs |
+| E11 | P | Adversarial review prompt covers: wrong-asset, changed mapping, stale correction, absent-vs-deleted, duplicate return, partial write, corrupt restore, inaccessible control, misleading readiness | PARTIAL | Round 1's prompt listed them; round 2a attacked identity, restore, readiness and keyboard; round 3 attacked duplicates and stale handling in a two-tab and restore scenario. No reviewer exercised an implementation, because none exists |
 | E12 | F | Future execution authorization and implementation master prompt | N/A-P0 | Not authorized. Recorded in STATE |
 
 ## F. docs/KIRO-AUTONOMY-PLAN.md (proposal only; no setup authorized)
 | # | Type | Requirement | Status | Evidence / gap |
 |---|---|---|---|---|
 | F1 | P | No claim of unattended mode, no permission edits, no "trust-all" | MET | No settings or permission file changed. The compat descriptor omits the trust-all-tools command (VER §1) |
-| F2 | P | Capture one representative prompt's rule/scope | N/A-P0 (setup session) | The cloud sandbox has no such prompt to capture, and the plan reserves this for a separate authorization |
+| F2 | P | Capture one representative prompt's rule/scope | N/A-P0 | The cloud sandbox has no such prompt to capture, and the plan reserves this for a separate authorization |
 | F3 | P | Distinguish IDE editor launcher from headless CLI; verify harness | MET | `kiro`/`kiro-cli` are not on PATH (PRE). No headless claim |
 | F4 | P | "Configuration alone is not proof of active protection" | MET | The sandbox runs under bubblewrap (visible in process listing); no claim of protection is made beyond that observation |
 | F5 | P | Protect originals outside the writable workspace; D10 "full access cannot guarantee no deletion" | MET | Nothing deleted this session. A scratch folder `/projects/sandbox/.scratch-gsd` was created and **left in place**. It is outside the repo |
@@ -98,7 +98,7 @@ Evidence paths are relative to `.planning/phases/00-product-and-interaction-cont
 | G2 | P | T00 bullet 2: prototype/evaluate two desk layouts "after implementation authorization" | PARTIAL | Paper evaluation done. The text says "after implementation authorization", which is not given. **A written-only comparison does not satisfy a required interactive prototype gate**, so this stays open, assigned to Phase 02 |
 | G3 | P | T00 bullet 3: native GSD runtime/phase discovery and version-matched tools; preserve Kiro storage layout | PARTIAL | VER §1: phase discovery and `init` metadata work. Phase 0 reserved (D15). Not met: end-to-end native planning, an upstream-certified runtime, and a descriptor that passes the engine validator (reviewer A01). The Windows storage layout was not touched and not inspected from the cloud |
 | G4 | P | T00 bullet 4: adversarial plan review, locked decisions, bounded release scope | MET | REV, DECISIONS D15–D24, LC §9 |
-| G5 | F | R1–R12 acceptance statements | N/A-P0 (F rows) | Each has an owning phase and example in .planning/REQUIREMENTS.md and LC |
+| G5 | F | R1–R12 acceptance statements | N/A-P0 | Each has an owning phase and example in .planning/REQUIREMENTS.md and LC |
 | G6 | P | Spec design.md Identity: tuple, NFC, units, hashing, values never in identity | MET | LC §2 refines (pointKey, observationKey, anchor); design.md carries a pointer saying LC governs where more specific |
 | G7 | P | Spec design.md four-row case: 3 identities, 4 values, 1 conflict, 6.8 mm in 24 orders | MET | LC §2 "P-17 invariant"; reviewer re-derived from fixtures; starter test and browser check pass on Node 24 (VER §1, §4) |
 | G8 | P | design.md adversarial list (same grid two tanks; same raw source two mappings; smaller scope; equivalent units; wrong-case return; duplicate packet changed content; accepted decision then new evidence; two tabs; failed write; corrupted manifest; stale handoff; future schema; script text; formulas; identifiers over limit) | MET | LC §2 (tank, units, exact reimport, receiver-limit ID), §3 (smaller scope, mapping), §4 (returns, decisions), §5 (stale handoff), §6 (writes, manifest, schema, script and formula text) |
@@ -107,11 +107,12 @@ Evidence paths are relative to `.planning/phases/00-product-and-interaction-cont
 | G11 | P | "Do not maintain divergent completion states"; spec checkboxes authoritative | MET | T00 notes only, **unchecked** until close |
 
 ## H. Gates that decide whether Phase 00 may close
-Rows that are not MET at this revision (generated from the tables above; none is hidden):
+Rows that are neither MET nor N/A-P0 at this revision (generated from the tables above). The N/A-P0 rows (B4, B5, B12, E12, F2, F6, G5) belong to later phases or a setup session, and their definitions are cited in their own rows:
 | Row | Status | What closes it | Who |
 |---|---|---|---|
 | A2, G2 | PARTIAL | Interactive layout prototype. Not permitted in Phase 00; Phase 02 owns it. A written-only comparison never satisfies it | Owner decides whether Phase 00 may close with this deferred in writing |
-| A3, A8, D7, E11 | PENDING | Final-revision review verdict recorded in REV at the same SHA as VER and STATE | Orchestrator |
+| A3, E11, D3 | PARTIAL | Round 3 fixes are unreviewed (loop cap reached); delegation packet text is not committed | Owner decides whether to accept or grant another review |
+| A8 | PENDING | Same SHA in VER, REV and STATE, and an accepted review verdict | Orchestrator / Owner |
 | A6, G3 | PARTIAL | Layout provisional (D18); GSD end-to-end native planning and descriptor validator pass not achieved | Owner / Codex |
 | A9, E6 | PENDING / PARTIAL | SUMMARY and LEARNINGS exist only when the phase actually closes | Orchestrator |
 | A10, C12 | OWNER | A submission or deadline date | Owner |

@@ -1,6 +1,6 @@
 # Phase 00 verification — observed results
 Run 2026-12-02 in the Kiro Web cloud sandbox (Amazon Linux 2023, kernel 6.1.190, bash under bubblewrap). Node 24 means the explicit binary `/root/.nvm/versions/node/v24.22.1/bin/node` (v24.22.1). The PATH default is v22.23.4, and probes run by dispatched agents used it.
-Tested code/test state: merge commit `290d1c8` plus the uncommitted test-environment fix and three agent-frontmatter fixes described below. The **final tested revision SHA** is recorded in STATE.md. Anything run only on Node 22 is labelled.
+Tested code/test state: the Linux results in §1–§4 were produced at merge `290d1c8` plus the test-environment fix and three agent-frontmatter fixes (committed in `e2182cb`). The test file gained guards after that (committed in `25b10b4`) and was re-run: `node test/gsd-kiro-compatibility.cjs` and `node --test` passed, with mutation checks in `evidence/mutation-check.sh` and its recorded output `evidence/mutation-check.output.txt`. The final commit SHA is in the revision log at the top of STATE.md. Anything run only on Node 22 is labelled.
 All of this verifies the **starter, tooling and planning documents**. It verifies no Evidence Desk feature (R1–R12 implementation acceptance belongs to Phases 01–06).
 
 ## 1. Compatibility patch ce7561e (Codex, merged without conflict)

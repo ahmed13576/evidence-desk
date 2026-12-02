@@ -5,8 +5,8 @@ Three independent read-only reviews, each in a separate context. Raw reports are
 | 1 | `gsd-plan-checker`, workflow wf_21c91a01271f2a4b; model "auto", not observable | working tree over 79e4271 | 00-REVIEW-RAW.md | NEEDS_CHANGES: 0 blocker, 9 major, 9 minor (F01–F18; counted from the report's table) |
 | 2a | fresh `wf-design-reviewer`, wf_fd9022bd1ef18538; launcher reported `claude-sonnet-5.5`, effort high | e2182cb | 00-REVIEW-FINAL-DOCS-RAW.md | NEEDS_CHANGES: 0 blocker, 8 major, 8 minor (N01–N16); reopened 18: 14 resolved, 4 partial |
 | 2b | fresh `wf-code-reviewer` on the Kiro adapter, wf_03a15bcfbcb38af1; same launcher report | e2182cb | 00-REVIEW-ADAPTER-RAW.md | PASS: 0 blocker, 0 major, 9 minor (A01–A09) |
-| 3 | recheck of the fixes below | see "Round 3" at the end | pending when this file was last written | — |
-Limit: the runbook caps review/repair at two loops. Round 3 is the second loop. Anything it leaves open is reported to the owner and not iterated.
+| 3 | fresh `wf-design-reviewer`, wf_35e0490024bacbf9 | 25b10b4 | 00-REVIEW-ROUND3-RAW.md | NEEDS_CHANGES: 0 blocker, 4 major, 5 minor (R01–R09) |
+Limit: the runbook caps review/repair at two loops. Here: one initial review, then fix loop 1 (checked by rounds 2a and 2b), then fix loop 2 (checked by round 3). Fix loop 2's own repairs are not re-reviewed; what remains is reported to the owner and not iterated.
 
 ## Round 1 findings F01–F18, reopened by round 2a
 | ID | Round 1 issue | Round 2a verdict | Final disposition |
@@ -70,5 +70,22 @@ Also added at the reviewer's suggestion: a test assertion that the descriptor ha
 - The reviews read documents; none exercised an implementation, because none exists.
 - The coverage example mixes a real baseline with a synthetic incoming file. It is labelled that way.
 
-## Round 3
-Written after round 3 returns. If this heading has no content below it, round 3 has not been recorded.
+## Round 3 (final loop; the runbook caps review/repair at two loops)
+Reviewer: fresh `wf-design-reviewer` session, wf_35e0490024bacbf9, launcher-reported `claude-sonnet-5.5`, on commit `25b10b4`. Raw report: 00-REVIEW-ROUND3-RAW.md. **Verdict NEEDS_CHANGES: 0 blocker, 4 major (R01–R04), 5 minor (R05–R09)** (counts from the report's table). It confirmed N01, N03–N11, N13, N15, N16 and F14 resolved; N02, F07 and F10 partial. It recomputed my coverage numbers (397, 23, 17, 171, 226) and found them correct, and confirmed 9 of 10 sampled MET rows.
+I checked the reviewer's claims before acting. R01, R08 (22 non-MET rows, 7 N/A-P0) and D3 (packets not committed) are accurate. I disagree with one detail: the descriptor assertions use `node:assert/strict`, where `equal` is strict, so they are not loose.
+| ID | Sev. | Issue | Disposition |
+|---|---|---|---|
+| R01 | major | REQUIREMENTS R7 row kept the old per-point staleness rule | **Fixed** (row now matches LC §4) |
+| R02 | major | `baseRevision` undefined relative to the export event; stale is routine; Accept-from-stale unspecified | **Fixed in LC §4.** `baseRevision` is the export event's resulting revision. Stale review is stated as a normal non-blocking state; Accept needs acknowledgement of the cause label. Making unrelated activity not stale would need an owner amendment of R7.4, which is **offered to the owner as a question, not applied** |
+| R03 | major | Restored case revision numbering undefined | **Fixed.** Restored case continues the original's sequence; pre-export returns are labelled "case restored since the request" |
+| R04 | major | Cross-case duplicate race, differing digests, re-imported conflicts, lookup order, cross-browser limit | **Fixed in LC §6/§4.** Unique-key index written in the same transaction; conflicts detected by packetId across cases; re-import of a noted conflict appends nothing; current case checked first; cross-browser duplicates declared undetectable |
+| R05 | minor | Dead end after "already received in case A" | **Fixed.** The message names where the return lives |
+| R06 | minor | Canonical JSON undefined; mismatch outcome; date edge cases | **Fixed.** RFC 8785 (checked at rfc-editor.org); recompute and reject on mismatch; every row must match the confirmed format; preview shows the canonical date |
+| R07 | minor | `originalEvidenceRef` undefined; no digests on packets/returns in the bundle | **Fixed** |
+| R08 | minor | §H omitted N/A rows; stale A3/E11 text; status vocabulary | **Fixed.** §H states which rows it excludes; statuses refreshed; D7 now MET |
+| R09 | minor | VER named an uncommitted state; mutation claim unrecorded | **Fixed.** VER corrected; `evidence/mutation-check.sh` and its real output are committed |
+Also: D3 downgraded to PARTIAL because the delegation packet text is not in the repo.
+**These fixes are not independently re-reviewed.** The loop cap is reached. The owner can accept them or grant one more review pass.
+
+## Final standing
+No blocker in any round. Round 3 judged that none of its findings blocks closing Phase 00 *as described* (open, with owner gates). Phase 00 is still **not closed**, for the owner gates in STATE, not for review reasons.
