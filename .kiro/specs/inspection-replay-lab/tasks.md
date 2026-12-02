@@ -3,9 +3,13 @@ All tasks are unchecked. The existing starter is a baseline, not completion evid
 
 - [ ] T00. Confirm product, interaction and execution contracts (Phase 00)
   - Read supplied design skills through DESIGN-CONTRACT; inspect two permitted reference screens.
+    - 2026-12-02: interaction specification added to DESIGN-CONTRACT. Reference screens **open** (owner to name them).
   - After implementation authorization, prototype/evaluate two desk layouts against source-tracing tasks.
+    - 2026-12-02: paper evaluation in .planning/phases/00-product-and-interaction-contract/00-LAYOUT-ALTERNATIVES.md; rendered prototype assigned to T02.
   - Confirm native GSD runtime/phase discovery and version-matched tools; preserve Kiro storage layout.
+    - 2026-12-02: runtime-identity 1.19.0 OK; phases 1–7 discovered, phase 0 reserved (D15); `init.*` **blocked**: runtime `kiro` unregistered. See 00-PREFLIGHT.md.
   - Produce adversarial plan review, locked decisions and bounded release scope.
+    - 2026-12-02: 00-REVIEW.md, D15–D21, release slice in 00-LIFECYCLE-CONTRACT §9.
   - _Requirements: R9, R12_
 
 - [ ] T01. Receive and recover a case (Phase 1; depends T00)

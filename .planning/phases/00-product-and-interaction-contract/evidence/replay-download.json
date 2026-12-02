@@ -1,0 +1,381 @@
+{
+  "format": "inspection-replay.example.v1",
+  "sourceSha256": "8e0ffb0a4668056e3b2610f19000c770a9e9e3a6636e62ac4cfd7530037f4931",
+  "rows": [
+    {
+      "id": "sheet-01:A",
+      "panel": "P-17",
+      "date": "2026-03-01",
+      "thicknessMm": 7.6
+    },
+    {
+      "id": "sheet-01:B",
+      "panel": "P-17",
+      "date": "2026-03-08",
+      "thicknessMm": 7.4
+    },
+    {
+      "id": "sheet-01:C",
+      "panel": "P-17",
+      "date": "2026-03-15",
+      "thicknessMm": 7.2
+    },
+    {
+      "id": "sheet-01:D",
+      "panel": "P-17",
+      "date": "2026-03-15",
+      "thicknessMm": 6.8
+    }
+  ],
+  "selectedOrder": [
+    "sheet-01:D",
+    "sheet-01:C",
+    "sheet-01:B",
+    "sheet-01:A"
+  ],
+  "amendment": {
+    "id": "amendment-01",
+    "original": "sheet-01:C",
+    "replacement": "sheet-01:D",
+    "note": "The synthetic amendment identifies D as the corrected entry for C."
+  },
+  "amendmentSha256": "f7503e148d81057817570821a318dfc641017e40496ae662725a63c942db529c",
+  "runs": [
+    {
+      "order": [
+        "sheet-01:A",
+        "sheet-01:B",
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "illustrative": "sheet-01:D",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:A",
+        "sheet-01:B",
+        "sheet-01:D",
+        "sheet-01:C"
+      ],
+      "illustrative": "sheet-01:C",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:A",
+        "sheet-01:C",
+        "sheet-01:B",
+        "sheet-01:D"
+      ],
+      "illustrative": "sheet-01:D",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:A",
+        "sheet-01:C",
+        "sheet-01:D",
+        "sheet-01:B"
+      ],
+      "illustrative": "sheet-01:D",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:A",
+        "sheet-01:D",
+        "sheet-01:B",
+        "sheet-01:C"
+      ],
+      "illustrative": "sheet-01:C",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:A",
+        "sheet-01:D",
+        "sheet-01:C",
+        "sheet-01:B"
+      ],
+      "illustrative": "sheet-01:C",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:B",
+        "sheet-01:A",
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "illustrative": "sheet-01:D",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:B",
+        "sheet-01:A",
+        "sheet-01:D",
+        "sheet-01:C"
+      ],
+      "illustrative": "sheet-01:C",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:B",
+        "sheet-01:C",
+        "sheet-01:A",
+        "sheet-01:D"
+      ],
+      "illustrative": "sheet-01:D",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:B",
+        "sheet-01:C",
+        "sheet-01:D",
+        "sheet-01:A"
+      ],
+      "illustrative": "sheet-01:D",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:B",
+        "sheet-01:D",
+        "sheet-01:A",
+        "sheet-01:C"
+      ],
+      "illustrative": "sheet-01:C",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:B",
+        "sheet-01:D",
+        "sheet-01:C",
+        "sheet-01:A"
+      ],
+      "illustrative": "sheet-01:C",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:C",
+        "sheet-01:A",
+        "sheet-01:B",
+        "sheet-01:D"
+      ],
+      "illustrative": "sheet-01:D",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:C",
+        "sheet-01:A",
+        "sheet-01:D",
+        "sheet-01:B"
+      ],
+      "illustrative": "sheet-01:D",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:C",
+        "sheet-01:B",
+        "sheet-01:A",
+        "sheet-01:D"
+      ],
+      "illustrative": "sheet-01:D",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:C",
+        "sheet-01:B",
+        "sheet-01:D",
+        "sheet-01:A"
+      ],
+      "illustrative": "sheet-01:D",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:C",
+        "sheet-01:D",
+        "sheet-01:A",
+        "sheet-01:B"
+      ],
+      "illustrative": "sheet-01:D",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:C",
+        "sheet-01:D",
+        "sheet-01:B",
+        "sheet-01:A"
+      ],
+      "illustrative": "sheet-01:D",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:D",
+        "sheet-01:A",
+        "sheet-01:B",
+        "sheet-01:C"
+      ],
+      "illustrative": "sheet-01:C",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:D",
+        "sheet-01:A",
+        "sheet-01:C",
+        "sheet-01:B"
+      ],
+      "illustrative": "sheet-01:C",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:D",
+        "sheet-01:B",
+        "sheet-01:A",
+        "sheet-01:C"
+      ],
+      "illustrative": "sheet-01:C",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:D",
+        "sheet-01:B",
+        "sheet-01:C",
+        "sheet-01:A"
+      ],
+      "illustrative": "sheet-01:C",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:D",
+        "sheet-01:C",
+        "sheet-01:A",
+        "sheet-01:B"
+      ],
+      "illustrative": "sheet-01:C",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    },
+    {
+      "order": [
+        "sheet-01:D",
+        "sheet-01:C",
+        "sheet-01:B",
+        "sheet-01:A"
+      ],
+      "illustrative": "sheet-01:C",
+      "conflict": [
+        "sheet-01:C",
+        "sheet-01:D"
+      ],
+      "corrected": "sheet-01:D"
+    }
+  ]
+}

@@ -1,20 +1,23 @@
 # Requirement ownership and evidence index
 Authoritative acceptance wording: ../.kiro/specs/inspection-replay-lab/requirements.md.
-All expanded capabilities are planned, not verified.
+All expanded capabilities are planned, not verified. Rules and examples behind each row: phases/00-product-and-interaction-contract/00-LIFECYCLE-CONTRACT.md (LC §n) and docs/DESIGN-CONTRACT.md "Phase 00 interaction specification" (DC).
 
-| Requirement | Primary phase | Mandatory verification example |
-|---|---|---|
-| R1 — explicit import | 01 | Quoted/multiline CSV, ambiguous date/unit, source bytes retained |
-| R2 — deterministic identity | 01/03 | Wrong tank/same grid, exact reimport, all 24 synthetic orders |
-| R3 — append-only review | 03 | Missing evidence, stale candidate set, new evidence reopens |
-| R4 — handoff/adapter | 05/07 | Blocked selection, exclusions, actual receiver before compatibility |
-| R5 — local verification | 01/06 | Reload, real UI interactions, public dataset attribution/counts |
-| R6 — revision comparison | 02 | Added/changed/absent/unmappable; mismatched scope is explicit |
-| R7 — field return lifecycle | 04 | Wrong case/point, duplicate packet, stale reply, no automatic acceptance |
-| R8 — portable recovery | 01/05 | Failed transaction, two tabs, corrupt bundle, clean-browser restoration |
-| R9 — design/accessibility | 00/02/06 | Linked selection, four viewports, keyboard, reduced motion, 200% zoom |
-| R10 — evidence history | 03 | Recorded revision replay, preserved source, historical/current distinction |
-| R11 — readiness/scope | 04/05 | Missing scope is unknown, stale handoff visible, no safety verdict |
-| R12 — truthful release | 06 | Tested revision, Kiro evidence, claims/limits, clean-clone verification |
+| Requirement | Primary phase | Mandatory verification example | Rule source | Evidence location (when run) |
+|---|---|---|---|---|
+| R1 — explicit import | 01 | Quoted/multiline CSV, ambiguous date/unit, source bytes retained, physical start line on quarantine (R1.3), 0.7874 in = 20.00 mm (R1.4); P-17 blocked until batch context entered | LC §2 | phases/01-*/ |
+| R2 — deterministic identity | 01/03 | Wrong tank/same grid, corroborated vs uncorroborated anchor move, duplicate anchor in one file, exact reimport, all 24 P-17 orders (3 identities, 4 values, 1 conflict, 6.8 mm after amendment) | LC §2 | phases/01-*/, 03-*/ |
+| R3 — append-only review | 03 | Missing citation, stale expectedRevision, new candidate reopens decision | LC §4 | phases/03-*/ |
+| R4 — handoff/adapter | 05/07 | Blocked selection, manifest contents, exclusions; FlawCheck export disabled and labeled until receiver verified | LC §5 (package rules; examples deferred to Phase 05 plan) | phases/05-*/, 07-*/ |
+| R5 — local verification | 01/06 | Reload, real UI interactions, WBT-S6 420/40 counts + attribution; R5.3 approved real sample deferred until supplied | LC §7 | phases/01-*/, 06-*/ |
+| R6 — revision comparison | 02 | Added/changed/absent/outside-scope/identity-changed/reinterpreted/unmappable; campaign-only file shows "Not covered"; never "deleted" | LC §3 | phases/02-*/ |
+| R7 — field return lifecycle | 04 | Wrong case/point, same-ID different digest (ReturnConflictNoted), duplicate, stale only on point effective revision, return to restored case, no automatic acceptance | LC §4, §6 | phases/04-*/ |
+| R8 — portable recovery | 01/05 | Injected write failure, two tabs same point (rejected) vs different point (rebased), corrupt/truncated/digest-mismatch/future-schema bundle, clean-browser restore as new case | LC §6 | phases/01-*/, 05-*/ |
+| R9 — design/accessibility | 00/02/06 | Linked selection, keyboard map, four viewports, reduced motion, 200% zoom, no stale pane | DC | phases/00-*/ (contract), 02-*/, 06-*/ |
+| R10 — evidence history | 03 | Historical banner, decisions known at revision only, superseded labeling | LC §4, DC | phases/03-*/ |
+| R11 — readiness/scope | 04/05 | Full blocker categories, unknown coverage wording, outdated handoff, exclusion reasons (R11.4), no "ready/safe" alone | LC §5 | phases/04-*/, 05-*/ |
+| R12 — truthful release | 06 | Tested revision, Kiro evidence separate from Codex starter, claims/limits, clean clone; R12.4 field impact deferred to Phase 07 | docs/KIRO-EVIDENCE.md, LC §7 | phases/06-*/ |
 
-Record executed evidence links here only after the corresponding checks run.
+## Executed evidence
+| Date | Revision | Scope | Location |
+|---|---|---|---|
+| 2026-12-02 | 79e4271 (app files) | Starter readiness only: 2/2 tests (Node 22 and 24), replay + register click-through (Node 22; core steps re-run on Node 24), 320 px overflow (Node 22). Does **not** verify R1–R12 | phases/00-product-and-interaction-contract/00-PREFLIGHT.md |

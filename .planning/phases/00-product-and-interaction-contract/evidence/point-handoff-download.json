@@ -1,0 +1,90 @@
+{
+  "format": "inspection-replay.field-question.v1",
+  "source": "https://doi.org/10.5281/zenodo.16780668",
+  "subsetSha256": "8c26e56b4063bf97f760e6b334e828687197d7be51450672e57bb23d4ae387d4",
+  "tank": "WBT-S6",
+  "point": "A5",
+  "question": "Phase 00 preflight: confirm grid reference against drawing.",
+  "measurements": [
+    {
+      "readingId": "2815",
+      "tank": "WBT-S6",
+      "point": "A5",
+      "mm": "19.97",
+      "date": "2016-07-01",
+      "sourceRow": 241
+    },
+    {
+      "readingId": "920",
+      "tank": "WBT-S6",
+      "point": "A5",
+      "mm": "19.33",
+      "date": "2018-08-21",
+      "sourceRow": 92
+    },
+    {
+      "readingId": "3883",
+      "tank": "WBT-S6",
+      "point": "A5",
+      "mm": "19.08",
+      "date": "2020-07-06",
+      "sourceRow": 339
+    },
+    {
+      "readingId": "3180",
+      "tank": "WBT-S6",
+      "point": "A5",
+      "mm": "19.79",
+      "date": "2021-02-13",
+      "sourceRow": 271
+    },
+    {
+      "readingId": "1782",
+      "tank": "WBT-S6",
+      "point": "A5",
+      "mm": "19.47",
+      "date": "2021-08-27",
+      "sourceRow": 161
+    },
+    {
+      "readingId": "473",
+      "tank": "WBT-S6",
+      "point": "A5",
+      "mm": "19.71",
+      "date": "2023-04-04",
+      "sourceRow": 48
+    },
+    {
+      "readingId": "4121",
+      "tank": "WBT-S6",
+      "point": "A5",
+      "mm": "19.91",
+      "date": "2023-05-22",
+      "sourceRow": 359
+    },
+    {
+      "readingId": "471",
+      "tank": "WBT-S6",
+      "point": "A5",
+      "mm": "19.29",
+      "date": "2023-12-18",
+      "sourceRow": 47
+    },
+    {
+      "readingId": "651",
+      "tank": "WBT-S6",
+      "point": "A5",
+      "mm": "19.94",
+      "date": "2025-01-24",
+      "sourceRow": 67
+    },
+    {
+      "readingId": "951",
+      "tank": "WBT-S6",
+      "point": "A5",
+      "mm": "19.92",
+      "date": "2025-03-04",
+      "sourceRow": 95
+    }
+  ]
+}

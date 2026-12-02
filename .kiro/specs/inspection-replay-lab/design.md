@@ -52,6 +52,8 @@ Use a schema-versioned JSON manifest with source fingerprint references, project
 ## Evidence Desk expansion (planning revision 2026-12-01)
 The original architecture remains the foundation. The shipped starter is ES modules/HTML; TypeScript/React/IndexedDB are the planned application evolution, not already-installed capabilities. Use docs/DESIGN-CONTRACT.md for screen and motion contracts and docs/AGENT-ORCHESTRATION.md for delivery ownership.
 
+Phase 00 (2026-12-02) refines identity, comparison categories, staleness, readiness wording and failure handling with acceptance examples in .planning/phases/00-product-and-interaction-contract/00-LIFECYCLE-CONTRACT.md. Where that file is more specific, it governs. Where it conflicts with requirements.md, requirements.md wins and the conflict is a defect to report.
+
 ### Domain boundaries
 - Case: stable local case ID and revision; explicit asset/context and optional expected-point scope with provenance.
 - Source/import: original bytes and digest; versioned mapping/parser/identity contract.

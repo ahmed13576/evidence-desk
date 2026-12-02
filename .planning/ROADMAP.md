@@ -33,7 +33,8 @@ Preserve these goals when reconciling with the installed runtime. Plans are not 
 1. Chosen desk layout, domain cases and version-matched GSD setup.
 2. Proposed only; no prototype or native GSD run recorded.
 3. Matching verification and review evidence exists at the final tested revision.
-**Plans**: TBD — planning only
+**Plans**: 1 plan — 00-01-PLAN.md (orchestrator-written; native GSD reserves phase 0, see D15)
+**Status 2026-12-02**: in progress. Preflight, lifecycle/interaction contract, layout paper evaluation and independent review recorded under phases/00-product-and-interaction-contract/. Open: GSD runtime id decision, two reference screens.
 
 ### Phase 1: Receive and recover a case
 **Goal**: Import, confirm units/mapping and reopen the same evidence

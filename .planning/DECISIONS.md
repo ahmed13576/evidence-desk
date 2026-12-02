@@ -16,6 +16,21 @@
 | D13 | Source-compatible file adapter before deeper FlawCheck coupling | Keeps standalone usefulness and later architectural fit |
 | D14 | New capability claims require new observations | Starter tests/screenshots do not verify planned features |
 
+
+## Phase 00 decisions — 2026-12-02 (Kiro Web cloud session; proposed until owner accepts Phase 00)
+| ID | Decision | Reason and consequence |
+|---|---|---|
+| D15 | Keep Phase 00 as a recorded preflight; do not renumber phases | gsd-core 1.19.0 reserves phase 0 (`SENTINEL_RANGES=[0,999]`); native discovery covers 1–7 = Kiro T01–T07 unchanged |
+| D16 | Separate `pointKey [asset, point]`, `observationKey [+type, date]` and scoped evidence anchor; anchor moves need value+unit corroboration | Prevents cross-tank merges and false "identity changed" from renumbering (review F03/F05) |
+| D17 | "Absent from incoming" only inside declared point set **and** date range; otherwise "not covered"; never "deleted" | Campaign-only files must not look like data loss (review F06) |
+| D22 | Case revision is the write token; same-point races reject, unrelated edits rebase; stale returns use point effective revision | Avoids universal staleness (review F10) |
+| D23 | Restore always creates a new case ID with `restoredFrom`; returns accepted through the ancestor link | Keeps outstanding field packets usable after recovery (review F07) |
+| D24 | No browser-reserved keys; pane movement via landmarks, skip links and visible buttons | F6 and Alt+arrows belong to the browser (review F08, D19) |
+| D18 | Revision-led desk chosen on paper; rendered prototype confirms in Phase 02 | No prototype permitted in Phase 00; register mode remains the single-import fallback |
+| D19 | No global revision shortcut; revision radio group uses ←/→ | Alt+←/→ is browser Back/Forward; avoids hijacking navigation |
+| D20 | `.planning/config.json` created only together with the runtime-id decision | Avoids choosing GSD keys twice; health W003 stays until then |
+| D21 | Release slice = Phases 01–05 + Phase 06 evidence; Phase 07 pilot needs external inputs | Smallest complete lifecycle; cut list in 00-LIFECYCLE-CONTRACT §9 |
+
 ## Open inputs for later work
 - IDE 1.4.154 confirmed; separate headless CLI availability, harness, available models and version-matched tool schemas remain to establish.
 - Current repeated-prompt operation and policy scope.

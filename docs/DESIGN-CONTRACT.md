@@ -76,3 +76,50 @@ Local state owns open panels; URL state owns safe view/filter identifiers; the c
 - Review findings in a **Before | After | Why** table, as required by emil-design-eng. Attach evidence and unresolved issues.
 
 Passing this gate proves only the tested scope. It does not establish field adoption.
+
+## Phase 00 interaction specification (2026-12-02, proposed)
+Added by the Phase 00 cloud session. Domain rules referenced here are in .planning/phases/00-product-and-interaction-contract/00-LIFECYCLE-CONTRACT.md. Not implemented.
+
+### Linked selection model
+One `Selection = {caseId, revisionId, pointKey, observationKey?, candidateId?, view}` (key definitions: 00-LIFECYCLE-CONTRACT §2). History shows every observation at `pointKey`. A selected change also sets `observationKey`, which Source and Decision focus on. Owner: a single store. URL holds `case`, `rev`, `point`, `view` (local IDs only). The Changes, History, Source and Decision panes read it; none keeps its own point. Changing selection updates all panes in the same frame. Slow data shows an in-pane "Loading A5…" placeholder labeled with the new point, never the previous point's content (no stale panel).
+| Pane | Shows for the selection | Empty/failure state |
+|---|---|---|
+| Changes | Category, identity, counts with scope | "No differences in compared scope (40 points, 22 observations compared; coverage: all points, 2025)" |
+| History | Observations by date; candidates stacked, never joined by an interpolated line | "One observation only" |
+| Source | Baseline and incoming raw rows with file name, line, raw cells; normalized value beside raw | "Source row unavailable — import X missing" (blocker, not hidden) |
+| Decision | Current decision, its candidate set, history of superseded/reverted events, handoff impact | "Open — no decision" / "Superseded by new evidence" |
+
+### Keyboard map (no motion on any keyboard action)
+| Key | Context | Action |
+|---|---|---|
+| ↑ / ↓ | Change list focused | Previous/next item; panes follow instantly |
+| Home / End | Change list | First/last item |
+| Enter | Change list item | Move focus to Source pane heading (narrow: open detail) |
+| Tab / skip links | Desk | Labelled landmark regions in fixed order (Changes, History, Source, Decision). A skip-link bar at the top of the desk, plus visible "Go to Source", "Go to Decision" and "Back to list" buttons, moves focus between them. No browser-reserved keys (F6, Alt+arrows, Ctrl+L) are captured. Real browser-chrome key behavior is not testable in the cloud sandbox and is listed as such in verification |
+| ← / → | Revision selector (radio group) focused | Previous/next stored revision; Historical banner appears at once. No global revision shortcut: Alt+←/→ is browser Back/Forward |
+| Escape | Drawer/dialog | Close and return focus to its trigger |
+| ← / → | Comparison handle focused | Move 10% of width; Home/End to extremes |
+Single-letter shortcuts are not used. Text fields never lose typed characters to shortcuts.
+
+### Narrow-screen states (768 and 320 CSS px)
+- 1440: three panes (list | history+source | decision inspector). 1024: two (list | tabbed detail). 768/320: list → detail drill-in. The detail has tabs History · Source · Decision and a persistent identity bar "WBT-S6 / A5 · rev 3 (current)".
+- Back from detail restores list scroll position, selection and filter. Browser Back does the same.
+- Field packet at 320: point, question, source excerpt and unit-labeled answer entry come first; history is below. Controls have 44 px target goal. No hover-only actions.
+- Long IDs wrap with `overflow-wrap:anywhere` in identity cells only. Numbers stay unbroken.
+
+### Motion by frequency (Emil) and directness (Apple)
+| Interaction | Frequency | Motion |
+|---|---|---|
+| List navigation, pane sync, tab switch | Hundreds/day | None |
+| Revision change by key/button | Tens/day | None. Historical banner static |
+| Evidence drawer opened by pointer | Tens/day | 180 ms ease-out transform+opacity enter, 140 ms exit; interruptible; keyboard open instant |
+| Comparison handle drag | Occasional | 1:1 with pointer, pointer capture, grab offset kept, extra touches ignored; no easing during drag; release does not commit anything |
+| Revision rail pointer scrub | Occasional | Direct follow; snaps to stored revisions only, no-bounce settle ≤200 ms |
+| Save/validation status | Per action | Static text change; no toast animation |
+Never animated: numbers, warnings, data rows, layout height. `prefers-reduced-motion: reduce` sets all durations to 0 with the same end states. Opaque surfaces are the default for every evidence surface. Translucency on the floating toolbar is added only as progressive enhancement and is removed under `prefers-contrast: more` and, where supported, `prefers-reduced-transparency`. Browser support for that query must be checked against current documentation (MDN or Context7) in the UI phase before relying on it. 2 px focus/selection outlines in all modes.
+
+### Failure and recovery states every view must render
+Loading (labeled with target), empty, parse error list (navigable), storage unavailable, not saved (draft kept + retry), revision conflict (reload current, keep draft), stale review, outdated handoff, restore rejected (reason, current data untouched), historical view (banner + disabled commit actions, "Return to current"). Each has a fixture or injected failure named in its phase PLAN.
+
+### Layout choice
+Evaluated in .planning/phases/00-product-and-interaction-contract/00-LAYOUT-ALTERNATIVES.md. Revision-led is preferred on paper. A rendered prototype check in the first UI phase must confirm it.
