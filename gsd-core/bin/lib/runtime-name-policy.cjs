@@ -475,6 +475,7 @@ function getDirName(runtime) {
  * forces a deliberate update here.
  */
 const RUNTIME_LABELS = {
+    kiro: 'Kiro', // Evidence Desk compatibility adapter
     claude: 'Claude Code',
     opencode: 'OpenCode',
     kilo: 'Kilo',

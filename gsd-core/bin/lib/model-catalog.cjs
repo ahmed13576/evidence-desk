@@ -441,3 +441,6 @@ function mergeEffortTierDefaults(manifest, override, isValid) {
 }
 // ─── Fast mode propagation ───────────────────────────────────────────────────
 exports.RUNTIMES_WITH_FAST_MODE = new Set(['api']);
+
+// Evidence Desk: Kiro uses the session-selected model, not fabricated tier IDs.
+exports.KNOWN_RUNTIMES.add("kiro");
