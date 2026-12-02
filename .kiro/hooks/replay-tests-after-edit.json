@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Replay tests after source edits",
+      "description": "Runs npm test when Kiro edits application or test source.",
+      "trigger": "PostFileSave",
+      "matcher": "(?:^|[/\\\\])(?:src|test|tests)[/\\\\].*\\.(?:[cm]?[jt]s|[jt]sx)$",
+      "enabled": true,
+      "action": {
+        "type": "command",
+        "command": "npm test"
+      },
+      "timeout": 120
+    }
+  ]
+}

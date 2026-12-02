@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Inspection Replay Lab · Panel P-17</title><link rel="stylesheet" href="/style.css">
+<main><header>Inspection Replay Lab <a href="/register.html">Point register</a> <span>Synthetic inspection record</span></header>
+<h1>One panel, two readings.</h1>
+<p>Two entries share the latest inspection date. Change the import order to see what happens when the last entry wins.</p>
+<section><h2>Source sheet</h2><table><thead><tr><th>Entry</th><th>Inspection date</th><th>Thickness</th></tr></thead><tbody id="sheet"></tbody></table>
+<button id="apply" type="button" disabled>Load documented correction</button><p id="amendment" role="status"></p></section>
+<section><h2>Replay the import</h2><label for="order">Import order</label> <select id="order"></select>
+<div class="results" aria-live="polite"><article><h3>Original record</h3><div id="conflict"></div></article><article><h3>Last entry wins</h3><div id="illustrative"></div></article><article><h3>With amendment</h3><div id="corrected"></div></article></div>
+<p id="summary"></p><a id="download" download="panel-p17-replay.json">Download replay JSON</a></section></main><script type="module" src="/src/browser.mjs"></script></html>

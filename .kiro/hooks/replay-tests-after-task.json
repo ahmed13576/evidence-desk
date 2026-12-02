@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Replay tests after a spec task",
+      "description": "Runs the deterministic replay tests after Kiro finishes a spec task. Enable once npm test is ready.",
+      "trigger": "PostTaskExec",
+      "enabled": false,
+      "action": {
+        "type": "command",
+        "command": "npm test"
+      },
+      "timeout": 120
+    }
+  ]
+}

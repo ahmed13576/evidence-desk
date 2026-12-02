@@ -1,0 +1,26 @@
+[
+  {
+    "id": "sheet-01:A",
+    "panel": "P-17",
+    "date": "2026-03-01",
+    "thicknessMm": 7.6
+  },
+  {
+    "id": "sheet-01:B",
+    "panel": "P-17",
+    "date": "2026-03-08",
+    "thicknessMm": 7.4
+  },
+  {
+    "id": "sheet-01:C",
+    "panel": "P-17",
+    "date": "2026-03-15",
+    "thicknessMm": 7.2
+  },
+  {
+    "id": "sheet-01:D",
+    "panel": "P-17",
+    "date": "2026-03-15",
+    "thicknessMm": 6.8
+  }
+]

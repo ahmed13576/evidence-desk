@@ -1,0 +1,4 @@
+data/pudar-wbt-s6.csv -text
+*.mjs text eol=lf
+*.md text eol=lf
+*.json text eol=lf
