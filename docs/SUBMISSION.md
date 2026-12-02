@@ -4,7 +4,7 @@ Start the Devpost description with a field question: Which source reading should
 
 ## Authoring record
 
-FlawCheck started in September 2026. Credit its documented ambiguity finding as prior inspiration; list any newly reused material explicitly. Codex prepared this standalone starter, Kiro scaffold, plans and fixtures on November 30. Data come from Pudar under CC BY 4.0. Record the new work completed in Kiro IDE from the first actual spec revision onward. Keep a short log with date, requirement ID, reviewed diff, test result, hook evidence and one decision Kiro materially influenced. Never backfill Kiro evidence for this starter. The organizers determine eligibility, including whether the actual use of Kiro is sufficient.
+FlawCheck started in September 2026. Credit its documented ambiguity finding as prior inspiration; list any newly reused material explicitly. An external AI coding assistant prepared this standalone starter, Kiro scaffold, plans and fixtures on November 30. Data come from Pudar under CC BY 4.0. Record the new work completed in Kiro IDE from the first actual spec revision onward. Keep a short log with date, requirement ID, reviewed diff, test result, hook evidence and one decision Kiro materially influenced. Never backfill Kiro evidence for this starter. The organizers determine eligibility, including whether the actual use of Kiro is sufficient.
 
 ## Revised video target (2 minutes 45 seconds, only after implemented)
 
