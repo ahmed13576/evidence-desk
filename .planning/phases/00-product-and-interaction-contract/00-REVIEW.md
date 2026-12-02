@@ -185,5 +185,15 @@ Fresh `wf-design-reviewer` (wf_71a8bc05fd217764) on `a8af756`, packet `R06`. Raw
 | W04 | minor | "Rows the return cites" and "different digest" wording | **Repaired** |
 **Not yet rechecked:** W01–W04. Round 8 (packet `R07`) is the last recheck I will run in this session. A major there leaves the rows open and I report it to the owner. A review cap is not a pass.
 
+## Round 8 (third run): last recheck run in this session
+Fresh `wf-design-reviewer` (wf_96537f60b6995eee) on `eb0619d`, packet `R07`. Raw report: `00-REVIEW-ROUND8-DOCS-RAW.md`. **NEEDS_CHANGES: 0 blocker, 2 major (V01, V02), 2 minor (V03, V04).** W01, W03, W04 hold; W02 holds as a definition. Docs/domain majors by round: 8, 6, 2, 1, 2. Every finding is now an edge case of the same R7.4 mechanism, and none is a blocker or needs an owner decision. (Round 8 reuses the IDs V01–V04, which also appear in round 6. The round is the namespace.)
+| ID | Sev. | Issue | Disposition |
+|---|---|---|---|
+| V01 | major | Example 41 (resolving an identity item gives "current") contradicted comparison item 3 (a new decision at the point stales) | **Repaired (option A).** A resolution is a `DecisionRecorded` citing the point's key and counts under item 3, so a reviewer resolving the item after export makes other outstanding returns at the point stale with cause "new decision at A5". Example 41 rewritten. Keeps R7.4 as written. Option B (a separate `IdentityItemResolved` event) is available if the owner prefers |
+| V02 | major | A noted-conflict file was never evaluated, yet could be accepted | **Repaired.** `conflict-noted` is an evaluated state; causes are shown and acknowledged; example 42 |
+| V03 | minor | No reopen path for a reviewed return | **Repaired.** v1 rule stated (never reopened; recovery by a new request or a later decision); example 43. Listed as a possible Phase 04 owner decision |
+| V04 | minor | "or disappears" had no mechanism | **Repaired.** Only an appearing item counts |
+**Not rechecked.** I stopped after round 8 as stated in the round 7 record. The round 8 repairs have had no independent review, so A3, E11, G4, I8, I13 stay open. A review cap is not a pass.
+
 ## Final standing
 No blocker in any round. Round 3 judged that none of its findings blocks closing Phase 00 *as described* (open, with owner gates). Phase 00 is still **not closed**, for the owner gates in STATE, not for review reasons.

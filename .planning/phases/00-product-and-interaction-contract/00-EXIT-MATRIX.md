@@ -10,7 +10,7 @@ Evidence paths are relative to `.planning/phases/00-product-and-interaction-cont
 |---|---|---|---|---|---|
 | A1 | P | Exit evidence: spec traceability | MET | - | `.planning/REQUIREMENTS.md` maps R1 to R12 to a phase, an example and an LC section. Rounds 1 to 3 checked the R-number citations |
 | A2 | P | Exit evidence: two evaluated layout alternatives (now with disposable interactive synthetic prototypes inside Phase 00, owner decision D27) | MET | - | 00-PROTOTYPE-RESULTS.md: 24 of 24 scripted runs plus 8 sensitivity runs, real browser and keyboard, Node 24 server. Chose revision-led by the pre-registered rule (93 vs 115 actions, 0 errors both). Limits stated there: synthetic, scripted driver, not a usability test, no motion exercised. ROADMAP, spec tasks, DESIGN-CONTRACT and D18 amended together |
-| A3 | P | Exit evidence: adversarial plan review | PENDING | Phase 00 | Rounds 1, 2a, 2b, 3 to 7 are in 00-REVIEW.md. Docs/domain returned NEEDS_CHANGES in rounds 3 to 7 with fewer and narrower findings each time (8 major, 6, 2, 1 in rounds 4 to 7); adapter/UI returned PASS in round 5. The round 7 repairs are **not yet rechecked**. Row closes only on a fresh narrow recheck (round 8) with no blocker or major, and rechecked, recorded in 00-REVIEW.md as round 8. A review cap is never a pass |
+| A3 | P | Exit evidence: adversarial plan review | PENDING | Phase 00 | Rounds 1, 2a, 2b, 3 to 8 are in 00-REVIEW.md. Docs/domain returned NEEDS_CHANGES in rounds 3 to 7 with fewer and narrower findings each time (8 major, 6, 2, 1, 2 in rounds 4 to 8); adapter/UI returned PASS in round 5. The round 8 repairs are **not rechecked**; no further round was run in this session. Row closes only on a fresh narrow recheck of LC §4 (next round) with no blocker or major with no blocker or major, and rechecked, recorded in 00-REVIEW.md as the round after round 8. A review cap is never a pass |
 | A4 | P | Exit evidence: capability/version inventory | MET | - | 00-PREFLIGHT.md (first pass, historical) and 00-VERIFICATION.md sections 1 to 6; docs/GSD-CLOUD-COMPATIBILITY.md for the adapter |
 | A5 | P | No unsupported platform claims | MET | - | 00-VERIFICATION.md section 5 and 6.5: each unobserved check is listed as untested. docs/KIRO-EVIDENCE.md separates Kiro work from Codex work. Windows, real zoom, screen reader, touch, headless kiro-cli, native end-to-end review and verify stay untested |
 | A6 | P | Goal: chosen desk layout, domain cases and version-matched GSD setup | PARTIAL | Owner | Layout chosen (A2). Domain cases: LC sections 2 to 6. GSD setup works for planning metadata and two named agents (6.5) but is **not** upstream-certified, the descriptor fails the engine validator by design (installation unsupported), and three named agents cannot dispatch until the personal bundle is fixed (D2) |
@@ -44,7 +44,7 @@ Evidence paths are relative to `.planning/phases/00-product-and-interaction-cont
 | C1 | P | Six capabilities as one lifecycle | MET | - | LC section 1 |
 | C2 | P | Revision comparison: identity, mapping, scope, duplicates, absence is not deletion | MET | - | LC sections 2 and 3, including the campaign-only example with computed numbers (397, 23, 17, 171, 226) |
 | C3 | P | Evidence workbench: immutable sources, append-only decisions, historical vs current | MET | - | LC sections 1 and 4 |
-| C4 | P | Field request/return: packet IDs, schema validation, duplicates, stale replies, never auto-resolves | MET | - | LC section 4: validation order, packet and return v1, **R7.4 amended (D25)** with dependency snapshot, fingerprints, evaluation at render and commit, and 41 acceptance examples |
+| C4 | P | Field request/return: packet IDs, schema validation, duplicates, stale replies, never auto-resolves | MET | - | LC section 4: validation order, packet and return v1, **R7.4 amended (D25)** with dependency snapshot, fingerprints, evaluation at render and commit, and 43 acceptance examples |
 | C5 | P | Handoff readiness: explicit scope source, no safety claims | MET | - | LC section 5 |
 | C6 | P | Portable case and recovery | MET | - | LC section 6, bundle v1, restore ID policy, cross-case return index |
 | C7 | P | FlawCheck handoff only after the real receiver is verified | MET | - | LC section 5 (export disabled and labelled). Phase 07 only |
@@ -60,7 +60,7 @@ Evidence paths are relative to `.planning/phases/00-product-and-interaction-cont
 |---|---|---|---|---|---|
 | D1 | P | One orchestrator; at most two specialists; existing GSD agents | MET | - | Reviews used two specialists at a time. No second framework installed. Scratch probes used named GSD agents |
 | D2 | P | Inspect each selected agent's frontmatter before dispatch | PARTIAL | Owner | 35 of 35 repo definitions parse (Ruby `YAML.safe_load`) and a test guards it. **The personal cloud copies of `gsd-verifier`, `gsd-code-reviewer`, `gsd-code-fixer` still have the invalid line**, are read-only to me, and this session's registry still refuses them ('not registered', re-observed this run). Exact handoff: OWNER-HANDOFF-agents-and-hook.md. Needs your fix plus a new session. **Blocker for any named-agent verify or review** |
-| D3 | P | Delegation packet fields, saved | PARTIAL | Owner (accept or waive) | `delegation-packets/` holds N01 to N05 and R01 to R07 (review rounds 4 to 8), saved before dispatch. P01 to P03 are reconstructed from the transcript. **P04 to P06 (pass 2 and round 3 reviewers) are not saved and not recoverable**; the README says so and their reports survive. Owner decision needed: accept this gap, since re-typing them would be invented text |
+| D3 | P | Delegation packet fields, saved | PARTIAL | Owner (accept or waive) | `delegation-packets/` holds N01 to N05 and R01 to R07 (R08 not issued) (review rounds 4 to 8), saved before dispatch. P01 to P03 are reconstructed from the transcript. **P04 to P06 (pass 2 and round 3 reviewers) are not saved and not recoverable**; the README says so and their reports survive. Owner decision needed: accept this gap, since re-typing them would be invented text |
 | D4 | P | Record the selected model; do not invent IDs | MET | - | Launcher-reported `claude-sonnet-5.5` for dispatched steps; no agent confirmed its own model. First review's model unknown |
 | D5 | P | Children cannot spawn children; only the orchestrator edits shared status | MET | - | Every packet prohibited it. STATE edited only by the orchestrator |
 | D6 | P | Verify child permissions match the scoped parent policy | PARTIAL | Owner | Read-only inspection done (VER 6.5): no agent names a denied path, no trust-all flag, 23 of 35 agents declare write and shell (including gsd-code-reviewer and gsd-verifier). Whether the parent policy actually constrains a child's writes needs an attempted denied write. **Not made, not claimed**. Required before any unattended run, not before Phase 00 closes |
@@ -80,7 +80,7 @@ Evidence paths are relative to `.planning/phases/00-product-and-interaction-cont
 | E8 | P | KIRO-EVIDENCE record, Codex and Kiro separated | MET | - | docs/KIRO-EVIDENCE.md, updated this run, with commit SHAs per contribution; Kiro Web version stated as not observable |
 | E9 | P | Native GSD invocation map | PARTIAL | P01 (needs authorization) | 13 skills and their references exist. Scratch probe: three init entry points, two named agents and a plan, check, revise, re-check loop all worked. **Not run:** execute, agent-based verify, code review, because their named agents are unregistered or the stage needs real implementation. Running them on a real phase is not authorized |
 | E10 | P | Stop/resume discipline: STATE records revision, files, tests, blocker, next action | PENDING | Phase 00 | STATE updated at the final commit |
-| E11 | P | Adversarial review prompt coverage | PENDING | Phase 00 | Rounds 4 and 5 in 00-REVIEW.md cover most of these; closes with the round 8 recheck. Required coverage: wrong asset, changed mapping, stale correction, absent-vs-deleted, duplicate return, partial write, corrupt restore, inaccessible control, misleading readiness |
+| E11 | P | Adversarial review prompt coverage | PENDING | Phase 00 | Rounds 4 and 5 in 00-REVIEW.md cover most of these; closes with the next recheck after round 8. Required coverage: wrong asset, changed mapping, stale correction, absent-vs-deleted, duplicate return, partial write, corrupt restore, inaccessible control, misleading readiness |
 | E12 | F | Future execution authorization and master prompt | N/A-P0 | Owner | Not given. Execution policy in STATE |
 
 ## F. docs/KIRO-AUTONOMY-PLAN.md (proposal only)
@@ -120,43 +120,43 @@ Evidence paths are relative to `.planning/phases/00-product-and-interaction-cont
 | I5 | P | Fix the three invalid `@mcp` declarations in personal cloud definitions; verify named agents in a fresh session | OWNER | Owner | Cloud-cache is read-only. Exact handoff prepared. Cannot be verified until you fix and start a new session. **Open gate** |
 | I6 | P | Fix hook working directory without hard-coding a transient path or a recursive scan; capture a real successful trigger; commit a redacted extract; avoid duplicate runs | PARTIAL | Owner | Helper and hook command done and unit-tested; real successful trigger captured and committed (see E7). Remaining: live personal hook still `npm test`; verify the repo hook in a new session after you install it |
 | I7 | P | Repair correction-button focus loss and missing glyph; regression checks; rerun browser flows on Node 24; preserve 24-order invariant and 420-row sample | MET | - | VER 6.2; `test/starter-ui.test.mjs`; mutation checks U1, U2 |
-| I8 | P | R7.4 explicit amendment with acceptance examples; independent domain review | PARTIAL | Phase 00 | Amendment in requirements.md with amendment record, D25, LC section 4 (41 examples). **Independent domain review**: rounds 4 and 5 NEEDS_CHANGES, repairs applied, round 8 recheck pending (00-REVIEW.md) |
+| I8 | P | R7.4 explicit amendment with acceptance examples; independent domain review | PARTIAL | Phase 00 | Amendment in requirements.md with amendment record, D25, LC section 4 (43 examples). **Independent domain review**: rounds 4 and 5 NEEDS_CHANGES, repairs applied, recheck of round 8 repairs not run (00-REVIEW.md) |
 | I9 | P | Demonstrate native GSD entry points in a scratch project; separate CLI init, named dispatch, end-to-end | PARTIAL | Owner (personal agent fix, new session) | VER 6.5. CLI init, named dispatch of gsd-planner and gsd-plan-checker, and a plan, check, revise, re-check loop all ran. **Execution, agent-based verification and code review were not demonstrated** because gsd-verifier, gsd-code-reviewer and gsd-code-fixer are unregistered in this session (see D2, E9). A generic reviewer is not native dispatch |
 | I10 | P | Check parent/child permissions read-only where possible | PARTIAL | Owner | D6 |
 | I11 | P | Verify official deadline and record a realistic release cut without silently reducing scope | MET | - | A10 |
 | I12 | P | Save actual delegation packets | PARTIAL | Owner (accept or waive) | See D3. Every packet from the third run is saved verbatim; earlier ones are reconstructed or lost |
-| I13 | P | Fresh reviewer rechecks all previous findings and final artifacts; blockers repaired and rechecked | PENDING | Phase 00 | Rounds 4 to 7 in 00-REVIEW.md; round 8 pending |
+| I13 | P | Fresh reviewer rechecks all previous findings and final artifacts; blockers repaired and rechecked | PENDING | Phase 00 | Rounds 4 to 8 in 00-REVIEW.md; recheck of round 8 repairs not run |
 | I14 | P | Use the humanizer skill on final prose | OWNER | Owner | **Not installed in this session** (explicit load refused, filesystem search empty). Not run, not claimed. Install it or release the duty |
 
 ## H. Gates that decide whether Phase 00 may close (generated from the rows above)
 Counts: MET 58, N/A-P0 7, OWNER 4, PARTIAL 15, PENDING 7, total 91. Rows that are neither MET nor N/A-P0:
 | Row | Status | Owner | What closes it |
 |---|---|---|---|
-| A3 | PENDING | Phase 00 | Rounds 1, 2a, 2b, 3 to 7 are in 00-REVIEW.md |
+| A3 | PENDING | Phase 00 | Rounds 1, 2a, 2b, 3 to 8 are in 00-REVIEW.md |
 | A6 | PARTIAL | Owner | Layout chosen (A2) |
 | A8 | PENDING | Phase 00 | VER and REV must cite the reviewed baseline SHA |
 | A9 | PARTIAL | Phase 00 | CONTEXT, PLAN, REVIEW, VERIFICATION exist and were not prefilled |
 | A12 | OWNER | Owner | Pick option A, B or C in 00-DEADLINE-AND-RELEASE-CUT.md, or another |
 | B6 | PARTIAL | P01/P02 | Starter contrast measured (VER 4, 6.2: loaded-state 10.82:1) |
 | D2 | PARTIAL | Owner | 35 of 35 repo definitions parse (Ruby `YAML.safe_load`) and a test guards it |
-| D3 | PARTIAL | Owner (accept or waive) | `delegation-packets/` holds N01 to N05 and R01 to R07 (review rounds 4 to 8), saved before dispatch |
+| D3 | PARTIAL | Owner (accept or waive) | `delegation-packets/` holds N01 to N05 and R01 to R07 (R08 not issued) (review rounds 4 to 8), saved before dispatch |
 | D6 | PARTIAL | Owner | Read-only inspection done (VER 6.5): no agent names a denied path, no trust-all flag, 23 of 35 agents declare write and shell (including gsd-code-reviewer and gsd-verifier) |
 | E6 | PARTIAL | Phase 00 | As A9 |
 | E7 | PARTIAL | Owner | **Real successful trigger captured** (`evidence/hook-trigger-extract.txt`): timestamps, exit 0, 5 of 5 tests, real stdin payload |
 | E9 | PARTIAL | P01 (needs authorization) | 13 skills and their references exist |
 | E10 | PENDING | Phase 00 | STATE updated at the final commit |
-| E11 | PENDING | Phase 00 | Rounds 4 and 5 in 00-REVIEW.md cover most of these; closes with the round 8 recheck |
+| E11 | PENDING | Phase 00 | Rounds 4 and 5 in 00-REVIEW.md cover most of these; closes with the next recheck after round 8 |
 | G3 | PARTIAL | Owner | Phase discovery and metadata work (VER 6.5); phase 0 reserved (D15) |
 | G4 | PENDING | Phase 00 | Pending the fresh review (A3) |
 | G10 | OWNER | Owner at P01 start | LC section 8 |
 | G13 | PENDING | Phase 00 | Closure rule, section H |
 | I5 | OWNER | Owner | Cloud-cache is read-only |
 | I6 | PARTIAL | Owner | Helper and hook command done and unit-tested; real successful trigger captured and committed (see E7) |
-| I8 | PARTIAL | Phase 00 | Amendment in requirements.md with amendment record, D25, LC section 4 (41 examples) |
+| I8 | PARTIAL | Phase 00 | Amendment in requirements.md with amendment record, D25, LC section 4 (43 examples) |
 | I9 | PARTIAL | Owner (personal agent fix, new session) | VER 6.5 |
 | I10 | PARTIAL | Owner | D6 |
 | I12 | PARTIAL | Owner (accept or waive) | See D3 |
-| I13 | PENDING | Phase 00 | Rounds 4 to 7 in 00-REVIEW.md; round 8 pending |
+| I13 | PENDING | Phase 00 | Rounds 4 to 8 in 00-REVIEW.md; recheck of round 8 repairs not run |
 | I14 | OWNER | Owner | **Not installed in this session** (explicit load refused, filesystem search empty) |
 
 **Closure rule applied by the generator:** Phase 00 may close only when every row above is MET or N/A-P0. Any other status keeps T00 unchecked and writes no SUMMARY or LEARNINGS. This file never rewrites a status to make it pass.

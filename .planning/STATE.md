@@ -1,5 +1,5 @@
 # Inspection Replay Lab state
-Updated: 2026-12-02 (Kiro Web cloud session, third Phase 00 run). **Status: Phase 00 open. Independent reviews rounds 4 to 7 done: adapter/UI PASS in round 5; docs/domain NEEDS_CHANGES in rounds 4, 5, 6 and 7, each repaired; round 8 recheck pending; owner-side gates remain (see Open gates).**
+Updated: 2026-12-02 (Kiro Web cloud session, third Phase 00 run). **Status: Phase 00 open. Independent reviews rounds 4 to 8 done: adapter/UI PASS in round 5; docs/domain NEEDS_CHANGES in rounds 4 to 8, each repaired; the round 8 repairs are not rechecked; owner-side gates remain (see Open gates).**
 Mode: PHASE 00 ONLY (cloud authorization below)
 Milestone: Evidence Desk — closed inspection evidence lifecycle
 Baseline: main @ 79e42716da5a23c5e355fd75c03e64166f70e1c0 (earlier local baseline 651a6b6 is historical)

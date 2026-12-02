@@ -37,7 +37,7 @@ All tasks are unchecked. The existing starter is a baseline, not completion evid
   - Draft and export point-specific request; import a schema-validated return.
   - Treat returned observation as new evidence requiring reviewer action.
   - Preserve draft and received states, person-entered identity labels and packet references.
-  - Exercise duplicate, wrong-case, wrong-point, dependency-changed (stale-review with cause), unrelated-event-then-return (current) and malformed responses using actual controls. The 41 acceptance examples are in the Phase 00 lifecycle contract §4.
+  - Exercise duplicate, wrong-case, wrong-point, dependency-changed (stale-review with cause), unrelated-event-then-return (current) and malformed responses using actual controls. The 43 acceptance examples are in the Phase 00 lifecycle contract §4.
   - _Requirements: R7, R11_
 
 - [ ] T05. Issue and restore a handoff (Phase 5; depends T04)
