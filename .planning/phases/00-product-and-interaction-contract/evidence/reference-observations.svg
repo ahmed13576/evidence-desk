@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" width="960" height="444" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" font-size="13">
+  <title id="t">Original diagram of interaction observations from two reference documentation pages</title>
+  <desc id="d">Left: a dense revision view with a header row, two number columns, sign plus fill, a collapsed group with a stated reason. Right: a narrow field task with a caption, back link, one question and one primary action. Drawn for Evidence Desk. Contains no reference screenshots, text or assets.</desc>
+  <rect width="960" height="444" fill="#f5f3ec"/>
+  <text x="24" y="28" font-family="Georgia, serif" font-size="18" fill="#25302a">Observations, redrawn as original structure (not copies)</text>
+  <!-- Left: dense revision view -->
+  <g transform="translate(24,48)">
+    <text x="0" y="0" font-weight="600" fill="#25302a">A. Dense revision view (from the merge-request changes docs)</text>
+    <rect x="0" y="12" width="560" height="344" fill="#fffdf6" stroke="#92988b"/>
+    <!-- header row -->
+    <rect x="0" y="12" width="560" height="34" fill="#e8e5d6" stroke="#92988b"/>
+    <text x="12" y="34" fill="#25302a">WBT-S6 / A5  rev 3 vs rev 2</text>
+    <text x="300" y="34" fill="#25302a">+2 −2</text>
+    <rect x="372" y="21" width="16" height="16" fill="#fffdf6" stroke="#25302a"/>
+    <text x="394" y="34" fill="#25302a">Reviewed</text>
+    <text x="474" y="34" fill="#25302a">Source</text>
+    <!-- gutter columns -->
+    <text x="12" y="68" fill="#556458" font-size="11">old</text><text x="58" y="68" fill="#556458" font-size="11">new</text>
+    <!-- row context -->
+    <rect x="0" y="76" width="560" height="26" fill="none"/>
+    <text x="12" y="94" fill="#556458">241</text><text x="58" y="94" fill="#556458">241</text><text x="110" y="94" fill="#25302a">2016-07-01   19.97 mm   (unchanged)</text>
+    <!-- removed -->
+    <rect x="0" y="104" width="560" height="26" fill="#f1d9d2"/>
+    <text x="12" y="122" fill="#556458">242</text><text x="58" y="122" fill="#556458"> </text><text x="96" y="122" fill="#25302a" font-weight="700">−</text><text x="110" y="122" fill="#25302a">2018-08-21   19.33 mm   old value, line 92</text>
+    <!-- added -->
+    <rect x="0" y="132" width="560" height="26" fill="#d6e6d4"/>
+    <text x="12" y="150" fill="#556458"> </text><text x="58" y="150" fill="#556458">242</text><text x="96" y="150" fill="#25302a" font-weight="700">+</text><text x="110" y="150" fill="#25302a">2018-08-21   19.31 mm   new value, line 93</text>
+    <!-- collapsed group -->
+    <rect x="12" y="176" width="536" height="46" fill="#f5f3ec" stroke="#92988b" stroke-dasharray="4 3"/>
+    <text x="24" y="196" fill="#25302a">397 earlier observations not covered by this file</text>
+    <text x="24" y="213" fill="#556458" font-size="12">reason: incoming covers 2025 only · expand to list</text>
+    <!-- legend -->
+    <text x="12" y="250" fill="#25302a" font-weight="600">What it shows</text>
+    <text x="12" y="270" fill="#25302a">1. Header: identity, counts, a reviewed marker (not a decision).</text>
+    <text x="12" y="288" fill="#25302a">2. Change is a sign and a fill together, so it survives monochrome.</text>
+    <text x="12" y="306" fill="#25302a">3. Two line-number columns keep both sources addressable.</text>
+    <text x="12" y="324" fill="#25302a">4. Unchanged and uncovered items collapse, with the reason stated.</text>
+    <text x="12" y="342" fill="#556458" font-size="12">Divergence: values are compared per observation, not per text line.</text>
+  </g>
+  <!-- Right: narrow field task -->
+  <g transform="translate(612,48)">
+    <text x="0" y="0" font-weight="600" fill="#25302a">B. Narrow field task (from the question-pages pattern)</text>
+    <rect x="0" y="12" width="300" height="344" fill="#fffdf6" stroke="#92988b"/>
+    <text x="14" y="38" fill="#285b49" text-decoration="underline">‹ Back to list</text>
+    <text x="14" y="66" fill="#556458" font-size="12">WBT-S6 / A5 · request 2 of 3</text>
+    <text x="14" y="94" font-family="Georgia, serif" font-size="17" fill="#25302a">What is the thickness at</text>
+    <text x="14" y="114" font-family="Georgia, serif" font-size="17" fill="#25302a">this point today?</text>
+    <text x="14" y="138" fill="#556458" font-size="12">Short hint: UT reading, in mm.</text>
+    <rect x="14" y="150" width="190" height="40" fill="#ffffff" stroke="#25302a" stroke-width="2"/>
+    <text x="214" y="176" fill="#25302a">mm</text>
+    <rect x="14" y="206" width="240" height="44" fill="#254938"/>
+    <text x="30" y="233" fill="#ffffff" font-weight="600">Save answer on this device</text>
+    <text x="14" y="276" fill="#25302a" font-size="12">Not sent. Saved on this device only.</text>
+    <text x="14" y="304" fill="#25302a" font-weight="600" font-size="12">What it shows</text>
+    <text x="14" y="322" fill="#25302a" font-size="12">One question, point as caption, back link,</text>
+    <text x="14" y="338" fill="#25302a" font-size="12">one primary action. No “send” wording (R7.6).</text>
+  </g>
+  <text x="24" y="432" fill="#556458" font-size="11">Original illustration drawn for this project. Palette from the starter style.css. No third-party pixels, text or icons.</text>
+</svg>

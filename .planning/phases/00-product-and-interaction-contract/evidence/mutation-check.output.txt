@@ -4,4 +4,11 @@ M2 unquoted @mcp in an agent file:  exit=1 | AssertionError [ERR_ASSERTION]: gsd
 M3 orchestratorExec added:          exit=1 | AssertionError [ERR_ASSERTION]: descriptor must not define orchestratorExec
 M4 alias manifest entry removed:    exit=1 | AssertionError [ERR_ASSERTION]: alias manifest patch missing
 M5 config.json deleted:             exit=1 | AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-M6 all restored (expect exit=0):    exit=0 | 
+M6 descriptor converters set to null: exit=1 | AssertionError [ERR_ASSERTION]: expected exactly the four known converter-name errors, got: 
+M7 skills use the Claude converter:  exit=1 | AssertionError [ERR_ASSERTION]: expected exactly the four known converter-name errors, got: capability "kiro" 
+M8 unknown-runtime guard removed:    exit=1 | AssertionError [ERR_ASSERTION]: Missing expected exception.
+M9 all restored (expect exit=0):    exit=0 | 
+U0 starter UI test, pristine (expect 0): exit=0 | 
+U1 original disabled=true restored:      exit=1 | ✖ the correction button stays focusable after it is used (103.319642ms)
+U2 original arrow glyph restored:        exit=1 | ✖ order labels are plain Latin-1 text and unique (1.689229ms)
+U3 restored (expect 0):                  exit=0 | 

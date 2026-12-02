@@ -1,3 +1,8 @@
+// Label for the import-order list. Plain words, not a symbol: a symbol glyph can be missing from a user's fonts and render as an empty box.
+export function orderLabel(index, order) {
+  return (index + 1) + ' \u00b7 ' + order.map(id => id.split(':')[1]).join(' then ')
+}
+
 export function permutations(rows) {
   if (rows.length === 0) return [[]]
   return rows.flatMap((row, index) => {

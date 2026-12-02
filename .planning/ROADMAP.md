@@ -4,7 +4,7 @@ Kiro task IDs T00–T07 correspond to phases 00–07.
 
 | Phase | User-visible outcome | Dependencies | Required exit evidence |
 |---|---|---|---|
-| 00 — Product and interaction contract | A coherent case lifecycle and chosen desk layout, ready to implement | None | Spec traceability, two evaluated layout alternatives after authorization, adversarial plan review, capability/version inventory; no unsupported platform claims |
+| 00 — Product and interaction contract | A coherent case lifecycle and chosen desk layout, ready to implement | None | Spec traceability, **two layout alternatives evaluated with disposable interactive synthetic prototypes in the Phase 00 evidence area** (real browser and keyboard evidence, 00-PROTOTYPE-RESULTS.md), adversarial plan review, capability/version inventory; no unsupported platform claims |
 | 01 — Receive and recover a case | Import one supported CSV, confirm mapping/units, save and reopen | 00 | R1/R2/R5/R8 parser and identity examples, atomic-write failure/reload checks, intake browser flow |
 | 02 — Compare revisions | Identify changes and trace a selected point across history and source panes | 01 | R6/R9 classifications, mismatched scope handling, raw/normalized trace, keyboard/viewport evidence |
 | 03 — Resolve with evidence | Review a conflict and append a source-backed decision | 02 | R2/R3/R10 24-order proof, stale decision reopening, historical revision view, no erased source |
@@ -31,10 +31,10 @@ Preserve these goals when reconciling with the installed runtime. Plans are not 
 **Requirements**: [R9, R12]
 **Success Criteria**:
 1. Chosen desk layout, domain cases and version-matched GSD setup.
-2. Proposed only; no prototype or native GSD run recorded.
+2. Two disposable synthetic layout prototypes built and measured inside Phase 00 (not product code, not reused in Phase 01); no product prototype, and no native GSD run on real phases, recorded.
 3. Matching verification and review evidence exists at the final tested revision.
 **Plans**: 1 plan — 00-01-PLAN.md (orchestrator-written; native GSD reserves phase 0, see D15)
-**Status 2026-12-02**: in progress. Preflight, lifecycle/interaction contract, layout paper evaluation and independent review recorded under phases/00-product-and-interaction-contract/. Open: owner selection of reference screens, deadline, and the deferred interactive prototype gate (see 00-EXIT-MATRIX.md and STATE).
+**Status 2026-12-02**: in progress. Preflight, lifecycle/interaction contract, interactive prototype comparison (revision-led chosen), reference research and independent reviews are recorded under phases/00-product-and-interaction-contract/. Closure state: see 00-EXIT-MATRIX.md and STATE.
 
 ### Phase 1: Receive and recover a case
 **Goal**: Import, confirm units/mapping and reopen the same evidence

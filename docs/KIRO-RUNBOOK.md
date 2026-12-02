@@ -1,5 +1,5 @@
 # Kiro runbook — explicit GSD delivery
-Planning revision: 2026-12-01. **Current authorization: PLAN ONLY.** This document contains future execution prompts; their presence does not authorize code, installations, permission edits, paid requests or deployment.
+Planning revision: 2026-12-01. **What is currently authorized is stated only in the "Execution policy" section of .planning/STATE.md.** This document contains execution prompts; their presence does not authorize code, installations, permission edits, paid requests or deployment.
 
 ## One source of truth
 - Product intent: FIELD-PRODUCT-PLAN.md. Design bar: DESIGN-CONTRACT.md.
@@ -19,7 +19,7 @@ The machine-specific record is LOCAL_KIRO_STORAGE/KIRO-SETUP-GROUND-TRUTH.md. Th
 Kiro's native Feature Spec is the requirements/design/task interface. Use its spec review, task execution and hook UI where available, then record actual evidence in the phase folder. Keep one authoritative spec, not a competing generated copy. [Kiro specs](https://kiro.dev/docs/specs/) · [Steering](https://kiro.dev/docs/steering/)
 
 ## Planning prompt — safe to use now
-> Act as the planning orchestrator for Inspection Replay Lab's Evidence Desk. Remain PLAN ONLY: no application code, runtime configuration, permission changes, dependency installation, paid calls or deployment. Read README, the product plan, DESIGN-CONTRACT, AGENT-ORCHESTRATION, KIRO-AUTONOMY-PLAN, .planning/STATE, ROADMAP, DECISIONS, REQUIREMENTS, and the existing Kiro spec. Inspect the starter without treating planned features as implemented.
+> Act as the planning orchestrator for Inspection Replay Lab's Evidence Desk. Stay within the scope in the Execution policy section of .planning/STATE.md. For a planning-only task that means no application code, runtime configuration, permission changes, dependency installation, paid calls or deployment. Read README, the product plan, DESIGN-CONTRACT, AGENT-ORCHESTRATION, KIRO-AUTONOMY-PLAN, .planning/STATE, ROADMAP, DECISIONS, REQUIREMENTS, and the existing Kiro spec. Inspect the starter without treating planned features as implemented.
 >
 > Use the installed GSD planning skills without enabling auto-execution. Refine the spec and GSD plan in place around one complete case lifecycle: compare revisions, trace source evidence, request a field response, review the return, issue and restore a reproducible handoff. Preserve the P-17 24-order invariant and the separately attributed WBT-S6 sample. Define screen states, domain rules, failure examples and phase exit evidence before implementation. Include the Apple direct-manipulation principles, Emil frequency-based motion rules and frontend reference/finish gates in DESIGN-CONTRACT.
 >
@@ -96,4 +96,4 @@ After bootstrap and explicit implementation authorization, a bounded entry such 
 Reconcile artifacts rather than maintaining duplicate task lists: Kiro task TNN maps to GSD phase NN and generated plan IDs; GSD plan completion and Kiro acceptance must agree before the phase is closed. Native workflows may use NN-01-PLAN.md/NN-01-SUMMARY.md rather than the illustrative short names above; retain their actual naming and index those files in STATE.
 
 ## Boundaries on native workflow defaults
-The owner's PLAN ONLY instruction overrides any skill default that auto-executes or commits. During later authorized implementation, preserve no-planning-commits and no-hard-delete. Do not let milestone cleanup remove files, archives or branches automatically; record a reversible archive proposal instead. Read the selected installed skill's actual flags before invocation and never use a gate-skipping flag to force completion.
+The scope recorded in the Execution policy section of STATE.md overrides any skill default that auto-executes or commits. Preserve no-hard-delete. Planning commits: cloud sessions commit on the session branch, and the local fallback does not (see STATE). Do not let milestone cleanup remove files, archives or branches automatically; record a reversible archive proposal instead. Read the selected installed skill's actual flags before invocation and never use a gate-skipping flag to force completion.

@@ -1,0 +1,8 @@
+(RECONSTRUCTED FROM TRANSCRIPT; see README.md)
+DELEGATION PACKET (Evidence Desk Phase 00, dispatch/runtime-resolution probe only).
+Phase/task: Phase 00 readiness. NOT permission to plan or implement Phase 01 or any later phase.
+Baseline: repo /projects/sandbox/evidence-desk, branch kiro/phase-00-planning.
+Permitted: read files; run ONLY these read-only commands from the repo root: `node gsd-core/bin/gsd-tools.cjs runtime-identity --raw`; `node -v`; `node gsd-core/bin/gsd-tools.cjs init plan-phase 1` (read-only metadata; report only the fields named below); `ls .kiro/agents | wc -l`; `ls gsd-core/references/planner-antipatterns.md gsd-core/references/planner-preconditions.md gsd-core/references/mandatory-initial-read.md`.
+Prohibited: creating, editing or deleting ANY file; installing anything; changing permissions or config; spawning other agents; producing or drafting a plan; touching Phase 01 content; network calls.
+Questions (observation only; say 'not observable' rather than guessing): 1. Exact output of runtime-identity and node -v (which node binary is on PATH). 2. From init plan-phase 1: phase_found, agent_runtime, researcher_model, planner_model, checker_model, agents_installed, agents_dir, missing_agents (count only); any stderr warning verbatim. 3. Do the three reference files resolve relative to the repo root? 4. Which model are you running as, only if your own context states it. 5. First 20 lines of .kiro/agents/gsd-planner.md: does the frontmatter look valid, and do the @gsd-core/ references in the first 60 lines resolve?
+Completion signal, last line: RESULT: PASS | RESULT: NEEDS_CHANGES | RESULT: BLOCKED. Budget: under 15 tool calls. Do not expand scope.

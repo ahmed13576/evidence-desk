@@ -3,13 +3,13 @@
   "hooks": [
     {
       "name": "Replay tests after source edits",
-      "description": "Runs npm test when Kiro edits application or test source.",
+      "description": "Runs the repository's tests once after Kiro saves application or test source. The helper resolves the repository from the saved file's path (Kiro passes it as JSON on stdin), so it works when the workspace root is a parent folder. See scripts/run-tests-for-saved-file.sh.",
       "trigger": "PostFileSave",
       "matcher": "(?:^|[/\\\\])(?:src|test|tests)[/\\\\].*\\.(?:[cm]?[jt]s|[jt]sx)$",
       "enabled": true,
       "action": {
         "type": "command",
-        "command": "npm test"
+        "command": "h=scripts/run-tests-for-saved-file.sh; [ -f \"$h\" ] || for d in */; do [ -f \"$d$h\" ] && h=\"$d$h\" && break; done; [ -f \"$h\" ] || { echo 'evidence-desk hook: scripts/run-tests-for-saved-file.sh not found in the hook working directory or one level below' >&2; exit 2; }; exec bash \"$h\""
       },
       "timeout": 120
     }

@@ -1,0 +1,5 @@
+# Native GSD scratch probe (SYNTHETIC, disposable)
+A throwaway project at /projects/sandbox/.scratch-gsd/probe-project (not committed) with an invented scope: a `greet(name)` function (requirements G1, G2). It has no relation to Evidence Desk Phase 01 and no product code was written. Config: runtime kiro, resolve_model_ids omit, model_profile inherit.
+Sequence: scaffold the phase folder (native verb) -> `gsd-planner` writes PLAN (packet N01) -> native `verify plan-structure` valid -> `gsd-plan-checker` NEEDS_CHANGES, 3 warnings (packet N02) -> `gsd-planner` revises, F1 to F6 fixed (packet N04) -> `gsd-plan-checker` re-check PASS (packet N05) -> native structure verify valid.
+Files here: the revised plan, the first check, the re-check. The first, unrevised plan was overwritten by the revision and is not kept.
+This shows a planning loop through two named agents. It is not a full /gsd-plan-phase workflow, and no execute, verify-by-agent or review stage ran. See 00-VERIFICATION.md section 6.5 and docs/GSD-CLOUD-COMPATIBILITY.md.

@@ -1,0 +1,51 @@
+/* DISPOSABLE PHASE 00 PROTOTYPE. Folio character (warm paper, ink, ruled sections); synthetic data only. */
+*{box-sizing:border-box}
+body{margin:0;color:#25302a;background:#f5f3ec;font:1rem/1.5 system-ui,sans-serif}
+.banner{background:#e8e5d6;border-bottom:1px solid #92988b;padding:.35rem 1rem;font-size:.85rem}
+header.top{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:baseline;padding:.6rem 1rem;border-bottom:3px double #556458;font:600 1.15rem Georgia,serif}
+header.top small{font:.85rem system-ui;color:#3b473f}
+.skip{position:absolute;left:-999px;top:0;background:#fffef9;padding:.4rem .6rem;border:2px solid #8b4904;z-index:5}.skip:focus{left:.5rem;top:.5rem}
+.desk{display:grid;grid-template-columns:minmax(16rem,22rem) 1fr;gap:0;min-height:30rem}
+#listwrap{border-right:1px solid #92988b;max-height:calc(100vh - 7rem);overflow:auto;background:#fffdf6}
+#listwrap h2{margin:.7rem 1rem .2rem;font:normal 1.15rem Georgia,serif}
+.tools{display:flex;gap:.6rem;align-items:center;padding:0 1rem .5rem;font-size:.9rem;flex-wrap:wrap}
+#list,#list ul{list-style:none;margin:0;padding:0}
+#list{outline:none}
+#list:focus-visible{outline:3px solid #8b4904;outline-offset:-3px}
+.opt{display:flex;flex-direction:column;gap:.1rem;padding:.55rem 1rem;border-bottom:1px solid #c4c7bc;cursor:pointer;min-height:2.75rem;overflow-wrap:anywhere}
+.opt .cat{font-size:.82rem;color:#3b473f}
+.opt.on{background:#f6dfa4;box-shadow:inset 4px 0 0 #254938}
+.grouphead{padding:.5rem 1rem .1rem;font-weight:600;border-top:2px solid #7a8375;background:#f5f3ec}
+.scope{padding:0 1rem .4rem;font-size:.82rem;color:#3b473f;background:#f5f3ec}
+#listnote{padding:.6rem 1rem;font-size:.82rem;color:#3b473f}
+main.detail{padding:.8rem 1.2rem;min-width:0}
+#identity{font:normal 1.35rem Georgia,serif;margin:.1rem 0 .6rem;overflow-wrap:anywhere}
+#identity:focus{outline:3px solid #8b4904;outline-offset:3px}
+.tabs{display:none;gap:.5rem;margin-bottom:.6rem}
+.pane{border-top:1px solid #92988b;padding:.6rem 0}
+.pane h3{margin:.1rem 0 .4rem;font:600 1rem system-ui}
+.pane h3:focus{outline:3px solid #8b4904;outline-offset:3px}
+.srcrow{padding:.4rem .5rem;border-left:4px solid #7a8375;margin:.3rem 0;background:#fffdf6;overflow-wrap:anywhere}
+.srcrow.missing{border-left-color:#8b4904;background:#fbefd2}
+.srcrow.missing::before{content:"Missing: ";font-weight:700}
+button,select{font:inherit}
+button{padding:.55rem .9rem;background:#254938;color:#fff;border:1px solid #254938;border-radius:3px;min-height:2.75rem}
+button.plain{background:#fffef9;color:#25302a;border-color:#556458}
+button:active{transform:scale(.97)}
+button:disabled{background:#e8e5d6;color:#3b473f;border-color:#92988b}
+button[hidden]{display:none}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #8b4904;outline-offset:3px}
+textarea{width:min(100%,38rem);font:inherit;padding:.5rem;background:#fffdf6}
+#packet{white-space:pre-wrap;overflow-wrap:anywhere;background:#fffdf6;padding:.5rem;font-size:.82rem;border:1px solid #c4c7bc;margin:.4rem 0 0}
+#back{display:none}
+@media (max-width:699px){
+  .desk{grid-template-columns:1fr}
+  body[data-view=list] main.detail{display:none}
+  body[data-view=detail] #listwrap{display:none}
+  #listwrap{max-height:none;border-right:0}
+  #back{display:inline-block;margin-bottom:.5rem}
+  .tabs{display:flex}
+  .pane[data-active=false]{display:none}
+}
+@media (min-width:700px){.pane{display:block!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

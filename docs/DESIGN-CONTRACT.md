@@ -13,7 +13,7 @@ The user's apple-design, frontend-ui-engineering and emil-design-eng skills info
 4. Test the chosen interaction with realistic long IDs, multiple candidates and missing context before expanding the component system.
 5. Review screenshots and keyboard behavior against this contract. A beautiful initial screen cannot compensate for broken recovery or a misleading status.
 
-Status 2026-12-02: a reference study was performed on a proposed pair and is awaiting owner selection (.planning/phases/00-product-and-interaction-contract/00-DESIGN-REFERENCES.md). No prototype comparison has been performed; the layout choice is provisional (D18).
+Status 2026-12-02: the reference pair (GitLab merge-request changes docs, GOV.UK question pages) was accepted by the owner as interaction research only (D26) and studied in .planning/phases/00-product-and-interaction-contract/00-DESIGN-REFERENCES.md. The two layouts were then compared with disposable interactive synthetic prototypes inside Phase 00 (00-PROTOTYPE-RESULTS.md). Revision-led was chosen (D18). Step 3's "in the future implementation phase" is superseded for this comparison only: Phase 00 owns it, and Phase 02 builds the product desk and re-measures.
 
 ## Visual system to implement
 | Layer | Direction | Required constraint |
@@ -36,7 +36,7 @@ Actual token values require rendered contrast verification. Motion, shadows and 
 | Intake | Confirm identity, mapping, units and comparison scope | Parse error, ambiguous date, unsupported unit, mapped preview, oversized file, identical reimport | Preview table scrolls inside its region; errors have a navigable list |
 | Changes | Find what needs attention; inspect one changed point | No changes, added, changed, absent-in-file, mapping changed, unresolved identity | 3 panes at 1440; 2 at 1024; single drill-in flow at 768/320 |
 | Evidence | Understand a claim and cite a decision | Two/many candidates, raw/normalized difference, missing source, stale decision, new evidence | Pin identity at top; source table alternative to plot; never squeeze all panes onto mobile |
-| Field request | Answer a specific question accurately | Draft, saved locally, exported, incoming response, stale response, rejected response | 44px target goal; no hover-only action; large unit-labeled entry controls |
+| Field request | Answer a specific question accurately | Draft, saved locally, exported, incoming response, stale response (dependency changed, cause named), rejected response | 44px target goal; no hover-only action; large unit-labeled entry controls |
 | Handoff | Review exactly what leaves the case | Blocked, selected subset, exclusion reasons, outdated handoff, restore failure, ready | Print preview layout; long IDs wrap without losing content |
 
 Each view answers: where am I, which case/revision am I seeing, what can I do, and how do I return? Back restores selection, filter and scroll. Deep links contain local case IDs only; they are not remote share links.
@@ -131,4 +131,4 @@ Single-letter shortcuts are not used. Text fields never lose typed characters to
 Loading (labeled with target), empty, parse error list (navigable), storage unavailable, not saved (draft kept + retry), revision conflict (reload current, keep draft), stale review, outdated handoff, restore rejected (reason, current data untouched), historical view (banner + disabled commit actions, "Return to current"). Each has a fixture or injected failure named in its phase PLAN.
 
 ### Layout choice
-Evaluated in .planning/phases/00-product-and-interaction-contract/00-LAYOUT-ALTERNATIVES.md. Revision-led is preferred on paper. A rendered prototype check in the first UI phase must confirm it.
+Revision-led, chosen after an interactive comparison inside Phase 00 (00-LAYOUT-ALTERNATIVES.md for the method, 00-PROTOTYPE-RESULTS.md for the results). Phase 02 builds the real comparison desk on it and repeats a smaller version of the protocol on the real component, including motion, which the prototypes did not exercise.

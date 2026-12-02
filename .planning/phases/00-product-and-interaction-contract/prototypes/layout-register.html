@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype A, register-led · SYNTHETIC · Phase 00</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<body data-layout="register">
+<a class="skip" id="skip-list" href="#list">Skip to the Point register</a><a class="skip" id="skip-detail" href="#source-h">Go to the source</a>
+<div class="banner" role="note">Disposable Phase 00 prototype, layout A, register-led. SYNTHETIC data only (assets SYN-T1 and SYN-T2). Not the product and not the published sample.</div>
+<header class="top">Inspection Replay Lab <small>Case SYN-CASE-1 · comparing rev 2 to rev 3 · rev 3 is current</small></header>
+<div class="desk">
+<nav id="listwrap" aria-label="Point register">
+<h2>Point register</h2>
+<div class="tools"><label><input type="checkbox" id="changedonly"> Show changed only</label></div>
+<ul id="list" role="listbox" tabindex="0" aria-label="Point register"></ul>
+<p id="listnote"></p>
+</nav>
+<main class="detail" aria-label="Selected point">
+<button id="back" class="plain" type="button">Back to list</button>
+<h2 id="identity" tabindex="-1">Select a point from the list</h2>
+<div class="tabs" role="tablist" aria-label="Detail view">
+<button type="button" role="tab" id="tab-history" class="plain" aria-selected="false">History</button>
+<button type="button" role="tab" id="tab-source" class="plain" aria-selected="true">Source</button>
+<button type="button" role="tab" id="tab-decision" class="plain" aria-selected="false">Decision</button>
+</div>
+<section id="sec-history" class="pane" data-active="false" aria-label="History"><h3>History</h3><ul id="history"></ul></section>
+<section id="sec-source" class="pane" data-active="true" aria-label="Source"><h3 id="source-h" tabindex="-1">Source rows</h3><div id="sourcebody"></div></section>
+<section id="sec-decision" class="pane" data-active="false" aria-label="Decision"><h3>Decision</h3><p id="decision"></p>
+<button id="openreq" type="button" disabled>Request a field answer for this point</button>
+<div id="reqpanel" hidden><h3>Field request for <span id="reqident"></span></h3><label for="question">Question for the technician</label><br>
+<textarea id="question" rows="3" maxlength="500"></textarea><p><button id="save" type="button">Save request on this device</button></p><p id="reqstatus" role="status"></p><pre id="packet"></pre></div></section>
+</main></div>
+<script src="data.js"></script><script src="desk.js"></script></html>

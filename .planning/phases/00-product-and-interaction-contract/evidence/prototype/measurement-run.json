@@ -1,0 +1,21 @@
+{
+  "note": "Aggregated output of prototypes/measure.js (tasks T1-T3) and prototypes/measure-t4.js (T4), run on the FIXED prototypes, Node 24.22.1 server, headless Chromium via Playwright MCP, 2026-12-02. Numbers copied from the tool output, not recomputed by hand.",
+  "protocol": "fresh page load per run; layouts alternated; counted = real key presses and clicks issued by the script; success judged from DOM state by the script; synthetic data (20 points).",
+  "discardedFirstRun": "A first run of T1-T3 on the unfixed prototypes recorded 1 wrong-point selection (revision-led, pointer, 320 px, T3) caused by a focus handler defect shared by both layouts. The defect was reproduced in isolation (repro-pointer-wrong-row.js), fixed in desk.js, and the full protocol was re-run. Only the re-run is used below.",
+  "T1_T3": {
+    "register": {"runs": 12, "succeeded": 12, "actions": 127, "wrongPoint": 0, "orientationLoss": 0},
+    "revision": {"runs": 12, "succeeded": 12, "actions": 68, "wrongPoint": 0, "orientationLoss": 0},
+    "perRun": {
+      "1440 keyboard": {"T1": {"register": 14, "revision": 5}, "T2": {"register": 23, "revision": 10}, "T3": {"register": 16, "revision": 10}},
+      "1440 pointer":  {"T1": {"register": 2, "revision": 1},  "T2": {"register": 4, "revision": 3},   "T3": {"register": 2, "revision": 1}},
+      "320 keyboard":  {"T1": {"register": 14, "revision": 6}, "T2": {"register": 27, "revision": 15}, "T3": {"register": 16, "revision": 11}},
+      "320 pointer":   {"T1": {"register": 2, "revision": 1},  "T2": {"register": 5, "revision": 4},   "T3": {"register": 2, "revision": 1}}
+    }
+  },
+  "T4_unchanged_point_sensitivity": {
+    "register": {"runs": 4, "succeeded": 4, "actions": 21, "wrongPoint": 0, "orientationLoss": 0},
+    "revision": {"runs": 4, "succeeded": 4, "actions": 25, "wrongPoint": 0, "orientationLoss": 0},
+    "perRun": {"1440 keyboard": {"register": 9, "revision": 10}, "1440 pointer": {"register": 1, "revision": 2}, "320 keyboard": {"register": 10, "revision": 11}, "320 pointer": {"register": 1, "revision": 2}}
+  },
+  "combined_T1_T4": {"register": {"actions": 148, "wrongPoint": 0, "orientationLoss": 0}, "revision": {"actions": 93, "wrongPoint": 0, "orientationLoss": 0}}
+}

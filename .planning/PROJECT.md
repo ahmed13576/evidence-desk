@@ -14,7 +14,7 @@ See "What This Is". Capabilities and screens: docs/FIELD-PRODUCT-PLAN.md.
 Inspection data reviewers, field technicians and shift leads. Pilot demand and impact remain hypotheses.
 
 ## Constraints
-Application implementation needs explicit owner authorization per phase; Phase 00 is planning/design only. Reuse the existing Kiro GSD installation with one orchestrator. Preserve existing starter, raw inspection sources, system junctions and no-hard-delete rule. No paid calls, deployment, publication or production integration without separate authorization.
+Application implementation needs explicit owner authorization per phase (see the Execution policy section of STATE.md). Reuse the existing Kiro GSD installation with one orchestrator. Preserve existing starter, raw inspection sources, system junctions and no-hard-delete rule. No paid calls, deployment, publication or production integration without separate authorization.
 Cloud sessions only: planning artifacts are committed on a session feature branch (`commit_docs: true`, set in `.planning/config.json`) so work can resume. The local fallback keeps its no-planning-commits preference and is not changed. Main is never merged automatically.
 
 ## Requirements

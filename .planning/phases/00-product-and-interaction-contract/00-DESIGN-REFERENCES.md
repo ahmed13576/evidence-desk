@@ -1,7 +1,16 @@
-# Phase 00 design reference proposal — awaiting owner selection
-Researched 2026-12-02 in the Kiro Web sandbox. **Proposed, not approved.** DESIGN-CONTRACT "Reference-led method" step 1 needs two permitted public references: one dense review/diff interface and one narrow-screen field task. The owner decides which are permitted. This file does not claim approval.
+# Phase 00 design references — accepted as interaction research only
+Researched 2026-12-02 in the Kiro Web sandbox. **Accepted by the owner on 2026-12-02 as interaction-research references only (decision D26).** They are not infrastructure requirements and not visual branding. Folio character and the Apple/Emil/frontend design contract are retained. DESIGN-CONTRACT "Reference-led method" step 1 asked for one dense review/diff interface and one narrow-screen field task.
 
-No screenshot of a reference is committed here. Their licences were not verified. My own screenshots of both pages are in the Kiro session artifacts only (`ref-gitlab-mr-changes-docs-1440.png`, `ref-govuk-question-pages-390.png`). Nothing is copied. Only structure and behaviour are studied, and the product is rebuilt in its own tokens (frontend-ui-engineering: "references as evidence, not templates").
+**What was studied.** Both are **documentation pages**, not live-product tests. The GitLab page describes the merge-request diff and embeds a documentation screenshot of it. The GOV.UK page is a design-system pattern page with a rendered example. Nothing here records a test of GitLab's or GOV.UK's live services.
+
+**Licences, verified 2026-12-02 from primary pages (rendered in headless Chromium):**
+| Source | Licence found | Where |
+|---|---|---|
+| GitLab docs (docs.gitlab.com) | CC BY-SA 4.0 for content under the repository's `doc/` directory. The LICENSE file says so in those words; copyright GitLab Inc. | https://gitlab.com/gitlab-org/gitlab/-/blob/master/LICENSE |
+| GOV.UK Design System | Open Government Licence v3.0 "except where otherwise stated", © Crown copyright | page footer of https://design-system.service.gov.uk/patterns/question-pages/ |
+The docs.gitlab.com page footer itself states no licence, so the claim rests on the repository file, not the page. Whether a particular embedded image falls under "except where otherwise stated" or the `doc/` rule was **not** checked.
+
+**Use rule.** I copy no text and no image. Session screenshots of both pages (`ref-gitlab-mr-changes-docs-1440.png`, `ref-govuk-question-pages-390.png`) stay in the session artifacts and are **not committed**, because CC BY-SA is share-alike and the GOV.UK image licence exception is unchecked. The committed illustration of the observations is `reference-observations.svg`, an original diagram drawn for this project with no reference pixels (see below). Only structure and behaviour are studied, and the product is rebuilt in its own tokens (frontend-ui-engineering: "references as evidence, not templates").
 
 ## Proposed pair
 | Role | Reference | URL | Fetched/loaded |
@@ -50,5 +59,5 @@ Layout A (register-led) borrows the file-browser idea (a full list with changed 
 - Licensing of the two sources was not verified. Using them as references is for the owner to permit.
 - The study does not show how either reference performs with long IDs, many candidates or missing context. The prototype test is where that gets checked (DESIGN-CONTRACT step 4).
 
-## Owner choice needed
-Approve, replace or reject the pair above. Until then, the T00 reference-screen item is "proposed with observations, awaiting owner selection".
+## Owner decision (recorded)
+The pair is accepted as interaction research (D26). The committed evidence is the written observations above, the verified licences, and the original diagram. No reference screenshot is committed, deliberately. Reference-screen duty status: see 00-EXIT-MATRIX rows B1 and G1.

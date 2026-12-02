@@ -77,3 +77,61 @@ Evidence: `evidence/n24-*.png` (12 files) plus `evidence/p00n24-*.png`.
 
 ## 5. Not tested (stated, not passed)
 Native Windows (file dialogs, print), real browser 200% zoom, screen reader, touch, physical device, Chrome DevTools MCP, headless `kiro-cli`, Windows Node 24.14.1 results (Codex's, not reproduced here), exact model for the first review run, personal-skill upload completeness, Figma/Miro (not attempted, no repair attempted), Clean-clone run.
+
+## 6. Completion run, 2026-12-02 (third run). Observed results
+Linux sandbox. "Node 24" is the explicit binary v24.22.1. The hook ran on the PATH default, v22.23.4, and is labelled. Evidence for every row is in `evidence/` or the named file.
+
+### 6.1 Adapter and test environment
+| Check | Observed |
+|---|---|
+| Branch integrations at start | `main` unchanged at 79e4271. `docs/neutral-starter-provenance` (82ede59, wording only, four docs) was **not** in my branch and was merged as b7200ed. `fix/kiro-cloud-runtime` (ce7561e) already merged |
+| Clean-HOME init, no `GSD_AGENTS_DIR` | `agents_installed: false`, 35 missing, stderr 0 B. Documented limit |
+| Clean-HOME init, `GSD_AGENTS_DIR` set | 0 missing, empty model IDs |
+| Config mutations (fresh fixtures) | shipped: `kiro`, `""`×3. No config: `sonnet/opus/sonnet`. `{runtime:kiro}`: same. `inherit` alone: literal `inherit`×3. `omit` alone: `""`×3. `quality`+`omit`: `""`×3. `runtime: claude`: accepted silently, emits `claude` |
+| Unknown runtime, default path | exit 1, "not registered", no JSON on stdout |
+| Unknown runtime **with** `GSD_AGENTS_DIR` | **exit 0, echoes the unknown runtime.** The refusal does not hold on this path. Pinned in the test |
+| Converter variants A, B, C | A: validator 4 errors, staging throws. B (all null): validator passes, layout throws. C (Claude converter): passes, emits wrong artifacts. No substitution is correct. See docs/GSD-CLOUD-COMPATIBILITY.md |
+| Compatibility test | exit 0 on Node 24; extended with the pins above. `node --test`: 5 tests, 5 pass |
+| Mutation checks (`evidence/mutation-check.sh`, output in `evidence/mutation-check.output.txt`) | M0 and M9 (pristine, restored) pass; M1 to M8 each fail the intended assertion; U0 and U3 pass, U1 and U2 fail the focus and glyph regressions |
+
+### 6.2 Starter repairs (authorized narrowly)
+| Check | Observed (Node 24 server, headless Chromium, `evidence/starter-repair-check.js`) |
+|---|---|
+| Enter on "Load documented correction" | Focus stays on `BUTTON#apply`, outline `solid 3px`. Before the repair it moved to `<body>`. Next Tab moves to the next control |
+| Button state | Text "Correction loaded", `aria-disabled="true"`, `disabled: false`, text 10.82:1 on its background |
+| Second Enter | Amendment sentence appears once (count 1) |
+| Glyph | Option text `1 · A then B then C then D`, all characters at or below U+00FF, 24 options |
+| 24-order invariant | corrected value `6.8 mm` in all 24 orders |
+| Register | 420 readings, 40 grid points, A5 has 10 rows, save button disabled until a question is typed, handoff downloads |
+| 320 px | no horizontal overflow |
+| Regression tests | `test/starter-ui.test.mjs` (stub DOM) fails when `disabled = true` is restored and when the arrow glyph is restored |
+| Not shown | pointer click leaves the outline `none`, which is correct for `:focus-visible` |
+
+### 6.3 Prototypes
+See 00-PROTOTYPE-RESULTS.md. 24 of 24 scripted runs and 8 of 8 sensitivity runs succeeded. The first run exposed a pointer wrong-row defect in the prototype's own focus handler. It was reproduced, fixed and the whole protocol rerun.
+
+### 6.4 Hook
+| Check | Observed |
+|---|---|
+| Which hook copy Kiro loads | The **personal** copy. A marker command in the repo copy never ran. The personal copy ran on the same save |
+| Real stdin payload | `{"session_id":..., "hook_event_name":"PostFileSave", "cwd":"/projects/sandbox", "file_path":"<absolute path>"}` |
+| Docs | kiro.dev/docs/hooks: command hooks run in the project root and receive the saved file path on stdin. Hook files are `.kiro/hooks/<id>.json` |
+| Helper unit cases (`scripts/run-tests-for-saved-file.sh`) | correct repo found from the wrong cwd; nested key; no path (exit 2, keys listed); missing directory (exit 2); not JSON (exit 2); duplicate trigger skipped (exit 0); stale lock taken over and removed; failing tests propagate exit 1 |
+| **Real triggered run** | Save of `test/gsd-kiro-compatibility.cjs` at ~19:38:53 UTC fired the live hook. The helper logged `repo=/projects/sandbox/evidence-desk`, ran `npm test`, 5 of 5 pass, `HELPER-EXIT=0`, npm log `exit 0`. One run per save. **Node was v22.23.4, not 24.** Extract: `evidence/hook-trigger-extract.txt` |
+| What that run does and does not prove | It proves the helper works end to end behind a real Kiro trigger, using the real stdin. It used a **temporary `package.json` at the workspace root (outside the repo, since removed)** that made the live personal hook call the helper, because I cannot edit the personal config. It does **not** prove that Kiro loads the repo's own hook file, which it does not in this nested layout |
+| Timing slip, disclosed | One earlier trigger ran the old capture script because I wrote the replacement 1.4 s after the save. A later save used the right file |
+
+### 6.5 Native GSD, scratch project (synthetic scope: a greeting function, unrelated to Evidence Desk)
+Three levels are kept apart on purpose.
+| Level | Result |
+|---|---|
+| **1. CLI init** | `init plan-phase`, `init verify-work`, `init execute-phase`: exit 0, stderr 0 B, runtime `kiro`, empty model IDs, no Claude IDs. `scaffold` created the phase folder. `verify phase-completeness` correctly returned incomplete (exit 1) before any summary. `dispatch-isolation` returned `orchestrator-worktree`, `dispatch-capacity` 1 |
+| **2. Named-agent dispatch** | `gsd-planner` (wf_3385d1d469b7c34b) wrote a plan that `verify plan-structure` accepted (valid, 2 tasks). `gsd-plan-checker` (wf_80e8196f28b4bc8c) returned NEEDS_CHANGES with 3 warnings. Model: launcher-reported `claude-sonnet-5.5`; the agents' own contexts did not confirm it. `gsd-verifier`, `gsd-code-reviewer`, `gsd-code-fixer`: **refused as not registered** in this session |
+| **3. End-to-end workflow** | Only a **planning loop** ran: scaffold, plan, check, revise (`gsd-planner`, wf_8c1edd6e26a046a1, F1 to F6 fixed), re-check (`gsd-plan-checker`, wf_45457587da5107e2, PASS), structure verify. Both agents wrote only the one file their packet allowed, and no source file was created. **Not run:** execute, agent verification, code review. Their named agents are unavailable or the stage would need real implementation. **This is not a full `/gsd-plan-phase`, `/gsd-verify-work` or `/gsd-code-review` workflow** |
+Parent and child permissions, read-only: 23 of 35 agents declare both `write` and `shell`, including `gsd-code-reviewer` and `gsd-verifier`. `gsd-plan-checker` is read-only. No definition names a path the parent policy denies, and no trust-all flag exists in `.kiro` or the descriptor. A runtime test of whether the parent policy constrains a child's writes would need an attempted denied write, which I did not make. **Not verified.**
+
+### 6.6 Deadline
+kiro.dev/events (rendered, HTTP 200) says "submit by December 4 at 2:00 PM PT". Devpost's rules page was behind a Cloudflare challenge and was not read. Calculated 50 h 25 min remaining at 19:35 UTC on 2026-12-02. See 00-DEADLINE-AND-RELEASE-CUT.md.
+
+### 6.7 Tool availability
+No `humanizer` skill exists in this session (explicit `load_resource` refused; filesystem search found none). Prose was not run through it.

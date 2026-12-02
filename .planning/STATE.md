@@ -1,5 +1,5 @@
 # Inspection Replay Lab state
-Updated: 2026-12-02 (Kiro Web cloud session, second Phase 00 pass). **Status: Phase 00 open. Reviews done (round 3 fixes unreviewed); waiting on owner gates.**
+Updated: 2026-12-02 (Kiro Web cloud session, third Phase 00 run). **Status: Phase 00 open. Round 4 independent review in progress; owner-side gates remain (see Open gates).**
 Mode: PHASE 00 ONLY (cloud authorization below)
 Milestone: Evidence Desk — closed inspection evidence lifecycle
 Baseline: main @ 79e42716da5a23c5e355fd75c03e64166f70e1c0 (earlier local baseline 651a6b6 is historical)
@@ -7,44 +7,67 @@ Session branch: kiro/phase-00-planning (not merged to main). Includes Codex comp
 Tested/final revision: the SHA reported with the final status message. A commit cannot contain its own hash, so STATE names the **last committed SHA before this file's final edit** in the "Revision log" below.
 Current phase: 00 — product and interaction contract. **Open**; see "Open gates".
 
-## Authorization recorded
-1. 2026-12-02 first instruction: execute only Phase 00; planning/design artifacts only; commit on a session feature branch.
-2. 2026-12-02 follow-up: complete and verify all Phase 00 gates only; Phase 01+ stays stopped. Publish only `kiro/phase-00-planning` to origin (no main update, force-push, deletion or deployment); if a safety check rejects it, record the exact refusal and stop that action. Incorporate ce7561e; do not set runtime claude; never run an installer or change permissions; no application implementation.
-Phase-1 `init` calls were read-only metadata and are not authorization to plan Phase 01. Cloud-only: commit_docs true; the local fallback preference is unchanged.
+## Execution policy (single source of truth)
+This section is the only statement of what is authorized in this repository. Other documents point here and must not restate it. If this section and another file disagree, this section wins and the other file is a defect to fix.
+
+**Authorization log** (owner instructions, newest last; each line is the owner's scope, not mine):
+1. 2026-12-02, first run: execute only Phase 00 (cloud readiness, design and planning preflight). Planning and design artifacts only. Commit on a session feature branch. No merge, no local-fallback change.
+2. 2026-12-02, second run: complete and verify all Phase 00 gates; publish only `kiro/phase-00-planning`; incorporate ce7561e; never set runtime claude.
+3. 2026-12-02, third run (this one): finish Phase 00 only, do not start Phase 01. Added: (a) GitLab MR-changes docs and GOV.UK question-page guidance accepted as interaction-research references only (D26); (b) two disposable non-production synthetic interactive layout prototypes inside the Phase 00 evidence area, plus the confirmed starter accessibility repairs only (D27); (c) document and research tasks allowed in Phase 00, vertical user workflows required in implementation phases (D28); (d) focused repairs to the GSD adapter and config, the project hook and cloud-agent definitions (D29); (e) one more focused independent review cycle with repair and recheck of its blockers; (f) the R7.4 amendment (D25); (g) push only the session branch.
+
+**Currently authorized**
+- Read, research, and write planning documents under `.planning/` and `docs/`.
+- The Phase 00 prototypes under `.planning/phases/00-product-and-interaction-contract/prototypes/`, synthetic data only.
+- The two starter repairs in `src/browser.mjs`, `src/replay.mjs` and `style.css`, with their tests.
+- The adapter, config, hook and agent-definition repairs listed in item 3(d). Local Windows Kiro installation untouched.
+- Commits on `kiro/phase-00-planning`, and a plain push of that branch only.
+- Scratch GSD probes under `/projects/sandbox/.scratch-gsd/` with synthetic scope.
+- Read-only checks of permissions.
+
+**Not authorized** (each needs a new, explicit owner instruction)
+- Phase 01 or any later phase, and any product implementation, including "just testing orchestration" on a real phase.
+- Installing dependencies or a competing GSD framework, running an installer, or setting runtime claude.
+- Editing permissions, sandbox settings or `permissions.*`, or bypassing a protection failure.
+- Merging into `main`, force-pushing, deleting branches or files, history rewrites, deployment, publication of private inspection records, or paid provider calls.
+- Treating an `init` success as end-to-end orchestration.
+
+**Cloud-only persistence rule.** Planning artifacts are committed on the session branch (`commit_docs: true`). The local Windows fallback keeps its own no-planning-commits preference and is not changed.
+
+**Stop conditions.** A missing owner decision, a failed protection boundary, an unavailable required input, or a safety check that refuses an action. Record the exact refusal and stop that action. A review cap is never a passing verdict.
 
 ## Revision log
 | SHA | What |
 |---|---|
-| 79e4271 | Baseline (main) |
+| 79e4271 | Baseline (main). Unchanged on origin at the start of the third run |
 | d7ba4c5, 93df03f | Pass 1: preflight, contracts, first review |
-| ce7561e → 290d1c8 | Codex compatibility patch, merged |
-| e2182cb | Pass 2 review candidate (what rounds 2a and 2b reviewed) |
-| 25b10b4 | Fixes for N01–N16 and A01–A09; what round 3 reviewed |
-| final commit | Fixes for R01–R09 (not re-reviewed); the SHA reported to the owner in the final status message |
+| ce7561e, 290d1c8 | Codex compatibility patch, merged |
+| e2182cb, 25b10b4, fd713a6 | Pass 2: verification, fixes N01 to N16 and A01 to A09, round 3 fixes. fd713a6 was pushed |
+| b7200ed | Merged `docs/neutral-starter-provenance` (82ede59, wording only) |
+| third-run commits | See `git log` on the branch. The SHA reported in the final status message is authoritative, because a commit cannot contain its own hash |
 
-## What exists (evidence in 00-VERIFICATION.md and 00-EXIT-MATRIX.md)
-Verified on Linux Node 24.22.1: compatibility test, starter tests, `init` metadata for phases 1–7 with no Claude model IDs, unknown-runtime refusal, roadmap analysis, embedded shim resolution, 148/148 references. Found and fixed: two Linux-only failures in the delivered test; three agent files with invalid YAML. Measured: the no-Claude-ID guarantee depends on `.planning/config.json` (now asserted by the test, with mutation checks). Observed: the PostFileSave hook firing three times, its action failing (wrong cwd). Browser: five widths, keyboard, reduced motion, glyph, contrast on Node 24. Reference pair proposed. Exit matrix built. Three independent reviews (see 00-REVIEW.md).
+## Where things are (evidence in 00-VERIFICATION.md and 00-EXIT-MATRIX.md)
+Third run changed: the compatibility test (clean HOME, config mutations, validator and layout pins); two starter repairs with regression tests; the R7.4 amendment; two disposable synthetic layout prototypes and their measurement; reference licences and an original diagram; the deadline and release-cut record; a hook helper and its real triggered run; a native GSD scratch probe; the matrix rewritten with an owning phase for every row; one Execution policy section here, with six conflicting statements elsewhere pointed to it.
 
 ## Artifacts (phases/00-product-and-interaction-contract/)
-00-CONTEXT, 00-PREFLIGHT (first pass, historical), 00-VERIFICATION, 00-LIFECYCLE-CONTRACT, 00-LAYOUT-ALTERNATIVES, 00-DESIGN-REFERENCES, 00-EXIT-MATRIX, 00-01-PLAN, 00-REVIEW and three raw reports, evidence/. Also docs/DESIGN-CONTRACT.md (Phase 00 section), docs/KIRO-EVIDENCE.md, docs/GSD-CLOUD-COMPATIBILITY.md (limits appended), REQUIREMENTS.md, DECISIONS.md D15–D24, ROADMAP.md, PROJECT.md, spec tasks.md (T00 notes, **unchecked**) and design.md.
+00-CONTEXT, 00-PREFLIGHT (first pass, historical), 00-VERIFICATION (sections 1 to 6), 00-LIFECYCLE-CONTRACT, 00-LAYOUT-ALTERNATIVES, 00-PROTOTYPE-RESULTS, 00-DESIGN-REFERENCES, 00-DEADLINE-AND-RELEASE-CUT, 00-EXIT-MATRIX (generated by matrix-source.py), 00-01-PLAN, 00-REVIEW and its raw reports, OWNER-HANDOFF-agents-and-hook, delegation-packets/, prototypes/, evidence/. Also docs/DESIGN-CONTRACT.md, docs/KIRO-EVIDENCE.md, docs/GSD-CLOUD-COMPATIBILITY.md, REQUIREMENTS.md, DECISIONS.md D15 to D30, ROADMAP.md, PROJECT.md, spec requirements.md (R7.4 amended, with an amendment record), design.md, tasks.md (T00 notes, **unchecked**), scripts/run-tests-for-saved-file.sh, .kiro/hooks/replay-tests-after-edit.json.
 
-## Open gates (each is in 00-EXIT-MATRIX.md §H with its closing action)
-1. **Reference screens (owner):** approve, replace or reject the proposed pair; and commit a licence-checked screenshot or waive that sub-duty.
-2. **Interactive prototype gate:** layouts compared on paper only; a rendered prototype is not permitted in Phase 00 and is assigned to Phase 02. The owner decides whether Phase 00 may close with that deferred in writing.
-3. **Deadline (owner):** no date exists in the repo.
-4. **Plan shape (owner):** document tasks instead of vertical tasks (A11).
-5. **Toolchain (owner, Phase 01 start):** spec says TypeScript/React/IndexedDB/Playwright; repo has none.
-6. **Personal agent bundle (owner):** fix three invalid agent files, then verify dispatch in a new session.
-7. **Hook (owner):** `npm test` runs from the wrong directory and fails. Not edited.
-8. **Adapter (owner/Codex):** descriptor fails the engine validator on four converter names; `orchestrator-worktree` isolation untested; patch is not upstream-certified.
-9. **Round 3 fixes (owner):** R01–R09 were fixed after the last allowed review loop and have no independent check. Accept them, or grant one more review pass.
-10. **Stale returns (owner question, from round 3 R02):** R7.4 read literally makes every outstanding return stale after any later event (even an unrelated decision). LC §4 keeps that, labels the cause, and lets the reviewer accept after acknowledging it. If you prefer unrelated activity not to make returns stale, that needs an explicit amendment to R7.4 in the spec.
+## Open gates (each is a row in 00-EXIT-MATRIX.md section H with its closing action)
+**Owner-side, cannot be closed from this session:**
+1. **Personal agent definitions (D2, I5).** `gsd-verifier`, `gsd-code-reviewer`, `gsd-code-fixer` have an unquoted `@mcp` in the personal cloud config, which is read-only here. Fix, then start a new session and run the three probes in OWNER-HANDOFF-agents-and-hook.md. Until then no named verify or review agent can be dispatched.
+2. **Live hook (E7, I6).** The hook Kiro runs is the personal copy (`npm test` from the workspace root, which fails). Replace it with the repaired repo copy and confirm one trigger in a new session. A real successful run through the helper is already captured, but through a temporary shim.
+3. **humanizer skill (I14).** Not installed. Install it or release the duty.
+4. **Toolchain (G10).** Needed before any Phase 01 plan, not for Phase 00.
+5. **Release cut (A12).** Choose option A, B or C. No scope was reduced.
+6. **Parent/child permission enforcement (D6).** Needs an attempted denied write, which I did not make.
+**Phase 00 work still open:**
+7. **Round 4 independent review (A3, A8, E10, E11, G4, I8, I13).** Pending. Closes on a fresh review of the final revision with its blockers repaired and rechecked.
+**Closure:** Phase 00 closes only when every matrix row is MET or N/A-P0. T00 stays unchecked until then, and no SUMMARY or LEARNINGS file exists.
 
 ## Not verified
-Native Windows dialogs/print, real 200% zoom, screen reader, touch, physical device, Chrome DevTools MCP, headless kiro-cli, end-to-end native /gsd-plan-phase, /gsd-verify-work and /gsd-code-review, dispatch of gsd-verifier/gsd-code-reviewer/gsd-code-fixer, parent/child permission matching, Windows Node 24.14.1 results (Codex's), personal-skill upload completeness, a committed copy of the hook npm logs. Figma and Miro were not used and nothing was repaired.
+Native Windows dialogs and print, real 200% zoom, screen reader, touch, a physical device, Chrome DevTools MCP, headless kiro-cli, native end-to-end `/gsd-plan-phase`, `/gsd-verify-work` and `/gsd-code-review` on a real phase, dispatch of the three repaired agents, parent/child permission enforcement, `orchestrator-worktree` isolation, installation or artifact staging (unsupported by design), Windows Node 24.14.1 results (Codex's), personal-skill upload completeness, which copy of a named agent definition the platform loads, upstream certification of the patched engine, the Devpost rules page (blocked by Cloudflare). Figma and Miro were not used and nothing was repaired.
 
 ## Scope boundaries
-Standalone repository. No hard deletion, paid call, deployment, installer run, permission edit or application change. Scratch folders `/projects/sandbox/.scratch-gsd` and `.scratch-review` (outside the repo, left in place) hold throwaway copies.
+Standalone repository. No hard deletion, paid call, deployment, installer run, permission edit or application feature work. Scratch folders under `/projects/sandbox/.scratch-gsd` and `.scratch-review` are outside the repo and were left in place. A temporary `/projects/sandbox/package.json` hook shim was created and removed. A disabled probe hook file remains at `/projects/sandbox/.kiro/hooks/phase00-stdin-probe.json` (outside the repo, `enabled: false`, safe to delete).
 
 ## Completion rule
-Check off a task only with matching observed evidence at the tested revision. Kiro spec checkboxes are authoritative; ROADMAP/STATE summarize them. Starter test counts never validate planned features. No SUMMARY or LEARNINGS file is written until Phase 00 actually closes.
+Check off a task only with matching observed evidence at the tested revision. Kiro spec checkboxes are authoritative; ROADMAP and STATE summarize them. Starter test counts never validate planned features. No SUMMARY or LEARNINGS file is written until Phase 00 actually closes.

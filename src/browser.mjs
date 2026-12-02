@@ -1,4 +1,4 @@
-import {replay} from './replay.mjs'
+import {orderLabel, replay} from './replay.mjs'
 const element = id => document.getElementById(id)
 async function load(name) {
   const response = await fetch('/fixtures/'+name+'.json')
@@ -29,14 +29,17 @@ async function start() {
   const apply = element('apply')
   apply.disabled = false
   apply.addEventListener('click', () => {
+    if (applied) return
     applied = true
-    apply.disabled = true
+    // Keep the button focusable: a disabled control drops keyboard focus to <body>. The state is carried by text and aria-disabled.
+    apply.setAttribute('aria-disabled', 'true')
+    apply.textContent = 'Correction loaded'
     element('amendment').append('Amendment 01 identifies ',source(evidence.replacement),' as the correction for ',source(evidence.original),'.')
     show()
   })
   const runs = replay(rows,evidence)
   const select = element('order')
-  runs.forEach((run,i) => select.add(new Option((i+1)+' · '+run.order.map(id => id.split(':')[1]).join(' → '),i)))
+  runs.forEach((run,i) => select.add(new Option(orderLabel(i,run.order),i)))
   function result(id) { return source(id,byId.get(id).thicknessMm+' mm') }
   function show() {
     const run = runs[Number(select.value)]

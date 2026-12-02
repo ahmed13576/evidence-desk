@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Kiro PostFileSave hook helper. Runs the repository's tests once for a saved source file.
+#
+# Why this exists: the hook's command runs in the Kiro WORKSPACE root, which in the cloud is the parent of this repository
+# (no package.json there), so a bare `npm test` failed with ENOENT. This helper finds the repository from the SAVED FILE's path,
+# which Kiro supplies as JSON on stdin (https://kiro.dev/docs/hooks/), instead of hard-coding a sandbox path or scanning the disk.
+#
+# Behaviour: read stdin JSON -> saved file path -> `git -C <dir> rev-parse --show-toplevel` -> require package.json there ->
+# take a lock so overlapping saves do not run tests twice at once -> run `npm test` in that root. Exit 0 on pass.
+# Exit 2 with a clear message if the repository cannot be resolved. It never deletes, writes outside a lock file, or scans.
+set -u
+payload="$(cat)"
+# The documented contract says the hook receives "the saved file path and session context via STDIN". The exact key is not stated
+# on the page, so accept the plausible ones and report what was seen if none matches.
+file="$(printf '%s' "$payload" | node -e '
+let t="";process.stdin.on("data",d=>t+=d).on("end",()=>{
+  let j={};try{j=JSON.parse(t)}catch(e){}
+  const walk=(o,d=0)=>{ if(!o||typeof o!=="object"||d>4)return null;
+    for(const k of ["file_path","filePath","path","file","uri"]) if(typeof o[k]==="string") return o[k];
+    for(const v of Object.values(o)){const r=walk(v,d+1); if(r)return r}
+    return null };
+  const p=walk(j); if(p) process.stdout.write(p.replace(/^file:\/\//,""));
+});')"
+if [ -z "$file" ]; then
+  echo "run-tests-for-saved-file: no saved file path found in the hook input. Keys seen: $(printf '%s' "$payload" | node -e 'let t="";process.stdin.on("data",d=>t+=d).on("end",()=>{try{console.log(Object.keys(JSON.parse(t)).join(","))}catch(e){console.log("(input was not JSON)")}})')" >&2
+  exit 2
+fi
+dir="$(dirname -- "$file")"
+if [ ! -d "$dir" ]; then echo "run-tests-for-saved-file: directory of saved file does not exist: $dir" >&2; exit 2; fi
+root="$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null)" || { echo "run-tests-for-saved-file: $dir is not inside a git repository" >&2; exit 2; }
+if [ ! -f "$root/package.json" ]; then echo "run-tests-for-saved-file: no package.json at repository root $root" >&2; exit 2; fi
+lock="${TMPDIR:-/tmp}/evidence-desk-tests.lock"
+if ! ( set -o noclobber; : > "$lock" ) 2>/dev/null; then
+  if [ -n "$(find "$lock" -mmin -2 2>/dev/null)" ]; then echo "run-tests-for-saved-file: a test run is already in progress; skipping this duplicate trigger" >&2; exit 0; fi
+  : > "$lock"   # stale lock (older than 2 minutes): take it over
+fi
+trap 'rm -f "$lock"' EXIT
+cd "$root" || exit 2
+echo "run-tests-for-saved-file: repo=$root saved=$file node=$(node -v)"
+npm test

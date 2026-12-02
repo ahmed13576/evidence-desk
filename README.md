@@ -36,7 +36,7 @@ The expanded direction is a connected inspection evidence workspace: compare reg
 
 ## Opening prompt in Kiro IDE
 
-> Remain PLAN ONLY. Read .planning/STATE.md and the planning prompt in docs/KIRO-RUNBOOK.md. Use the existing Kiro GSD skills and agents under LOCAL_KIRO_HOME to refine this Evidence Desk milestone without executing implementation. Read the product, design and orchestration contracts; align the native GSD draft inputs and Kiro spec. Preserve the current starter and system setup. Return the reviewed Phase 00 plan and explicit acceptance gates. Do not write application code, change permissions, install dependencies or deploy.
+> Read the Execution policy section of .planning/STATE.md first. It is the only statement of what is authorized. Then read the planning prompt in docs/KIRO-RUNBOOK.md. Use the existing Kiro GSD skills and agents under LOCAL_KIRO_HOME to refine this Evidence Desk milestone without executing implementation. Read the product, design and orchestration contracts; align the native GSD draft inputs and Kiro spec. Preserve the current starter and system setup. Return the reviewed Phase 00 plan and explicit acceptance gates. Do not write application code, change permissions, install dependencies or deploy.
 
 ## Licenses
 

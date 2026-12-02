@@ -23,4 +23,4 @@ Before any implementation, the owner needs (1) evidence that the cloud sandbox c
 | Pilot expected-point scope, vendor fields, FlawCheck receiving contract | Owner/external | Phase 07 only |
 
 ## Scope boundary
-Phase 00 output is documents and evidence. Rendered layout prototypes are explicitly deferred to the first implementation phase (DESIGN-CONTRACT step 3 says "in the future Kiro implementation phase"); Phase 00 records a written evaluation of two alternatives and the prototype test that must confirm it.
+Phase 00 output is documents and evidence, plus two disposable synthetic layout prototypes and two confirmed starter accessibility repairs, authorized by the owner on 2026-12-02 (D27). The prototypes live under this phase's `prototypes/` folder and are not product code. Phase 01 and later product implementation remain unauthorized.

@@ -1,0 +1,46 @@
+# Kiro-triggered PostFileSave hook run, redacted extract
+# Captured 2026-12-02 in the Kiro Web cloud sandbox. Hook = the live PERSONAL-config copy (command: npm test, cwd: workspace root).
+# CAVEAT: a temporary package.json at the workspace root (outside this repository, removed afterwards) made that live hook call
+# scripts/run-tests-for-saved-file.sh. The repo's own .kiro/hooks copy is NOT loaded by Kiro in this nested layout, so this shows the
+# helper working end to end behind a real Kiro trigger. It does not show the repo hook file being loaded.
+# Redactions: session_id replaced with <redacted>. Test output trimmed to the summary lines. Node was the PATH default, v22.23.4, NOT Node 24.
+
+## stdin payload Kiro sent to the hook (real capture, session_id redacted)
+{
+ "session_id": "<redacted>",
+ "hook_event_name": "PostFileSave",
+ "cwd": "/projects/sandbox",
+ "file_path": "/projects/sandbox/evidence-desk/test/gsd-kiro-compatibility.cjs"
+}
+
+## helper log for the successful trigger (summary lines)
+TRIGGER cwd=/projects/sandbox at 2026-12-02T19:38:53.821603039Z
+run-tests-for-saved-file: repo=/projects/sandbox/evidence-desk saved=/projects/sandbox/evidence-desk/test/gsd-kiro-compatibility.cjs node=v22.23.4
+test ok 1 - test/gsd-kiro-compatibility.cjs
+test ok 2 - all 24 orders yield two illustrative results and one corrected result
+test ok 3 - competing latest readings require a source link
+test ok 4 - order labels are plain Latin-1 text and unique
+test ok 5 - the correction button stays focusable after it is used
+# tests 5
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+HELPER-EXIT=0 at 19:38:56.779991308
+
+## npm log for the same trigger (selected lines)
+7 verbose title npm test
+8 verbose argv "test"
+13 verbose cwd /projects/sandbox
+17 verbose exit 0
+
+## earlier failing behaviour of the unrepaired hook (QUOTED, not re-captured)
+# The npm log files for the earlier runs have since been rotated away by npm (logs-max:10), so these lines cannot be re-extracted.
+# They are copied from this session's own earlier tool output, where the 13:46:46 UTC log was read when it existed:
+7 verbose title npm test
+8 verbose argv "test"
+13 error code ENOENT
+17 error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '/projects/sandbox/package.json'
+19 verbose cwd /projects/sandbox
+23 verbose exit -2
+# Same hook, same mechanism, same working directory as the successful run above. The difference is the command it ran.

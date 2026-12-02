@@ -1,15 +1,15 @@
 # Evidence Desk tasks — planning revision
-All tasks are unchecked. The existing starter is a baseline, not completion evidence for these expanded tasks. Current instruction: PLAN ONLY. Reconcile task IDs with native GSD phase plans before execution; do not maintain divergent completion states.
+All tasks are unchecked. The existing starter is a baseline, not completion evidence for these expanded tasks. What is authorized is stated only in the Execution policy section of .planning/STATE.md. Reconcile task IDs with native GSD phase plans before execution; do not maintain divergent completion states.
 
 - [ ] T00. Confirm product, interaction and execution contracts (Phase 00)
   - Read supplied design skills through DESIGN-CONTRACT; inspect two permitted reference screens.
-    - 2026-12-02: interaction specification added to DESIGN-CONTRACT. Reference screens **open** (owner to name them).
-  - After implementation authorization, prototype/evaluate two desk layouts against source-tracing tasks.
-    - 2026-12-02: paper evaluation in .planning/phases/00-product-and-interaction-contract/00-LAYOUT-ALTERNATIVES.md; rendered prototype assigned to T02.
+    - 2026-12-02: interaction specification added to DESIGN-CONTRACT. Reference pair accepted by the owner as interaction research only (D26); observations and verified licences in 00-DESIGN-REFERENCES.md.
+  - Evaluate two desk layouts against find-change, inspect-source and issue-request tasks with disposable interactive synthetic prototypes inside Phase 00 (owner authorization D27; not Phase 01 code).
+    - 2026-12-02: method in 00-LAYOUT-ALTERNATIVES.md; results and choice (revision-led) in 00-PROTOTYPE-RESULTS.md. T02 builds the real desk on this layout and re-measures; it does not repeat the layout comparison.
   - Confirm native GSD runtime/phase discovery and version-matched tools; preserve Kiro storage layout.
     - 2026-12-02: runtime-identity 1.19.0 OK; phases 1–7 discovered, phase 0 reserved (D15). First pass: `init.*` blocked (runtime `kiro` unregistered). Codex patch ce7561e fixes it; `init plan-phase 1..7` returns metadata on Linux Node 24 (00-VERIFICATION.md). End-to-end native planning not run; patch not upstream-certified.
   - Produce adversarial plan review, locked decisions and bounded release scope.
-    - 2026-12-02: 00-REVIEW.md, D15–D21, release slice in 00-LIFECYCLE-CONTRACT §9.
+    - 2026-12-02: 00-REVIEW.md, D15–D30, release slice in 00-LIFECYCLE-CONTRACT §9.
   - _Requirements: R9, R12_
 
 - [ ] T01. Receive and recover a case (Phase 1; depends T00)
@@ -37,7 +37,7 @@ All tasks are unchecked. The existing starter is a baseline, not completion evid
   - Draft and export point-specific request; import a schema-validated return.
   - Treat returned observation as new evidence requiring reviewer action.
   - Preserve draft and received states, person-entered identity labels and packet references.
-  - Exercise duplicate, wrong-case, wrong-point, stale and malformed responses using actual controls.
+  - Exercise duplicate, wrong-case, wrong-point, dependency-changed (stale-review with cause), unrelated-event-then-return (current) and malformed responses using actual controls. The 12 acceptance examples are in the Phase 00 lifecycle contract §4.
   - _Requirements: R7, R11_
 
 - [ ] T05. Issue and restore a handoff (Phase 5; depends T04)

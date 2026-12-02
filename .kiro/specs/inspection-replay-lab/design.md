@@ -71,7 +71,7 @@ Do not equate source row order with chronology. Treat observation date, import t
 Semantic diff compares aligned identities and normalized candidate sets; source diff shows literal/raw-cell changes. Mapping reinterpretations are their own comparison category. Keep aggregate counts tied to their scope and explain rows that cannot be compared.
 
 ### Field packets and recovery
-Start with bounded, schema-validated JSON requests/returns and a printable request. No backend delivery or authenticated identity is implied. Duplicate detection binds packet ID and content digest; a reused ID with different content becomes an explicit conflict.
+Start with bounded, schema-validated JSON requests/returns and a printable request. No backend delivery or authenticated identity is implied. Duplicate detection binds packet ID and content digest; a reused ID with different content becomes an explicit conflict. A request records a **dependency snapshot** (candidate-set fingerprints at its point, cited imports with their digests and mapping versions, and the decisions on the cited observations). A return is stale only when a recomputed snapshot differs, and the review shows which dependency changed (R7.4 as amended). Unrelated case events never make a return stale.
 
 Portable cases include original bytes, not only fingerprints, so a clean browser can reconstruct evidence. Initially avoid archive extraction and attachments; use bounded encoding and schema validation. A proposed 20 MiB case-bundle limit and 5 MiB/10,000-row intake limit must be measured before release. Reject oversized, unsupported or dangling-reference bundles before writes. Treat imported strings as untrusted text; never execute them. Validate spreadsheet-safe text exports independently.
 

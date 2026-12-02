@@ -11,4 +11,4 @@ Explicit mapping and units, stable identity, visible conflicts, append-only corr
 ## Evidence Desk planning direction
 The expanded product connects revision comparison, source evidence, field request/return and reproducible handoff. Read docs/FIELD-PRODUCT-PLAN.md and docs/DESIGN-CONTRACT.md before interface work. Follow the installed GSD orchestrator with docs/KIRO-RUNBOOK.md and .planning/STATE.md; do not layer another orchestrator.
 
-The current revision is PLAN ONLY. Future execution prompts are inert until explicit implementation authorization is recorded. Preserve source evidence, the no-hard-delete rule, existing Kiro junctions and no-planning-commit preference.
+What is currently authorized is stated only in the Execution policy section of .planning/STATE.md. Future execution prompts are inert until an explicit owner instruction is recorded there. Preserve source evidence and the no-hard-delete rule. The local Windows installation and its no-planning-commits preference are not changed by cloud sessions.
