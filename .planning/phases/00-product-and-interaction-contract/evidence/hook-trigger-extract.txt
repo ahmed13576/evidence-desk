@@ -1,7 +1,7 @@
 # Kiro-triggered PostFileSave hook run, redacted extract
 # Captured 2026-12-02 in the Kiro Web cloud sandbox. Hook = the live PERSONAL-config copy (command: npm test, cwd: workspace root).
 # CAVEAT: a temporary package.json at the workspace root (outside this repository, removed afterwards) made that live hook call
-# scripts/run-tests-for-saved-file.sh. The repo's own .kiro/hooks copy is NOT loaded by Kiro in this nested layout, so this shows the
+# scripts/run-tests-for-saved-file.sh. In one marker experiment (output not kept) the repo's own .kiro/hooks copy did not run in this nested layout, so this shows the
 # helper working end to end behind a real Kiro trigger. It does not show the repo hook file being loaded.
 # Redactions: session_id replaced with <redacted>. Test output trimmed to the summary lines. Node was the PATH default, v22.23.4, NOT Node 24.
 

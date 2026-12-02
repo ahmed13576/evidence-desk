@@ -13,7 +13,7 @@ fs.cpSync(path.join(root,'.kiro','agents'),path.join(fixture,'.kiro','agents'),{
 const cleanHome=fs.mkdtempSync(path.join(os.tmpdir(),'evidence-clean-home-'));
 assert.equal(fs.existsSync(path.join(cleanHome,'.kiro')),false,'clean HOME must have no .kiro');
 function cliClean(args,extraEnv,cwd){
- const e={PATH:process.env.PATH,HOME:cleanHome,USERPROFILE:cleanHome,...extraEnv};
+ const e={PATH:process.env.PATH,HOME:cleanHome,USERPROFILE:cleanHome,...(process.platform==='win32'?{SystemRoot:process.env.SystemRoot,ComSpec:process.env.ComSpec}:{}),...extraEnv};
  const r=spawnSync(process.execPath,[path.join(root,'gsd-core/bin/gsd-tools.cjs'),...args],{cwd:cwd||fixture,env:e,encoding:'utf8'});
  return {status:r.status,stderr:r.stderr,out:r.status===0?JSON.parse(r.stdout):null,raw:r.stdout};
 }

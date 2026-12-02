@@ -9,7 +9,7 @@ Recorded 2026-12-02 19:35 UTC. This is a **proposal for the owner**. It does not
 | Deadline on kiro.dev | "submit by December 4 at 2:00 PM PT" | kiro.dev/events, read from the rendered page |
 | Same instant in UTC | 2026-12-04 22:00:00 UTC (Pacific Standard Time, UTC−8, in December) | calculated |
 | Time left at 19:35 UTC on 2026-12-02 | **50 h 25 min** (2.1 days) | calculated |
-The kiro.dev page is the only source I read (retrieved 2026-12-02T20:18Z, 49 h 41 min before the deadline). The Devpost wording is a search snippet, not a page I read, so the exact hour is **unconfirmed by the rules page**. The owner should confirm it there; matrix rows A10, I11 and C12 stay PARTIAL on that point.
+The kiro.dev page is the only source I read (retrieved 2026-12-02T20:18Z, 49 h 41 min before the deadline). The Devpost wording is a search snippet, not a page I read, so the exact hour is **unconfirmed by the rules page**. The owner should confirm it there. The matrix keeps A10, I11 and C12 at MET because kiro.dev is an official Kiro source and its text is committed. The Devpost limit is recorded here and in the matrix evidence cell, and is not hidden.
 
 ## Eligibility, flagged and not decided
 The Devpost text I could see says "Only new projects are eligible" and that projects started before October 30 are not. `docs/SUBMISSION.md` records that this starter was prepared on November 30, which is after October 30, and that FlawCheck started in September 2026. Whether this project is eligible, and whether prior FlawCheck inspiration matters, is **the organizers' decision**, as SUBMISSION.md already says. I make no claim either way. The rules page has more terms I could not read.
@@ -18,7 +18,7 @@ The Devpost text I could see says "Only new projects are eligible" and that proj
 ROADMAP "Contest cut": target Phases 00 to 06 only if the full lifecycle can be verified before submission; evaluate remaining time after Phase 00 and every phase; cut optional surface features first (atlas, attachment previews, QR transfer, saved filter presets); if a complete phase must be removed, update scope and submission claims explicitly. No fake UI controls for deferred features. FIELD-PRODUCT-PLAN: if time is short, keep one polished end-to-end case; do not remove a validation gate to make a video.
 
 ## Calibration from this project, not guessed
-- The cloud sandbox started at about 09:09 UTC. The first Phase 00 commit was 09:29 UTC. Phase 00, in two passes, has run about 10 hours of wall-clock time, mostly review and repair loops, and produced **no product code**. Counts: 9 commits on the session branch, 66 files changed against the baseline.
+- The cloud sandbox started at about 09:09 UTC. The first Phase 00 commit was 09:29 UTC. Phase 00, in two passes, has run about 10 hours of wall-clock time, mostly review and repair loops, and produced **no product code**. Counts (second-pass figure, kept for the calibration; at 2026-12-02 evening the branch holds 15 commits and 122 files changed against the base): 9 commits on the session branch, 66 files changed against the baseline.
 - Phases 01 to 06 are six product phases. Each, under the agreed procedure, has context, plan, plan-check, implementation, browser verification, independent review, repair and re-verification.
 - I have **no measurement of how long one product phase takes**, because none has run. Any per-phase estimate would be invented, so none is given.
 

@@ -7,7 +7,7 @@
 #
 # Behaviour: read stdin JSON -> saved file path -> `git -C <dir> rev-parse --show-toplevel` -> require package.json there ->
 # take a per-repository lock in the repo's git directory -> run `npm test` in that root. A save that arrives while a run is in progress queues one rerun, which the running process performs before it exits. Exit code is that of the last `npm test`.
-# Exit 2 with a clear message if the repository cannot be resolved. It never scans, and it writes only the lock directory and rerun marker inside the repo's git directory. If the process is killed (the 120 s hook timeout), the lock is treated as stale after 2 minutes; until then saves queue a rerun that nobody performs.
+# Exit 2 with a clear message if the repository cannot be resolved. It never scans, and it writes only the lock directory and rerun marker inside the repo's git directory. If the process is killed (the 120 s hook timeout), the lock is treated as stale after 2 minutes; until then saves queue a rerun that nobody performs. Accepted edge cases: a marker written in the microseconds between the last marker check and the lock release is lost, and two processes that both see the same stale lock can each take it over and both run.
 set -u
 payload="$(cat)"
 # The documented contract says the hook receives "the saved file path and session context via STDIN". The exact key is not stated

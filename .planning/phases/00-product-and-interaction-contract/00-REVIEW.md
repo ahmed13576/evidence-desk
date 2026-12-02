@@ -98,7 +98,7 @@ I reproduced X01 myself by trace before changing anything. The other findings we
 | W02 | major | `dependencyDigest` validation referenced a field Return v1 lacks; `baseRevision` unused | **Fixed.** Snapshot stored by `packetId`; Return v1 echoes `packetDigest`; `baseRevision` informational |
 | W03 | major | `candidateSetFingerprint` undefined | **Fixed.** Defined (RFC 8785 over sorted candidates); snapshot is a set of key→fingerprint compared by set equality, naming added and removed keys |
 | W04 | major | Mapping version over-invalidates; "re-imported" conflicts with R2.4 | **Fixed.** `mappingSliceDigest` over the cited rows' assignments; exact reimport is not an event |
-| W05 | major | Counterexamples untested; return digest undefined | **Fixed.** 25 acceptance examples; return digest = SHA-256 of the raw file bytes |
+| W05 | major | Counterexamples untested; return digest undefined | **Fixed.** 25 acceptance examples (extended to 35 after round 5); return digest = SHA-256 of the raw file bytes |
 | W06 | minor | Change-and-back | **Fixed.** Effective state is compared; a restored decision is current |
 | W07 | minor | Oversized snapshot | **Fixed.** Full snapshot kept in the case and bundle; packet carries the digest only; refusal with reason, never truncation |
 | W08 | minor | Event ID namespace and index holders | **Fixed.** `(caseId,eventId)` identity; index keyed `(packetId, raw-bytes digest)` |
@@ -130,6 +130,35 @@ I reproduced X01 myself by trace before changing anything. The other findings we
 | X09 | minor | Mutation script safety and coverage | **Fixed.** `mktemp -d` work copy and outputs, no `rm -rf`; uncovered breakages listed; helper mutations added |
 | X10 | minor | Prototype a11y gaps shared by both layouts | **Noted** in 00-PROTOTYPE-RESULTS.md. Disposable prototypes, not product code |
 **Not yet rechecked:** every repair above. Round 5 (a fresh recheck) follows. A remaining blocker keeps Phase 00 open, and the review cap is not a passing verdict.
+
+## Round 5 (third run): fresh recheck of round 4 repairs
+Two fresh reviewers on commit `49dffcc` (round 4 repairs `938d259` plus the packet commit), read-only, packets `R03` and `R04` saved before dispatch. Raw reports verbatim: `00-REVIEW-ROUND5-DOCS-RAW.md` (wf_2c99142b3c79dd52, wf-design-reviewer) and `00-REVIEW-ROUND5-ADAPTER-RAW.md` (wf_61493e1a1d1ffacf, wf-code-reviewer). Launcher-reported model `claude-sonnet-5.5`; the agents did not confirm it.
+**Adapter/UI: PASS** (0 blocker, 0 major, 6 minor Z01–Z06). It resolved X01–X10 except X06(c) (temp fixtures never deleted, by deliberate policy) and re-derived the converter finding, the unknown-runtime guard behaviour, the helper lock behaviour and the prototype totals independently.
+**Docs/domain: NEEDS_CHANGES** (0 blocker, 6 major Y01–Y06, 9 minor Y07–Y15). It confirmed the numbers 420/40/397/23/17/171/226 and found no blocker to leaving Phase 00 open. It said the six majors keep A3, G4, I8, I13, E11 from closing.
+| ID | Sev. | Issue | Disposition |
+|---|---|---|---|
+| Y01 | major | Bundle carries no snapshot; decision IDs `(caseId,eventId)` change on restore; `dependencyDigest` hash unnamed | **Repaired** in LC §4/§6: snapshot lives in the `RequestExportRequested` payload and so in the bundle's `events[]`; decisions identified by `eventId`; digest = SHA-256 of RFC 8785 JSON; reader recomputes and rejects a mismatch; examples 26, 27 |
+| Y02 | major | `importDigest` undefined; a re-map creates a new import record, so comparison item 4 could not fire | **Repaired.** `importDigest` = source bytes digest; item 4 compares the effective later import record of the same digest; Phase 01/02 decides which is effective, latest until then; example 29 |
+| Y03 | major | `sourceRefs[]` in the fingerprint staled returns when a file re-listed an existing reading | **Repaired.** Fingerprint is value-only and de-duplicated; occurrences excluded; return-derived candidates use a tagged occurrence reference; example 28 |
+| Y04 | major | Readiness ignored unreviewed current returns and noted conflicts | **Repaired** in LC §5 and example 35 |
+| Y05 | major | requirements.md R7.4 named only evidence and mapping, while LC counts decisions and identity changes | **Repaired by amending R7.4** to name decisions on the return's observations and identity changes involving its point, with the amendment record updated. This widens the owner-approved D25 text slightly; **flagged to the owner** in the final report |
+| Y06 | major | D18 and matrix A2 kept the retracted 148 figure | **Repaired** (93 vs 115) |
+| Y07 | minor | Write token versus label recheck precedence | **Repaired**: token first, cause appended; recheck is defence in depth; example 16 reworded |
+| Y08 | minor | Missing examples | **Repaired**: examples 26–35 added |
+| Y09 | minor | Item 5 and example 13 cannot occur in v1 | **Repaired**: marked defensive, tested with a corruption fixture |
+| Y10 | minor | Snapshot store outside the event log; re-export unspecified | **Repaired**: payload of the export event; re-export returns identical bytes; a changed case needs a new request and `packetId` |
+| Y11 | minor | Deadline doc says PARTIAL, matrix says MET; stale counts | **Repaired**: both say MET with the Devpost limit stated; counts date-stamped |
+| Y12 | minor | design.md and product plan wording | **Repaired**: design.md line 74; LC notes `baseRevision` supersedes the plan's wording |
+| Y13 | minor | Hook claims stale or overstated | **Repaired** in OWNER-HANDOFF, extract header, KIRO-EVIDENCE |
+| Y14 | minor | Matrix cells name the wrong round; A8 unsatisfiable as worded | **Repaired**: cells reworded; A8 means the reviewed baseline SHA plus a docs-only diff; STATE header updated |
+| Y15 | minor | Assorted stale lines (PLAN, CLOUD-START, KIRO-EVIDENCE, results) | **Repaired**, one line each |
+| Z01 | minor | Prototype results misstate why layout A costs more ArrowDowns | **Repaired**: the cause is where the targets sit in each list's order |
+| Z02 | minor | "0 orientation losses" covers list navigation only | **Repaired**: stated under Limits |
+| Z03 | minor | Lock edge cases | **Accepted and documented** in the helper header |
+| Z04 | minor | Test temp directories never deleted | **Accepted** by earlier decision (no recursive cleanup). The PASS line says so |
+| Z05 | minor | Garbled doc sentence; "recommended" workaround; pre-rewrite Windows result | **Repaired** |
+| Z06 | minor | Clean env lacks `SystemRoot` on Windows | **Repaired** (passes `SystemRoot` and `ComSpec` on win32). **Not run on Windows** |
+**Rechecked:** the adapter/UI side passed. The docs/domain repairs (Y01–Y15) are **not yet rechecked**. A narrow round 6 recheck follows. A remaining major keeps A3, G4, I8, I13 and E11 open, and the review cap is not a pass.
 
 ## Final standing
 No blocker in any round. Round 3 judged that none of its findings blocks closing Phase 00 *as described* (open, with owner gates). Phase 00 is still **not closed**, for the owner gates in STATE, not for review reasons.
