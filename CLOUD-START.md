@@ -24,4 +24,4 @@ The personal upload bundle contains the local 87 skills plus apple-design and em
 Powers/MCP are configured separately; never import literal local credentials. Windows-only tools, local AWS profiles, sessions, caches, identities and private memory are excluded. Keep cloud-to-local synchronization off if cloud paths would interfere with the local fallback.
 
 ## Provenance
-Codex prepared the starter/plans and cloud adaptation. Record actual Kiro contributions separately. Published data retain CC BY 4.0 attribution. See THIRD-PARTY-NOTICES.md for development tooling.
+An external AI coding assistant prepared the starter, plans and cloud adaptation. Record actual Kiro contributions separately. Published data retain CC BY 4.0 attribution. See THIRD-PARTY-NOTICES.md for development tooling.

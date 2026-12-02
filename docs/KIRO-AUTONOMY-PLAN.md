@@ -38,7 +38,7 @@ Read-only inspection in this pass confirmed Kiro.exe 1.4.154, both expected C: j
 8. Configure child tools and parent permissions together. Limit browser automation to local test pages and the intended evidence folder. Disable remote write/deploy tools for this run.
 9. Run the acceptance matrix below with disposable canary files. Record results and rollback instructions. Only then begin a bounded unattended phase.
 
-This setup is a proposal. It is not an instruction to weaken the current Codex sandbox or to circumvent an approval rejection.
+This setup is a proposal. It is not an instruction to weaken the current execution sandbox or to circumvent an approval rejection.
 
 ## Permission intent matrix
 | Operation | Desired behavior | Important limit |
