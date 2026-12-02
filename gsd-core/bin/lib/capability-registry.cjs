@@ -8322,3 +8322,8 @@ module.exports = {
   profileMembership,
   requiresClosure,
 };
+
+// Evidence Desk project adapter; see docs/GSD-CLOUD-COMPATIBILITY.md.
+const evidenceKiro = require("./evidence-kiro-capability.json");
+module.exports.runtimes.kiro = evidenceKiro;
+module.exports.capabilities.kiro = evidenceKiro;

@@ -75,5 +75,9 @@
   "cline": [
     "cline",
     "cline-cli"
+  ],
+  "kiro": [
+    "kiro",
+    "kiro-cli"
   ]
 }
