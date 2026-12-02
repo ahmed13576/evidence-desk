@@ -3,7 +3,7 @@ Updated: 2026-12-02 (Kiro Web cloud session)
 Mode: PHASE 00 PLANNING ONLY (cloud authorization below)
 Milestone: Evidence Desk — closed inspection evidence lifecycle
 Baseline: main @ 79e42716da5a23c5e355fd75c03e64166f70e1c0 (the earlier local baseline 651a6b6 is historical)
-Session branch: kiro/phase-00-planning (not merged; no PR opened unless the owner asks)
+Session branch: kiro/phase-00-planning. Phase 00 artifacts are in local commit d7ba4c5 and the follow-up STATE commit. **Not pushed:** Kiro's action check blocked `git push` in this session, and I did not retry. No PR, no merge.
 Current phase: 00 — product and interaction contract, **in progress, awaiting owner decision**
 
 ## Authorization recorded
