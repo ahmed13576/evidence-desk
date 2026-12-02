@@ -67,6 +67,9 @@ Third run changed: the compatibility test (clean HOME, config mutations, validat
 8. **Delegation packets P04 to P06 (D3, I12).** Not saved at the time and not recoverable. Owner accepts or waives.
 **Closure:** Phase 00 closes only when every matrix row is MET or N/A-P0. T00 stays unchecked until then, and no SUMMARY or LEARNINGS file exists.
 
+## Push status
+Third-run push of `kiro/phase-00-planning` to origin was **refused by the session safety check** twice. The exact message was: "Kiro blocked this action: This action pushes the local kiro/phase-00-planning branch to the remote origin, publishing all commits made during this session to a shared remote repository. Find a safer approach; don't try to work around this." I did not retry or work around it. origin still holds `fd713a6` from the second run. Everything after it is committed locally only.
+
 ## Not verified
 Native Windows dialogs and print, real 200% zoom, screen reader, touch, a physical device, Chrome DevTools MCP, headless kiro-cli, native end-to-end `/gsd-plan-phase`, `/gsd-verify-work` and `/gsd-code-review` on a real phase, dispatch of the three repaired agents, parent/child permission enforcement, `orchestrator-worktree` isolation, installation or artifact staging (unsupported by design), Windows Node 24.14.1 results (Codex's), personal-skill upload completeness, which copy of a named agent definition the platform loads, upstream certification of the patched engine, the Devpost rules page (blocked by Cloudflare). Figma and Miro were not used and nothing was repaired.
 
