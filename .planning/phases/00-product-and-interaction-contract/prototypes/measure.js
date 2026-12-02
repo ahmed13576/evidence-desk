@@ -31,9 +31,12 @@ async (page) => {
   // Helpers to reach a target by keyboard: focus list (Tab to it), ArrowDown until the identity matches. Counts every key press.
   async function kbSelect(ctx, target, maxPresses = 40) {
     const {key, check, m} = ctx;
-    // reach the listbox: Tab past skip links (2) and any control before it
-    for (let i = 0; i < 6; i++) {
+    // reach the listbox: Tab past skip links (2) and any control before it. FIX (round 4, finding X01): do not press Tab if the list already
+    // has focus. The first version always pressed Tab here, which moved focus OFF the list in the register-led path and cost 6 wasted counted presses.
+    const alreadyOnList = await page.evaluate(() => document.activeElement && document.activeElement.id === 'list');
+    for (let i = 0; i < 6 && !alreadyOnList; i++) {
       await key('Tab');
+      if (await focusOnBody()) m.orientationLoss++;      // also count focus landing on <body> after a Tab (the first version never did)
       const isList = await page.evaluate(() => document.activeElement && document.activeElement.id === 'list');
       if (isList) break;
     }

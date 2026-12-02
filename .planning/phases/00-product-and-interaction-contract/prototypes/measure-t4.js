@@ -23,7 +23,7 @@ async (page) => {
           await key('Enter');
           if (await onBody()) m.orientationLoss++;
         }
-        for (let n = 0; n < 6; n++) { await key('Tab'); if (await page.evaluate(() => document.activeElement.id === 'list')) break; }
+        if (!(await page.evaluate(() => document.activeElement.id === 'list'))) for (let n = 0; n < 6; n++) { await key('Tab'); if (await onBody()) m.orientationLoss++; if (await page.evaluate(() => document.activeElement.id === 'list')) break; }
         for (let n = 0; n < 40 && !(await ident()).includes(TARGET); n++) { await key('ArrowDown'); if (await onBody()) m.orientationLoss++; }
         if (vp === 320) { await key('Enter'); }
       } else {

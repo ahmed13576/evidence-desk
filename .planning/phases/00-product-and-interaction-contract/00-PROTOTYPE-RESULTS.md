@@ -9,35 +9,39 @@ Both implement the DESIGN-CONTRACT items that apply: one `Selection` drives iden
 
 Synthetic data (`data.js`) covers: a long identifier (155 characters once the asset is prefixed), the same label in two assets (`SYN-T1 / A5` and `SYN-T2 / A5`), a moved anchor ("identity changed"), a re-mapped value, an unmappable cell, an added point, an absent point, an outside-coverage point, and a point whose incoming source row is missing (`SYN-T2 / F8`).
 
-## Method (fixed before the main run)
-Four tasks from a fresh page load, in both layouts, by keyboard and by pointer, at 1440 and 320 px, alternating which layout goes first. **T1** find a change and inspect its source, where the target has an ambiguous label (`SYN-T2 / A5`). **T2** inspect a point whose incoming source is missing, then issue a request, judged correct only if the exported packet names `SYN-T2` and `F8`. **T3** open the long-identifier point without clipping or page overflow. **T4** (added after the main run, see below) open an unchanged point. Counted: real key presses and clicks issued by the script. Judged by the script from DOM state: success, wrong-point selections, orientation losses (focus on `<body>`). Selection rule, written in LAY before the run: fewest wrong-point selections; then fewest orientation losses; then fewest total actions across the tasks.
+## Method (fixed before the main run, except T4)
+Three tasks, then a fourth added afterwards (see T4), from a fresh page load, in both layouts, by keyboard and by pointer, at 1440 and 320 px, alternating which layout goes first. **T1** find a change and inspect its source, where the target has an ambiguous label (`SYN-T2 / A5`). **T2** inspect a point whose incoming source is missing, then issue a request, judged correct only if the exported packet names `SYN-T2` and `F8`. **T3** open the long-identifier point without clipping or page overflow. **T4** open an unchanged point. **T4 was not in the rule's task list when the rule was fixed.** It was added after T1 to T3 ran, because those three all start from a changed point, which favours layout B. Counted: real key presses and clicks issued by the script. Judged by the script from DOM state: success, wrong-point selections, orientation losses (focus on `<body>`). Selection rule, written in LAY before the run: fewest wrong-point selections; then fewest orientation losses; then fewest total actions across the tasks.
 
 ## A defect the measurement found, and how it was handled
 The first run of T1 to T3 recorded **one wrong-point selection**: revision-led, pointer, 320 px, T3. I reproduced it in isolation (`prototypes/repro-pointer-wrong-row.js`). The listbox selected its first item whenever it gained focus, and a mouse press focuses it before the click lands, so the click chose `SYN-T1 / A5` instead of the long-identifier row. That is a **wrong-point selection by pointer**, the failure class this exercise exists to catch. The handler is shared by both layouts and the register-led run had avoided it only because an earlier checkbox click had focused the list. I fixed the handler (select-on-focus only when focus is not from a pointer press), confirmed the isolated case in all four variants, and **re-ran the whole protocol**. Only the re-run is reported. The first run is discarded and disclosed here.
 
-## Results (Node 24.22.1 server, headless Chromium)
+## A second defect, found by the round 4 reviewer, in the measurement itself
+An independent reviewer traced the register-led keyboard path and found that **my driver's `kbSelect` pressed Tab unconditionally**. In the register-led path the list already had focus at that point, so the extra Tab moved focus off the list (to the request button, then `<body>`, then the skip links) and back. That cost **6 counted presses per register-led keyboard run** and put focus on `<body>` without counting it as an orientation loss. I confirmed it with my own trace (`prototypes/x01-trace.js`), fixed the driver, and re-ran T1 to T4. **The earlier report's 127 and 148 actions for layout A were wrong and are superseded.** Layout B's numbers were unaffected, because its path never had the extra Tab. The earlier statement that "the margin comes almost entirely from the keyboard" was partly this artifact.
+
+## Results (Node 24.22.1 server, headless Chromium, corrected driver)
 | Measure | A register-led | B revision-led |
 |---|---|---|
-| T1–T3: runs / succeeded | 12 / 12 | 12 / 12 |
-| T1–T3: wrong-point selections | 0 | 0 |
-| T1–T3: orientation losses | 0 | 0 |
-| T1–T3: total actions | 127 | 68 |
+| T1 to T3: runs / succeeded | 12 / 12 | 12 / 12 |
+| T1 to T3: wrong-point selections | 0 | 0 |
+| T1 to T3: orientation losses | 0 | 0 |
+| T1 to T3: total actions | **94** | 68 |
 | T4 (unchanged point): total actions | 21 | 25 |
-| T1–T4 combined: actions | 148 | 93 |
-Per-run numbers and the aggregation are in `evidence/prototype/measurement-run.json`. I checked that the per-run values sum to the reported totals. Screenshots (1440 and 320 px, keyboard focus, missing source, long identifier) are in `evidence/prototype/`.
-
-**T4 was added because T1 to T3 all start at a changed point, which favours B.** On the unchanged point A needs 21 actions against B's 25, a modest win for A (about 4 actions over 4 runs, one extra step for B to reveal the register at 1440 and 320 px). B's "Show full register" control keeps that case reachable.
+| T1 to T4 combined: actions | **115** | 93 |
+Per-run numbers and the aggregation are in `evidence/prototype/measurement-run.json`. I checked that they sum to the totals. The reviewer's trace-based estimate was 91 and 112. My re-measured values are 94 and 115. A subtraction cannot see every way the extra presses interacted with the flow, so the measured value is the one reported.
+On the unchanged point (T4) layout A is ahead by 4 actions over 4 runs, because B needs one extra step to reveal the full register.
 
 ## Choice against the pre-registered rule
-Wrong-point selections tie at 0, orientation losses tie at 0, so the rule falls to total actions: **B, revision-led, wins** (93 against 148 across T1–T4). **D18 is confirmed for this evidence, no longer provisional.** The margin comes almost entirely from the keyboard: A needs many ArrowDown presses through a 20-item register to reach a changed point, and needs a filter toggle first.
+Wrong-point selections tie at 0, orientation losses tie at 0, so the rule falls to total actions: **B, revision-led, still wins** (93 against 115 across T1 to T4). The margin is **22 actions, not 55**. It comes from two nameable things: A needs a filter toggle before a changed point is reachable, and its list is longer, so reaching a changed point by keyboard costs more ArrowDown presses. **D18 stands for this evidence.**
 
 ## Limits of this evidence (stated, not softened)
 - **Synthetic data, 20 points.** The real register has 40 points and 420 observations; B's advantage grows with register size, A's browsing advantage does not. Not measured at that scale.
 - **Scripted driver, not people.** Action counts are minimal paths by a script that knows the target. They say nothing about where a human hesitates, misreads or gets lost. **No usability test was run.**
-- **Zero errors in both layouts** means the test could not separate them on correctness. The choice rests on action counts alone, and action counts reward the layout that puts the answer first.
+- **Zero errors in both layouts** means the test could not separate them on correctness. The choice rests on action counts alone, and action counts reward the layout that puts the answer first. The margin fell by more than half when one driver fault was corrected, which is a reason to hold the conclusion loosely.
 - **Task selection favours B.** Three of four tasks start from a changed point. T4 corrects that partly with one task. The product's stated job is "what changed", which is why that weighting is also the intended use.
 - **One browser engine, headless, no touch.** No physical device, no real zoom, no screen reader.
-- **One shared defect was found by measurement, not by inspection.** Others may remain, because 24 plus 8 scripted runs cover few paths.
+- **Two faults were found by measurement or review, not by inspection:** the pointer wrong-row bug (a prototype defect) and the driver's double Tab (a measurement defect). Others may remain, because 24 plus 8 scripted runs cover few paths.
+- **Not exercised, and shared by both layouts (round 4 reviewer note):** the tab buttons have no `aria-controls`, no roving tabindex and no Arrow-key handling; the revision list uses `role=presentation` group wrappers with plain `div` headings inside a listbox; the pointer fix clears its flag with `setTimeout(0)`, which covers a mouse press but not touch, where focus can arrive after touchend. These are Phase 02 duties.
+- **Drill-in, Back to list and list-scroll restore at 320 px are implemented in `desk.js` but were not exercised by the measurement scripts**, and no screenshot shows them.
 - Both prototypes use **no motion**, so Emil's frequency rules and Apple's direct-manipulation items (drawer, comparison handle, revision rail) are **untested**. They stay Phase 02 duties.
 
 ## What this does and does not satisfy
