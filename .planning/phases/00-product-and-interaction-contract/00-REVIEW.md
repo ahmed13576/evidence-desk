@@ -160,5 +160,20 @@ Two fresh reviewers on commit `49dffcc` (round 4 repairs `938d259` plus the pack
 | Z06 | minor | Clean env lacks `SystemRoot` on Windows | **Repaired** (passes `SystemRoot` and `ComSpec` on win32). **Not run on Windows** |
 **Rechecked:** the adapter/UI side passed. The docs/domain repairs (Y01–Y15) are **not yet rechecked**. A narrow round 6 recheck follows. A remaining major keeps A3, G4, I8, I13 and E11 open, and the review cap is not a pass.
 
+## Round 6 (third run): narrow recheck of the round 5 docs repairs
+Fresh `wf-design-reviewer` (wf_9657864e221abb10) on `b897bd1`, packet `R05`. Raw report: `00-REVIEW-ROUND6-DOCS-RAW.md`. **NEEDS_CHANGES: 0 blocker, 2 major (V01, V02), 7 minor (V03–V09).** Y01, Y02, Y04–Y10, Y12, Y13 resolved; Y03, Y11, Y14, Y15 partly. The matrix section H equalled the non-MET rows. The reviewer said a pass on a short recheck of LC §4 would let A3, G4, I8, I13 and E11 close.
+| ID | Sev. | Issue | Disposition |
+|---|---|---|---|
+| V01 | major | Fingerprint held `rawValue` and unit, so `0.7874 in` re-listed against `20.00 mm` changed it | **Repaired.** Fingerprint = sorted unique `normalizedValue` strings in mm at 0.01 mm; raw value and original unit belong to the occurrence. Example 18 narrowed; example 36 added |
+| V02 | major | Identity-change clause had no snapshot field, so a pre-existing item staled every return | **Repaired.** `identityItems` added to the snapshot; item 6 compares sets; example 37 |
+| V03 | minor | `(caseId,eventId)` vs `eventId` alone; duplicate `eventId` in a bundle | **Repaired.** `eventId` unique within a lineage; `(caseId,eventId)` only as cross-case storage key; duplicate rejected (example 38) |
+| V04 | minor | D25, REQUIREMENTS row, design.md did not list all dependency kinds | **Repaired.** D25 notes the owner is asked to confirm decisions and identity change |
+| V05 | minor | Effective-interpretation rule incomplete | **Repaired.** Only the effective interpretation yields candidates; re-selecting an earlier mapping is a Phase 01/02 decision |
+| V06 | minor | Nothing clears a noted-conflict blocker | **Repaired.** `ReturnReviewed` clears it; example 39 |
+| V07 | minor | Matrix A3, D3 leftover wording | **Repaired** |
+| V08 | minor | PLAN tense and round numbers | **Repaired** |
+| V09 | minor | Deadline reference time mismatch | **Repaired.** One reference time, 20:18 UTC, 49 h 41 min |
+**Not yet rechecked:** V01–V09. Round 7 (packet `R06`) rechecks LC §4 only. If it returns a major, the rows stay open and I stop and report. A review cap is not a pass.
+
 ## Final standing
 No blocker in any round. Round 3 judged that none of its findings blocks closing Phase 00 *as described* (open, with owner gates). Phase 00 is still **not closed**, for the owner gates in STATE, not for review reasons.

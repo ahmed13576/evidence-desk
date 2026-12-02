@@ -14,3 +14,4 @@ AGENT-ORCHESTRATION requires every assignment to carry: phase/task, baseline, in
 | R05 | third run, round 6 (narrow recheck) | fresh reviewer | Saved to disk before dispatch, same method |
 
 Reconstructed means: re-typed from the conversation, with the same fields, limits and questions. Wording may differ in places from the original string. They are a faithful record of what was asked, not byte-exact copies. I did not save them as files at the time, and that is a process gap the saved-before-dispatch method now closes.
+| R06 | third run, round 7 (very narrow recheck of LC §4) | fresh reviewer | Saved to disk before dispatch, same method |

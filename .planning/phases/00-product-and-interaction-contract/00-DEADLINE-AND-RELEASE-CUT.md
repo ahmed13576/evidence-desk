@@ -1,5 +1,5 @@
 # Phase 00 deadline check and release cut
-Recorded 2026-12-02 19:35 UTC. This is a **proposal for the owner**. It does not reduce the agreed product scope. Scope changes are made only by the owner, in writing, in ROADMAP.md.
+Recorded 2026-12-02 19:35 UTC; the deadline source was retrieved at 20:18 UTC, so the time left is stated at 20:18 UTC (49 h 41 min). This is a **proposal for the owner**. It does not reduce the agreed product scope. Scope changes are made only by the owner, in writing, in ROADMAP.md.
 
 ## The official deadline
 | Fact | Value | Source and how it was verified |
@@ -8,7 +8,7 @@ Recorded 2026-12-02 19:35 UTC. This is a **proposal for the owner**. It does not
 | Submission period | October 30, 2026, 9:00 am Pacific, to **December 4, 2026, 2:00 pm Pacific** | Devpost rules page text as indexed by search. **The Devpost page itself was not readable from here**: it sits behind a Cloudflare challenge (HTTP 403), and I did not try to bypass it |
 | Deadline on kiro.dev | "submit by December 4 at 2:00 PM PT" | kiro.dev/events, read from the rendered page |
 | Same instant in UTC | 2026-12-04 22:00:00 UTC (Pacific Standard Time, UTC−8, in December) | calculated |
-| Time left at 19:35 UTC on 2026-12-02 | **50 h 25 min** (2.1 days) | calculated |
+| Time left at 20:18 UTC on 2026-12-02 (source retrieval time) | **49 h 41 min** (2.1 days) | calculated |
 The kiro.dev page is the only source I read (retrieved 2026-12-02T20:18Z, 49 h 41 min before the deadline). The Devpost wording is a search snippet, not a page I read, so the exact hour is **unconfirmed by the rules page**. The owner should confirm it there. The matrix keeps A10, I11 and C12 at MET because kiro.dev is an official Kiro source and its text is committed. The Devpost limit is recorded here and in the matrix evidence cell, and is not hidden.
 
 ## Eligibility, flagged and not decided
@@ -23,7 +23,7 @@ ROADMAP "Contest cut": target Phases 00 to 06 only if the full lifecycle can be 
 - I have **no measurement of how long one product phase takes**, because none has run. Any per-phase estimate would be invented, so none is given.
 
 ## Realistic reading
-50 hours of wall-clock time, with Phase 00 itself not yet closed, is **not enough to deliver Phases 01 to 06 with the agreed verification gates** at the pace Phase 00 ran. That is a judgement from the calibration above and not a measurement. Two things could change it: running several reviews in parallel, and cutting the review loops. The second conflicts with the agreed gates, so I do not propose it.
+About 50 hours of wall-clock time, with Phase 00 itself not yet closed, is **not enough to deliver Phases 01 to 06 with the agreed verification gates** at the pace Phase 00 ran. That is a judgement from the calibration above and not a measurement. Two things could change it: running several reviews in parallel, and cutting the review loops. The second conflicts with the agreed gates, so I do not propose it.
 
 ## Options (for the owner; none is applied)
 | Option | What is delivered | What is not | Scope or claim impact |

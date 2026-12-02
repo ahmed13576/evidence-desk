@@ -34,7 +34,7 @@
 ## Phase 00 completion decisions — 2026-12-02 (owner instructions of the completion run)
 | ID | Decision | Reason and consequence |
 |---|---|---|
-| D25 | **R7.4 amended:** a return is stale only when evidence or mapping it depends on changed; unrelated events never make it stale. Dependencies are recorded in a snapshot at export and recomputed on import | Owner decision. Supersedes the literal rule that LC §4 had kept as an open question. Examples in LC §4. R8.3 (stale writes) unchanged |
+| D25 | **R7.4 amended:** a return is stale only when evidence, mapping or a decision on its observations that it depends on has changed, or an identity change now involves its point (decisions and identity change were named explicitly in round 5; the owner is asked to confirm); unrelated events never make it stale. Dependencies are recorded in a snapshot at export and recomputed on import | Owner decision. Supersedes the literal rule that LC §4 had kept as an open question. Examples in LC §4. R8.3 (stale writes) unchanged |
 | D26 | GitLab merge-request changes docs and GOV.UK question-page guidance are **interaction-research references only**, not infrastructure or branding. Folio character and the Apple/Emil/frontend contract stay | Owner decision. Licences and URLs verified in 00-DESIGN-REFERENCES.md |
 | D27 | Two disposable synthetic layout prototypes are authorized **inside the Phase 00 evidence area only**, plus confirmed starter accessibility repairs. This does not authorize Phase 01 product code | Owner decision. Result and choice in 00-PROTOTYPE-RESULTS.md |
 | D28 | Phase 00 may use document and research tasks. Implementation phases must use vertical user workflows | Owner decision; supersedes the open question A11 |
