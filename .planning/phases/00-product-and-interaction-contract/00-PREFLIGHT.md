@@ -1,5 +1,5 @@
 # Phase 00 cloud readiness preflight — observed results
-Run: 2026-12-02, Kiro Web cloud sandbox (Linux, bash under bubblewrap). Tested revision: `79e42716da5a23c5e355fd75c03e64166f70e1c0` (application files unchanged on `kiro/phase-00-planning`).
+**First-pass record (historical).** Run 2026-12-02 before Codex's patch ce7561e was merged. Its "GSD runtime blocked" findings are true for that revision only. The current state, the Linux Node 24 rerun and the corrected facts are in 00-VERIFICATION.md. Tested revision for this first pass: `79e42716da5a23c5e355fd75c03e64166f70e1c0` (application files unchanged on `kiro/phase-00-planning`). Environment: Kiro Web cloud sandbox (Linux, bash under bubblewrap).
 Every row below was executed in this session. Nothing is inferred from file presence.
 
 ## Capability and version inventory

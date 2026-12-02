@@ -1,7 +1,7 @@
 # Phase 00 layout alternatives — written evaluation
 Status: paper evaluation, 2026-12-02. **No prototype was built or rendered.** DESIGN-CONTRACT step 3 assigns rendered prototypes to the first implementation phase. This document fixes the candidates, the tasks they are judged on, and the prototype test that confirms or overturns the paper choice.
 
-Reference study: **not performed.** The owner has not yet named two permitted reference screens (DECISIONS open input). The starter's appearance (evidence/p00-01, p00-04) is the only observed visual reference: warm paper, ruled sections, editorial headline, compact tables.
+Reference evidence used: (1) the starter's own appearance (evidence/p00-01, p00-04, n24-*): warm paper, ruled sections, editorial headline, compact tables; (2) the **proposed, not yet owner-approved** pair in 00-DESIGN-REFERENCES.md (GitLab merge-request changes docs; GOV.UK question pages), studied from fetched page text and rendered pages, not from the live products. The comparison below cites those observations where it uses them. No prototype was built, and this written comparison is not the interactive prototype gate.
 
 ## Tasks used for judging
 1. **Find change → inspect source:** in a 40-point revision pair with 6 changes, open the 2nd changed point's two source rows.

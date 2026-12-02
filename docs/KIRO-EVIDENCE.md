@@ -1,14 +1,20 @@
 # Kiro contribution record
-Records only work actually performed in Kiro sessions. The starter application, the original plans (product plan, design contract, runbook, orchestration, autonomy proposal, spec R1–R12/T00–T07) and the cloud adaptation were prepared by Codex. They are **not** Kiro contributions.
+Records only work actually performed in Kiro sessions. The starter application, the original plans (product plan, design contract, runbook, orchestration, autonomy proposal, spec R1–R12/T00–T07) and the cloud adaptation, including the compatibility patch `ce7561e` and its test and document, were prepared by Codex. They are **not** Kiro contributions.
 
-## 2026-12-02 — Kiro Web cloud session, Phase 00 preflight and planning
+## 2026-12-02 pass 1 — Kiro Web cloud session, Phase 00 preflight and planning
 - Environment: Kiro Web (Vibe mode), model "Auto" (server-selected; exact model not observable), Linux sandbox. Branch `kiro/phase-00-planning` from `79e4271`.
-- Executed: readiness preflight with real outputs (00-PREFLIGHT.md); Playwright MCP click-through on Node 22 (7 screenshots, 2 downloads) and a core re-run on Node 24 (2 screenshots); one independent review by the gsd-plan-checker agent (workflow wf_21c91a01271f2a4b, raw report 00-REVIEW-RAW.md, verdict NEEDS_CHANGES, 18 findings, dispositions in 00-REVIEW.md, fixes not re-reviewed).
-- Defects/limitations surfaced by Kiro in this session:
-  1. gsd-core 1.19.0 rejects the vendored runtime marker `kiro` (`init.plan-phase` → "Runtime \"kiro\" is not registered in the capability registry"). Native /gsd-plan-phase cannot initialize as shipped.
-  2. gsd-core reserves phase 0, so roadmap Phase 00 is never discovered natively.
-  3. The default sandbox Node is 22.23.4, while the project requires 24+. Node 24.22.1 is installed off-PATH. Tests pass on both.
-  4. Orchestrator self-check: the revision shortcut Alt+←/→ collides with browser Back/Forward (D19).
-  5. The reviewer found rule defects in the first draft lifecycle contract. Point vs observation identity, unscoped Reading_ID anchors, date-blind coverage, restore case-ID breaking field returns, case-wide staleness and a browser-reserved F6 binding were fixed in the contract (D16, D17, D22–D24).
-- Authored: 00-CONTEXT, 00-PREFLIGHT, 00-LIFECYCLE-CONTRACT, 00-LAYOUT-ALTERNATIVES, 00-01-PLAN, 00-REVIEW, DESIGN-CONTRACT "Phase 00 interaction specification", REQUIREMENTS traceability, D15–D24, spec T00 status notes.
-- Not done by Kiro here: no application code, no hook invocation observed (the PostFileSave hook targets src/test files and none were edited), no native GSD workflow execution, no prototype, no re-review of the fixes.
+- Executed: readiness preflight with real outputs (00-PREFLIGHT.md, historical); Playwright MCP click-through on Node 22 (7 screenshots, 2 downloads) and a core Node 24 rerun (2 screenshots); one independent review by the gsd-plan-checker agent (workflow wf_21c91a01271f2a4b; raw report 00-REVIEW-RAW.md; NEEDS_CHANGES, 18 findings).
+- Surfaced then: `init` rejected the `kiro` runtime marker; phase 0 is reserved by gsd-core; default Node was 22 while 24 is required; the draft Alt+arrow revision shortcut collided with browser Back/Forward (D19).
+- Authored: 00-CONTEXT, 00-PREFLIGHT, first lifecycle contract, layout paper evaluation, 00-01-PLAN, first 00-REVIEW, DESIGN-CONTRACT Phase 00 section, REQUIREMENTS traceability, D15–D24, T00 notes.
+
+## 2026-12-02 pass 2 — Kiro Web cloud session, verification, patch review and final reviews
+- Environment: orchestrator session reported as Claude Sonnet 5.5. Dispatched workflow steps reported `claude-sonnet-5.5`, effort high, through the launcher; the agents' own contexts did not confirm a model.
+- Incorporated Codex's `ce7561e` by merge `290d1c8` with no conflict. Did not set runtime claude, run an installer or change permissions.
+- Found and fixed by Kiro: (1) the delivered compatibility test failed on Linux, because GSD only reads project agents when a manifest or the global `~/.kiro/agents` exists, and phase 0 is reserved only while no `phases/00-*` folder exists. The test was corrected in `test/gsd-kiro-compatibility.cjs` only. (2) Three agent files (`gsd-verifier`, `gsd-code-reviewer`, `gsd-code-fixer`) had invalid YAML (`@mcp` unquoted). Quoted in the repo. **Dispatch of those three still fails in this session, and the personal bundle still has the invalid files.**
+- Measured by Kiro: the no-Claude-model-ID guarantee depends on `.planning/config.json` (missing file gives sonnet/opus/sonnet). The Kiro descriptor fails the engine's own validator on four converter names (confirmed independently after a reviewer reported it).
+- **Hook observed.** The `PostFileSave` hook fired three times (13:46:46, 14:06:01, 14:06:12 UTC). Evidence is the npm logs under `/root/.npm/_logs`, which are not committed. It fires only for matching files. Its action `npm test` runs from `/projects/sandbox`, where no package.json exists, so it fails with ENOENT and runs no tests. The hook was not changed.
+- Browser: Node 24.22.1, five widths, keyboard tab order and activation, reduced-motion emulation, glyph and contrast measurement (12 `n24-*` screenshots plus 2 `p00n24-*`). Found a starter defect: Enter on "Load documented correction" moves focus to `<body>`. Found a missing glyph for `→` in this sandbox's fonts.
+- Skills: loaded `apple-design`, `emil-design-eng` and `frontend-ui-engineering`; this corrected three gaps in the first interaction spec.
+- Reference study: GitLab merge-request changes docs and GOV.UK question pages fetched and rendered; proposed, awaiting owner selection. No reference screenshot is committed (licences unverified).
+- Independent reviews of the final documents: gsd-plan-checker (pass 1), then fresh `wf-design-reviewer` (wf_fd9022bd1ef18538: NEEDS_CHANGES, 0 blocker, 8 major, 8 minor) and `wf-code-reviewer` on the adapter (wf_03a15bcfbcb38af1: PASS, 9 minor). Dispositions in 00-REVIEW.md. Two probes (`gsd-planner`, `gsd-plan-checker`) confirmed dispatch of 32 of 35 agents' registry entries.
+- Not done by Kiro: no application code; no native `/gsd-plan-phase`, `/gsd-verify-work` or `/gsd-code-review` run; no prototype; Figma and Miro untouched; no push until the owner authorized it (see STATE).

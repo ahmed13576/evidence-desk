@@ -17,7 +17,7 @@ Before any implementation, the owner needs (1) evidence that the cloud sandbox c
 ## Unresolved inputs carried forward
 | Input | Owner | Blocks |
 |---|---|---|
-| GSD runtime id for this install (`kiro` unregistered in gsd-core 1.19.0) | Owner | Native `/gsd-plan-phase` and other `init.*` workflows from Phase 1 |
+| ~~GSD runtime id (`kiro` unregistered in gsd-core 1.19.0)~~ resolved by Codex patch ce7561e (merge 290d1c8). Remaining limits: not upstream-certified, config.json keys are load-bearing, native end-to-end planning unverified | n/a | Phase 1 planning must check these first |
 | Two permitted design reference screens (dense diff; narrow field task) | Owner | T00 bullet "inspect two permitted reference screens" |
 | Toolchain adoption (TypeScript/React/IndexedDB/Playwright per spec design vs zero-dependency ES modules) | Owner, at Phase 01 start | Phase 01 dependency install |
 | Pilot expected-point scope, vendor fields, FlawCheck receiving contract | Owner/external | Phase 07 only |

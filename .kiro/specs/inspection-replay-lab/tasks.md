@@ -7,7 +7,7 @@ All tasks are unchecked. The existing starter is a baseline, not completion evid
   - After implementation authorization, prototype/evaluate two desk layouts against source-tracing tasks.
     - 2026-12-02: paper evaluation in .planning/phases/00-product-and-interaction-contract/00-LAYOUT-ALTERNATIVES.md; rendered prototype assigned to T02.
   - Confirm native GSD runtime/phase discovery and version-matched tools; preserve Kiro storage layout.
-    - 2026-12-02: runtime-identity 1.19.0 OK; phases 1–7 discovered, phase 0 reserved (D15); `init.*` **blocked**: runtime `kiro` unregistered. See 00-PREFLIGHT.md.
+    - 2026-12-02: runtime-identity 1.19.0 OK; phases 1–7 discovered, phase 0 reserved (D15). First pass: `init.*` blocked (runtime `kiro` unregistered). Codex patch ce7561e fixes it; `init plan-phase 1..7` returns metadata on Linux Node 24 (00-VERIFICATION.md). End-to-end native planning not run; patch not upstream-certified.
   - Produce adversarial plan review, locked decisions and bounded release scope.
     - 2026-12-02: 00-REVIEW.md, D15–D21, release slice in 00-LIFECYCLE-CONTRACT §9.
   - _Requirements: R9, R12_

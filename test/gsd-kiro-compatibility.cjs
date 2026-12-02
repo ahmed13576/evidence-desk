@@ -27,4 +27,25 @@ for(const phase of ['1','2','3','4','5','6','7']){
 }
 const zero=cli(['init','plan-phase','0']); assert.equal(zero.phase_found,false);
 const identity=cli(['runtime-identity']);assert.equal(identity.packageName,'@opengsd/gsd-core');
+// Guards added in the Phase 00 review (A03, A04, security note). Config keys are load-bearing: without them init emits Claude model aliases.
+const cfg=JSON.parse(fs.readFileSync(path.join(root,'.planning','config.json'),'utf8'));
+assert.equal(cfg.runtime,'kiro','config.json runtime must be kiro');
+assert.equal(cfg.resolve_model_ids,'omit','config.json resolve_model_ids must be omit, or init emits model aliases');
+assert.equal(cfg.model_profile,'inherit','config.json model_profile must be inherit');
+// Agent frontmatter: every element of a flow-list tools: line must be quoted (an unquoted @mcp made 3 agents undispatchable).
+const agentDir=path.join(root,'.kiro','agents');
+for(const f of fs.readdirSync(agentDir).filter(n=>n.endsWith('.md'))){
+ const m=fs.readFileSync(path.join(agentDir,f),'utf8').match(/^tools:\s*\[(.*)\]\s*$/m);
+ if(m)for(const el of m[1].split(',').map(x=>x.trim()).filter(Boolean))assert.match(el,/^"[^"]*"$/,f+': unquoted tools element '+el);
+}
+// The descriptor must stay free of execution, permission-writing and shared-settings features unless deliberately reviewed.
+const desc=require('../gsd-core/bin/lib/evidence-kiro-capability.json');
+assert.equal(desc.runtime.orchestratorExec,undefined,'descriptor must not define orchestratorExec');
+assert.equal(desc.runtime.permissionWriter,null);
+assert.equal(desc.runtime.writesSharedSettings,false);
+// The patch lives in four generated or shared files; fail with a message naming the missing layer.
+const reg=require('../gsd-core/bin/lib/capability-registry.cjs');
+assert.ok(reg.runtimes.kiro,'capability-registry patch missing');
+assert.ok(require('../gsd-core/bin/lib/model-catalog.cjs').KNOWN_RUNTIMES.has('kiro'),'model-catalog patch missing');
+assert.ok(require('../gsd-core/bin/shared/runtime-aliases.manifest.json').kiro,'alias manifest patch missing');
 console.log('PASS: Kiro identity, paths, slash syntax, phases 1-7, project agents, omitted model IDs, unknown-runtime refusal and reserved phase 0. Fixture retained at '+fixture);

@@ -11,7 +11,7 @@ All expanded capabilities are planned, not verified. Rules and examples behind e
 | R5 — local verification | 01/06 | Reload, real UI interactions, WBT-S6 420/40 counts + attribution; R5.3 approved real sample deferred until supplied | LC §7 | phases/01-*/, 06-*/ |
 | R6 — revision comparison | 02 | Added/changed/absent/outside-scope/identity-changed/reinterpreted/unmappable; campaign-only file shows "Not covered"; never "deleted" | LC §3 | phases/02-*/ |
 | R7 — field return lifecycle | 04 | Wrong case/point, same-ID different digest (ReturnConflictNoted), duplicate, stale only on point effective revision, return to restored case, no automatic acceptance | LC §4, §6 | phases/04-*/ |
-| R8 — portable recovery | 01/05 | Injected write failure, two tabs same point (rejected) vs different point (rebased), corrupt/truncated/digest-mismatch/future-schema bundle, clean-browser restore as new case | LC §6 | phases/01-*/, 05-*/ |
+| R8 — portable recovery | 01/05 | Injected write failure, two tabs same point and different point (both rejected visibly, draft kept), corrupt/truncated/digest-mismatch/future-schema bundle, clean-browser restore as new case | LC §6 | phases/01-*/, 05-*/ |
 | R9 — design/accessibility | 00/02/06 | Linked selection, keyboard map, four viewports, reduced motion, 200% zoom, no stale pane | DC | phases/00-*/ (contract), 02-*/, 06-*/ |
 | R10 — evidence history | 03 | Historical banner, decisions known at revision only, superseded labeling | LC §4, DC | phases/03-*/ |
 | R11 — readiness/scope | 04/05 | Full blocker categories, unknown coverage wording, outdated handoff, exclusion reasons (R11.4), no "ready/safe" alone | LC §5 | phases/04-*/, 05-*/ |
