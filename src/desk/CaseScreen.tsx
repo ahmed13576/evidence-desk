@@ -1,10 +1,9 @@
 import {useEffect, useMemo, useState} from 'react'
-import type {ChangeEvent} from 'react'
 import {project} from '../domain/projection.ts'
 import type {LoadedCase} from '../storage/repository.ts'
 import {ObservationTable} from './ObservationTable.tsx'
 import {PointList} from './PointList.tsx'
-import {readFile} from './files.ts'
+import {RegisterInput} from './RegisterInput.tsx'
 import {SAMPLE_DIGEST} from './types.ts'
 import type {DeskProps, IntakeTarget, ReceivedFile} from './types.ts'
 
@@ -43,11 +42,6 @@ export function CaseScreen({repo, caseId, caseName, onBack, onAdd}: Props) {
   }
   const point = view.points.find(p => p.pointKey === selected) ?? view.points[0]
   const c = loaded.case
-  const add = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    e.target.value = ''
-    if (file) onAdd(await readFile(file), {caseId: c.caseId, caseName: c.name, revision: c.revision})
-  }
   const quarantined = loaded.quarantine
 
   return (
@@ -59,7 +53,7 @@ export function CaseScreen({repo, caseId, caseName, onBack, onAdd}: Props) {
         <p role="status" className="status ok">Saved on this device · rev {c.revision}</p>
         <p className="note">This browser holds the only copy of this case. Clearing site data removes it.</p>
       </header>
-      <p className="counts"><strong>{view.observationCount}</strong> observed records at <strong>{view.pointCount}</strong> points
+      <p className="counts"><strong>{view.observationCount}</strong> observed records at <strong>{view.pointCount}</strong> {view.pointCount === 1 ? 'point' : 'points'}
         {view.conflictCount > 0 && <> · {view.conflictCount} with competing values</>}{quarantined.length > 0 && <> · {quarantined.length} rows quarantined</>}</p>
       {loaded.imports.some(i => i.digest === SAMPLE_DIGEST) && (
         <p className="attribution">Data: A. Pudar (2025), Appendix A, WBT-S6 (<a href="https://doi.org/10.5281/zenodo.16780668">dataset and attribution</a>),
@@ -75,7 +69,7 @@ export function CaseScreen({repo, caseId, caseName, onBack, onAdd}: Props) {
                 <td className="num">{i.quarantineCount}</td><td className="num">v{i.mappingVersion}</td></tr>))}</tbody>
           </table>
         </div>
-        <div className="field add"><label htmlFor="add-file">Add a register to this case</label><input id="add-file" type="file" accept=".csv,text/csv" onChange={add} /></div>
+        <div className="add"><RegisterInput id="add-file" label="Add a register to this case" onReceive={f => onAdd(f, {caseId: c.caseId, caseName: c.name, revision: c.revision})} /></div>
       </section>
       <section aria-labelledby="pts-h" className="desk-grid">
         <h2 id="pts-h">Points</h2>

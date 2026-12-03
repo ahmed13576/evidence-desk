@@ -25,3 +25,12 @@
 2026-12-03 executor T3: npm test -> exit 0, tests 58 pass 58 fail 0
 2026-12-03 executor T3: npm run typecheck -> exit 0
 2026-12-03 executor T3: npm run test:browser -- e2e/receive.spec.ts -> exit 0, 1 passed (headless shell, 2.5s); axe violations [] on intake and case screens; no CSP violation, no console error; screenshots p01-reopened-1440.png and p01-reopened-320.png (viewport emulation, not native)
+2026-12-03 executor E1-02: node --version -> v24.22.1; baseline npm test 59 pass 0 fail, typecheck exit 0 at 6b40a9d
+2026-12-03 executor E1-02 T1: skills loaded via load_resource: frontend-ui-engineering, apple-design, emil-design-eng
+2026-12-03 executor E1-02 T1: NOT strictly red-first: mapping/intake/dates code changes were written before the fixture tests (tests then ran green after two test-expectation fixes: A1 sorts before A05 under numeric collation; duplicate-column test data also tripped the non-numeric check). Mutation checks instead: deleting the unit-contradiction line fails 'units: a unit cell that contradicts...'; deleting quarantine.sort fails the reload-order test (1 fail each); both restored.
+2026-12-03 executor E1-02 T1: first test:browser on intake-errors.spec.ts -> 7 passed, 1 failed (expected text included CSS-generated "Error: " prefix; test fixed); typecheck error TS2591 Buffer in e2e fixed with a shim in test/node-shims.d.ts
+2026-12-03 executor E1-02 T1: screenshot review found ragged row cells shifted under wrong headers in the preview; PreviewTable now pads to header count
+2026-12-03 executor E1-02 T1 final: npm test run 1 exit 0 (81 tests, 81 pass, 0 fail); run 2 exit 0 (81/81); run 3 exit 0 (81/81)
+2026-12-03 executor E1-02 T1 final: npm run typecheck exit 0
+2026-12-03 executor E1-02 T1 final: npm run test:browser run 1 exit 0 (9 passed: 8 intake-errors + 1 receive, 12.4s); run 2 exit 0 (9 passed, 12.6s)
+2026-12-03 executor E1-02 T1: screenshots p02-{p17-blocked,error-list,ambiguous-date,oversize,long-ids,p17-conflict-reloaded}-{1440,320}.png (headless viewport emulation, not native)

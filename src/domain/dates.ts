@@ -19,3 +19,15 @@ export function parseDate(raw: string, format: DateFormat): string | null {
   if (y < 1 || mo < 1 || mo > 12 || d < 1 || d > daysIn(y, mo)) return null
   return `${String(y).padStart(4, '0')}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`
 }
+
+const SLASH = /^(\d{2})\/(\d{2})\/(\d{4})$/
+
+/** True when there is at least one date and every non-empty cell is DD/MM/YYYY-shaped with both parts at most 12, so both slash formats read it. */
+export function datesAreAmbiguous(cells: string[]): boolean {
+  const filled = cells.map(c => c.trim()).filter(c => c !== '')
+  if (filled.length === 0) return false
+  return filled.every(c => {
+    const m = SLASH.exec(c)
+    return m !== null && parseDate(c, 'DD/MM/YYYY') !== null && parseDate(c, 'MM/DD/YYYY') !== null
+  })
+}

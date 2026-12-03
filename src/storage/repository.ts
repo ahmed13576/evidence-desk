@@ -129,7 +129,13 @@ export function createRepository(idb: IDBFactory | undefined, options: Repositor
         all<ImportRecord>(tx, 'imports', caseId), all<StoredOccurrence>(tx, 'occurrences', caseId),
         all<StoredQuarantine>(tx, 'quarantine', caseId), all<EventRecord>(tx, 'events', caseId)])
       imports.sort((a, b) => a.revision - b.revision || a.importedAt.localeCompare(b.importedAt))
-      occurrences.sort((a, b) => a.physicalStartLine - b.physicalStartLine)
+      // Primary-key order is random (UUID prefix), so define the order here: import revision, then position within the import (file order).
+      const rev = new Map(imports.map(i => [i.importId, i.revision]))
+      const position = (id: string) => Number(id.slice(id.lastIndexOf(':') + 1))
+      const inOrder = (a: {importId: string; id: string}, b: {importId: string; id: string}) =>
+        (rev.get(a.importId) ?? 0) - (rev.get(b.importId) ?? 0) || position(a.id) - position(b.id)
+      occurrences.sort(inOrder)
+      quarantine.sort(inOrder)
       events.sort((a, b) => a.resultingRevision - b.resultingRevision || a.seq - b.seq)
       return {case: c, imports, occurrences, quarantine, events}
     }),

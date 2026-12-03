@@ -1,0 +1,5 @@
+﻿panel,date,value,note
+E1,2026-03-01,7.60,plain
+E2,2026-03-02,7.50,"first line
+second line with ""quotes"""
+E3,2026-03-03,7.40,after

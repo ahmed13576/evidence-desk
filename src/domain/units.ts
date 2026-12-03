@@ -1,6 +1,8 @@
 // Decimal normalization to millimetres at 0.01 mm. Integer (BigInt) arithmetic only, half-up rounding.
 const GRAMMAR = /^[+-]?(\d+(\.\d*)?|\.\d+)$/
 
+export const isDecimal = (raw: string) => GRAMMAR.test(raw.trim())
+
 export type UnitResult = {ok: true; mm: string} | {ok: false; reason: string}
 
 export const NOT_THICKNESS = 'not a valid thickness'

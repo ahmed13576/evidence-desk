@@ -33,3 +33,5 @@ declare module 'node:http' {
   export function request(url: string, cb: (res: {statusCode?: number; headers: Record<string, string | string[] | undefined>}) => void): {end(): void; on(e: string, f: (err: unknown) => void): void}
   export type {Server}
 }
+// Playwright's file payloads are Node Buffers; the browser specs only create them.
+declare const Buffer: {from(data: string | number[]): Uint8Array; alloc(size: number, fill?: string): Uint8Array}

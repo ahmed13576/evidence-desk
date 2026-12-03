@@ -7,6 +7,8 @@ interface Props {
   onChange: (m: Mapping) => void
   errors: Record<string, string>
   touch: (field: string) => void
+  /** Shown beside the date format until one is confirmed. */
+  dateNote?: string | null
 }
 
 const FORMATS: {value: DateFormat; label: string; example: string}[] = [
@@ -15,7 +17,7 @@ const FORMATS: {value: DateFormat; label: string; example: string}[] = [
   {value: 'MM/DD/YYYY', label: 'Month/day/year', example: '03/15/2026'}
 ]
 
-export function MappingForm({headers, mapping: m, onChange, errors, touch}: Props) {
+export function MappingForm({headers, mapping: m, onChange, errors, touch, dateNote}: Props) {
   const opts = headers.map(h => ({value: h, label: h}))
   const col = (patch: Partial<Mapping['columns']>) => onChange({...m, columns: {...m.columns, ...patch}})
   const blur = (f: string) => () => touch(f)
@@ -37,11 +39,12 @@ export function MappingForm({headers, mapping: m, onChange, errors, touch}: Prop
       )}
       <SelectField id="f-unit" label="How units are read" value={unitChoice} placeholder="Choose how units are read"
         options={[{value: 'mm', label: 'Every value is in millimetres (mm)'}, {value: 'in', label: 'Every value is in inches (in)'}, {value: 'column', label: 'Read the unit from a column'}]}
-        onChange={v => onChange({...m, valueUnit: (v || null) as ValueUnit | null, columns: {...m.columns, unit: v === 'column' ? m.columns.unit : null}})}
-        onBlur={blur('unit')} error={m.valueUnit === 'column' ? null : errors.unit} />
-      {m.valueUnit === 'column' && (
-        <SelectField id="f-unit-col" label="Unit column" value={m.columns.unit ?? ''} options={opts} placeholder="Choose a column"
-          onChange={v => col({unit: v || null})} onBlur={blur('unit')} error={errors.unit} />
+        onChange={v => onChange({...m, valueUnit: (v || null) as ValueUnit | null})}
+        onBlur={blur('unit')} error={m.valueUnit ? null : errors.unit} />
+      {m.valueUnit && (
+        <SelectField id="f-unit-col" label={m.valueUnit === 'column' ? 'Unit column' : 'Unit column to check against (optional)'} value={m.columns.unit ?? ''} options={opts}
+          placeholder={m.valueUnit === 'column' ? 'Choose a column' : 'None'} onChange={v => col({unit: v || null})} onBlur={blur('unit')} error={errors.unit}
+          hint={m.valueUnit === 'column' ? undefined : <p className="hint">A row whose unit cell differs from the unit above is quarantined.</p>} />
       )}
       <SelectField id="f-record" label="Source record ID column (optional)" value={m.columns.sourceRecordId ?? ''} options={opts} placeholder="None"
         onChange={v => onChange({...m, columns: {...m.columns, sourceRecordId: v || null}, sourceSystem: v ? m.sourceSystem : null})}
@@ -52,7 +55,7 @@ export function MappingForm({headers, mapping: m, onChange, errors, touch}: Prop
       )}
       <TextField id="f-type" label="Measurement type" value={m.measurementType} onChange={v => onChange({...m, measurementType: v})}
         onBlur={blur('measurementType')} error={errors.measurementType} hint="One type for the whole file, for example UT thickness." />
-      <fieldset className="field" aria-describedby={errors.dateFormat ? 'f-format-err' : undefined}>
+      <fieldset className="field" aria-describedby={[dateNote ? 'f-format-note' : '', errors.dateFormat ? 'f-format-err' : ''].filter(Boolean).join(' ') || undefined}>
         <legend>Date format used in this file</legend>
         {FORMATS.map(f => (
           <label key={f.value} className="radio">
@@ -61,6 +64,7 @@ export function MappingForm({headers, mapping: m, onChange, errors, touch}: Prop
             <span>{f.label} <span className="hint">({f.example})</span></span>
           </label>
         ))}
+        {dateNote && <p id="f-format-note" role="status" className="warn">{dateNote}</p>}
         {errors.dateFormat && <p id="f-format-err" className="field-error">{errors.dateFormat}</p>}
       </fieldset>
     </div>

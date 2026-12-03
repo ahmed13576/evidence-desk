@@ -10,7 +10,7 @@ export function SelectField({id, label, value, onChange, onBlur, options, placeh
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      <select id={id} value={value} onChange={e => onChange(e.target.value)} onBlur={onBlur} aria-invalid={error ? true : undefined}
+      <select id={id} value={value} onChange={e => { onChange(e.target.value); onBlur?.() }} onBlur={onBlur} aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-err` : undefined}>
         <option value="">{placeholder}</option>
         {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}

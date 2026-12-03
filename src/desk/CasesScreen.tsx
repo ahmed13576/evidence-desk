@@ -1,8 +1,7 @@
 import {useCallback, useEffect, useState} from 'react'
-import type {ChangeEvent} from 'react'
 import type {CaseRecord} from '../storage/schema.ts'
 import {StorageFailureError} from '../storage/repository.ts'
-import {readFile} from './files.ts'
+import {RegisterInput} from './RegisterInput.tsx'
 import {SAMPLE_URL} from './types.ts'
 import type {DeskProps, ReceivedFile} from './types.ts'
 
@@ -21,11 +20,6 @@ export function CasesScreen({repo, onReceive, onOpen}: Props) {
   }, [repo])
   useEffect(load, [load])
 
-  const choose = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    e.target.value = ''
-    if (file) onReceive(await readFile(file))
-  }
   const useSample = async () => {
     setFetching(true); setFetchError(null)
     try {
@@ -43,7 +37,7 @@ export function CasesScreen({repo, onReceive, onOpen}: Props) {
       <section aria-labelledby="receive-h">
         <h2 id="receive-h">Receive a register</h2>
         <div className="row">
-          <div className="field"><label htmlFor="register-file">Choose a CSV register</label><input id="register-file" type="file" accept=".csv,text/csv" onChange={choose} /></div>
+          <RegisterInput id="register-file" label="Choose a CSV register" onReceive={onReceive} />
           <button type="button" onClick={useSample} disabled={fetching}>Use the published WBT-S6 sample</button>
         </div>
         {fetching && <p role="status" className="status">Fetching the published WBT-S6 sample</p>}

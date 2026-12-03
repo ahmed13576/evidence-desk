@@ -7,6 +7,8 @@ export const IDENTITY_SCHEMA_VERSION = 'idv1'
 export const PARSER_SCHEMA_VERSION = 1
 export const MAX_FILE_BYTES = 5 * 1024 * 1024
 export const MAX_DATA_ROWS = 10_000
+/** Quarantined rows shown in the intake preview and error list; all are saved with the case. */
+export const MAX_LISTED_QUARANTINE = 50
 
 export interface Columns {
   assetContext: string | null
@@ -73,6 +75,8 @@ export interface Draft {
   quarantine: QuarantineEntry[]
   assetContexts: string[]
   fileErrors: string[]
+  /** True when every date in the chosen date column reads validly as day-first and as month-first. */
+  dateAmbiguous: boolean
   mappingErrors: MappingError[]
   parserSchemaVersion: number
 }

@@ -4,6 +4,7 @@ import {emptyMapping} from '../domain/mapping.ts'
 import type {Draft, Mapping} from '../domain/types.ts'
 import {MappingForm} from './MappingForm.tsx'
 import {PreviewTable} from './PreviewTable.tsx'
+import {QuarantineList} from './QuarantineList.tsx'
 import {TextField} from './Fields.tsx'
 import type {DeskProps, IntakeTarget, ReceivedFile} from './types.ts'
 
@@ -36,7 +37,10 @@ export function IntakeScreen({repo, file, target, onCancel, onSaved}: Props) {
   const touch = (f: string) => setTouched(t => (t.has(f) ? t : new Set(t).add(f)))
   const current = draft !== null && draft.mapping === mapping ? draft : null
   const errors: Record<string, string> = {}
-  for (const e of current?.mappingErrors ?? []) if (touched.has(e.field)) errors[e.field] = e.message
+  // The asset context blocker is always shown: the file cannot be read as evidence without it.
+  for (const e of current?.mappingErrors ?? []) if ((touched.has(e.field) || e.field === 'assetContext') && !errors[e.field]) errors[e.field] = e.message
+  const dateNote = draft?.dateAmbiguous && !mapping.dateFormat ? 'These dates read validly as day first or month first. Choose the format.' : null
+  if (dateNote) delete errors.dateFormat
 
   const reasons: string[] = []
   if (!info.ok) reasons.push(info.error)
@@ -77,10 +81,11 @@ export function IntakeScreen({repo, file, target, onCancel, onSaved}: Props) {
           <section aria-labelledby="map-h">
             <h2 id="map-h">Columns, units and dates</h2>
             <p className="hint">{info.headers.length} columns, {info.rowCount} data rows. Nothing is guessed: choose each column and the date format.</p>
-            <MappingForm headers={info.headers} mapping={mapping} onChange={setMapping} errors={errors} touch={touch} />
+            <MappingForm headers={info.headers} mapping={mapping} onChange={setMapping} errors={errors} touch={touch} dateNote={dateNote} />
           </section>
           <section aria-labelledby="prev-h">
             <h2 id="prev-h">Preview</h2>
+            {draft && <QuarantineList draft={draft} />}
             {draft && <PreviewTable draft={draft} />}
           </section>
           <section aria-labelledby="save-h">
