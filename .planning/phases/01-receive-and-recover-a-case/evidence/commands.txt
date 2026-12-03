@@ -7,3 +7,4 @@
   Disposition: these verbs do not fit this repository's STATE/REQUIREMENTS formats. They are not used. The orchestrator updates STATE.md, ROADMAP.md and tasks.md by hand. Executors must not call them.
 2026-12-03 orchestrator: verify plan-structure 01-01-PLAN.md -> valid true, 3 tasks, 0 errors, 0 warnings.
 2026-12-03 orchestrator: plan check P1-01 returned NEEDS_CHANGES 4 blockers 10 warnings (01-01-PLAN-CHECK.md). Plan split into 01-01, 01-02, 01-03 plus 01-CONVENTIONS.md; v1 kept in superseded/. verify plan-structure on each new plan: see next lines.
+2026-12-03 orchestrator: plan recheck 1 (01-PLAN-RECHECK.md) NEEDS_CHANGES 1 blocker 6 warnings; repaired (a6bcd69); recheck 2 (01-PLAN-RECHECK-2.md, gsd-plan-checker, claude-sonnet-5.5 per launcher) PASS 0 blockers 1 warning (W-G, fixed by one line) 3 info (two wording items fixed; I-3 accepted: build config first built in the tracer task; SHA-stamp clause is checked by the orchestrator at review).
