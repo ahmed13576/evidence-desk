@@ -17,3 +17,6 @@
 2026-12-03 executor T1: npm test (Node v24.22.1) -> exit 0, tests 49 pass 49 fail 0 (14 starter + 35 new: csv 7, units-dates-keys 9, intake-projection 15, server 4)
 2026-12-03 executor T1: npm run typecheck (tsc 7.0.2) -> exit 0
 2026-12-03 executor T1: PORT=0 node src/server.mjs -> prints "Replay ready at http://127.0.0.1:<port>" (entry-point listen kept)
+2026-12-03 executor T2: red run (repository.ts absent) -> node --test test/storage: ERR_MODULE_NOT_FOUND; then implemented schema.ts and repository.ts
+2026-12-03 executor T2: npm test -> exit 0, tests 58 pass 58 fail 0 (49 + 9 storage)
+2026-12-03 executor T2: npm run typecheck -> exit 0
