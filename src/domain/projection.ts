@@ -1,5 +1,24 @@
 import type {Occurrence} from './types.ts'
 
+/** The minimum an import record must carry for the projection to pick the interpretation in effect. */
+export interface ImportRef {importId: string; digest: string; mappingVersion: number}
+
+/** One interpretation per source: the import with the highest mapping version for each source digest. Earlier ones stay stored but count for nothing. */
+export function effectiveImports<T extends ImportRef>(imports: T[]): T[] {
+  const latest = new Map<string, T>()
+  for (const i of imports) {
+    const cur = latest.get(i.digest)
+    if (!cur || i.mappingVersion > cur.mappingVersion) latest.set(i.digest, i)
+  }
+  return imports.filter(i => latest.get(i.digest) === i)
+}
+
+/** Occurrences that belong to an import in effect. Input order is kept. */
+export function effectiveOccurrences<O extends {importId: string}>(imports: ImportRef[], occurrences: O[]): O[] {
+  const live = new Set(effectiveImports(imports).map(i => i.importId))
+  return occurrences.filter(o => live.has(o.importId))
+}
+
 export interface Candidate {normalizedMm: string; occurrences: Occurrence[]}
 export interface ObservationView {observationKey: string; observationDate: string; measurementType: string; candidates: Candidate[]; conflict: boolean}
 export interface PointView {pointKey: string; assetContext: string; pointLabel: string; observations: ObservationView[]}

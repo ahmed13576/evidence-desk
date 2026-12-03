@@ -34,3 +34,11 @@
 2026-12-03 executor E1-02 T1 final: npm run typecheck exit 0
 2026-12-03 executor E1-02 T1 final: npm run test:browser run 1 exit 0 (9 passed: 8 intake-errors + 1 receive, 12.4s); run 2 exit 0 (9 passed, 12.6s)
 2026-12-03 executor E1-02 T1: screenshots p02-{p17-blocked,error-list,ambiguous-date,oversize,long-ids,p17-conflict-reloaded}-{1440,320}.png (headless viewport emulation, not native)
+2026-12-03 executor E1-03: node --version -> v24.22.1; HEAD 68ea9b6; baseline npm test 81 pass 0 fail; typecheck exit 0
+2026-12-03 executor E1-03 T1: skills loaded via load_resource: frontend-ui-engineering, apple-design, emil-design-eng
+2026-12-03 executor E1-03 T1: RED: test/storage/reimport-remap.test.ts and faults.test.ts written first; node --test test/storage/*.test.ts -> fail (src/storage/faults.ts and effectiveOccurrences absent)
+2026-12-03 executor E1-03 T1: GREEN. Mutation checks (each restored): effectiveOccurrences returning all -> 2 unit tests fail; disabling the exact-reimport early return -> 2 fail; making quota fault a no-op -> 2 fail.
+2026-12-03 executor E1-03 T1 final: npm test runs 1,2,3 -> exit 0,0,0 (92 tests, 92 pass, 0 fail each; 81 before + 11 new: reimport-remap 6, faults 5)
+2026-12-03 executor E1-03 T1 final: npm run typecheck -> exit 0
+2026-12-03 executor E1-03 T1 final: npm run test:browser runs 1,2 -> exit 0,0 (19 passed each: 9 earlier + 7 recovery + 3 two-tabs)
+2026-12-03 executor E1-03 T1: screenshots p03-{already-imported,reinterpreted,not-saved-quota,not-saved-generic,stale-same-point,stale-different-point,storage-unavailable,newer-schema}-{1440,320}.png (headless viewport emulation, not native). Query-string URLs 404 on the starter server (exact-path route list), so the "no URL switch" check uses the hash.

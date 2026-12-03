@@ -1,9 +1,11 @@
-import type {Repository} from '../storage/repository.ts'
+import type {Repository, StorageStatus} from '../storage/repository.ts'
 
 export interface ReceivedFile {bytes: Uint8Array; fileName: string}
 /** Intake bound to an existing case at the revision the user saw. */
 export interface IntakeTarget {caseId: string; caseName: string; revision: number}
 export interface DeskProps {repo: Repository}
+/** Result of opening storage once at start; null while it is still being checked. */
+export interface StorageProps {storage: StorageStatus | null}
 
 export type View =
   | {name: 'cases'}

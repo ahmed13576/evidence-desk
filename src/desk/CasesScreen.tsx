@@ -3,21 +3,24 @@ import type {CaseRecord} from '../storage/schema.ts'
 import {StorageFailureError} from '../storage/repository.ts'
 import {RegisterInput} from './RegisterInput.tsx'
 import {SAMPLE_URL} from './types.ts'
-import type {DeskProps, ReceivedFile} from './types.ts'
+import {storageReason} from './saveMessages.ts'
+import type {DeskProps, ReceivedFile, StorageProps} from './types.ts'
 
-interface Props extends DeskProps {onReceive: (f: ReceivedFile) => void; onOpen: (caseId: string, caseName: string) => void}
+interface Props extends DeskProps, StorageProps {onReceive: (f: ReceivedFile) => void; onOpen: (caseId: string, caseName: string) => void; onRecheck: () => void}
 
-export function CasesScreen({repo, onReceive, onOpen}: Props) {
+export function CasesScreen({repo, storage, onRecheck, onReceive, onOpen}: Props) {
   const [cases, setCases] = useState<CaseRecord[] | null>(null)
   const [problem, setProblem] = useState<{unavailable: boolean; message: string} | null>(null)
   const [fetching, setFetching] = useState(false)
   const [fetchError, setFetchError] = useState<string | null>(null)
 
+  const usable = storage?.kind === 'ok'
   const load = useCallback(() => {
     setCases(null); setProblem(null)
+    if (!usable) return
     repo.listCases().then(setCases, (e: unknown) =>
       setProblem({unavailable: e instanceof StorageFailureError && e.kind === 'unavailable', message: e instanceof Error ? e.message : 'Unknown error'}))
-  }, [repo])
+  }, [repo, usable])
   useEffect(load, [load])
 
   const useSample = async () => {
@@ -45,12 +48,18 @@ export function CasesScreen({repo, onReceive, onOpen}: Props) {
       </section>
       <section aria-labelledby="cases-h">
         <h2 id="cases-h">Saved cases</h2>
-        {problem ? (
+        {storage && storage.kind !== 'ok' ? (
+          <div role="alert" className="status bad">
+            <p>{storageReason(storage)}</p>
+            {storage.kind === 'unavailable' && <p className="hint">{storage.message} You can still choose a file to preview how it would be read; Save stays off.</p>}
+            {storage.kind === 'unavailable' && <button type="button" onClick={onRecheck}>Try again</button>}
+          </div>
+        ) : problem ? (
           <div role="alert" className="status bad">
             <p>{problem.unavailable ? 'Storage unavailable. This browser cannot keep cases for the desk, so nothing can be saved or reopened here.' : `Saved cases could not be read: ${problem.message}`}</p>
             <button type="button" onClick={load}>Try again</button>
           </div>
-        ) : cases === null ? (
+        ) : storage === null || cases === null ? (
           <p role="status" className="status">Loading cases from this browser</p>
         ) : cases.length === 0 ? (
           <p className="empty">No saved cases in this browser yet. Choose a CSV register above to start one.</p>

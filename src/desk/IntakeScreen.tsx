@@ -6,9 +6,11 @@ import {MappingForm} from './MappingForm.tsx'
 import {PreviewTable} from './PreviewTable.tsx'
 import {QuarantineList} from './QuarantineList.tsx'
 import {TextField} from './Fields.tsx'
-import type {DeskProps, IntakeTarget, ReceivedFile} from './types.ts'
+import {describeSaveFailure, storageReason} from './saveMessages.ts'
+import type {SaveProblem} from './saveMessages.ts'
+import type {DeskProps, IntakeTarget, ReceivedFile, StorageProps} from './types.ts'
 
-interface Props extends DeskProps {
+interface Props extends DeskProps, StorageProps {
   file: ReceivedFile
   target: IntakeTarget | null
   onCancel: () => void
@@ -17,7 +19,7 @@ interface Props extends DeskProps {
 
 const kib = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MiB` : `${Math.max(1, Math.round(n / 1024))} KiB`)
 
-export function IntakeScreen({repo, file, target, onCancel, onSaved}: Props) {
+export function IntakeScreen({repo, storage, file, target, onCancel, onSaved}: Props) {
   const info = useMemo(() => readHeaders(file.bytes), [file])
   const [mapping, setMapping] = useState<Mapping>(emptyMapping)
   const [draft, setDraft] = useState<Draft | null>(null)
@@ -26,7 +28,11 @@ export function IntakeScreen({repo, file, target, onCancel, onSaved}: Props) {
   const [actor, setActor] = useState('')
   const [confirmed, setConfirmed] = useState(false)
   const [saving, setSaving] = useState(false)
-  const [saveError, setSaveError] = useState<string | null>(null)
+  const [problem, setProblem] = useState<SaveProblem | null>(null)
+  const [reloaded, setReloaded] = useState<string | null>(null)
+  const [already, setAlready] = useState<string | null>(null)
+  // The revision this draft will be saved against. It changes only when the user reloads the case after a stale-tab rejection.
+  const [revision, setRevision] = useState(target?.revision ?? 0)
 
   useEffect(() => {
     let live = true
@@ -51,18 +57,33 @@ export function IntakeScreen({repo, file, target, onCancel, onSaved}: Props) {
     if (!actor.trim()) reasons.push('Enter who is saving this (a label you type, not a login).')
     if (!confirmed) reasons.push('Confirm that you checked how the columns, dates and units are read.')
   }
+  if (storage && storage.kind !== 'ok') reasons.unshift(storageReason(storage))
   const canSave = reasons.length === 0 && !saving && current !== null
 
   const save = async () => {
     if (!current || !canSave) return
-    setSaving(true); setSaveError(null)
+    setSaving(true); setProblem(null); setReloaded(null)
     try {
-      const done = await repo.commitImport(target?.caseId ?? null, target?.revision ?? 0, current, actor, caseName)
-      onSaved(done.caseId, target?.caseName ?? caseName.trim())
+      const done = await repo.commitImport(target?.caseId ?? null, revision, current, actor, caseName)
+      if (done.outcome === 'already-imported') {
+        setAlready(`Already imported as import ${done.existing?.importNumber} on ${new Date(done.existing?.importedAt ?? '').toLocaleDateString('en-CA')}. Nothing was added.`)
+        setSaving(false)
+      } else onSaved(done.caseId, target?.caseName ?? caseName.trim())
     } catch (e) {
-      setSaveError(`Not saved — ${e instanceof Error ? e.message : 'the write failed'} Your draft is kept; nothing was written.`)
+      setProblem(describeSaveFailure(e))
       setSaving(false)
     }
+  }
+
+  const reload = async () => {
+    if (!target) return
+    try {
+      const now = await repo.caseRevision(target.caseId)
+      if (now === null) { setProblem({kind: 'blocked', text: 'This case is no longer in this browser. Your draft is kept.'}); return }
+      setRevision(now); setProblem(null)
+      setReloaded(`Reloaded: this case is now at revision ${now}. Your draft is kept. Save again to add it as revision ${now + 1}.`)
+      document.getElementById('save-button')?.focus()
+    } catch (e) { setProblem(describeSaveFailure(e)) }
   }
 
   return (
@@ -70,7 +91,7 @@ export function IntakeScreen({repo, file, target, onCancel, onSaved}: Props) {
       <p className="crumbs"><button type="button" className="linkish" onClick={onCancel}>{target ? `Back to ${target.caseName}` : 'Back to cases'}</button></p>
       <header className="masthead">
         <h1 className="title">Confirm how this register is read</h1>
-        <p className="identity">{target ? <>Adding to case <strong>{target.caseName}</strong> · rev {target.revision} (current)</> : 'New case'} · {file.fileName} · {kib(file.bytes.length)}</p>
+        <p className="identity">{target ? <>Adding to case <strong>{target.caseName}</strong> · rev {revision} (current)</> : 'New case'} · {file.fileName} · {kib(file.bytes.length)}</p>
       </header>
       {!info.ok ? (
         <div role="alert" className="status bad"><p>{info.error}</p><p>Choose a different file from the cases screen.</p></div>
@@ -81,7 +102,7 @@ export function IntakeScreen({repo, file, target, onCancel, onSaved}: Props) {
           <section aria-labelledby="map-h">
             <h2 id="map-h">Columns, units and dates</h2>
             <p className="hint">{info.headers.length} columns, {info.rowCount} data rows. Nothing is guessed: choose each column and the date format.</p>
-            <MappingForm headers={info.headers} mapping={mapping} onChange={setMapping} errors={errors} touch={touch} dateNote={dateNote} />
+            <MappingForm headers={info.headers} mapping={mapping} onChange={m => { setAlready(null); setMapping(m) }} errors={errors} touch={touch} dateNote={dateNote} />
           </section>
           <section aria-labelledby="prev-h">
             <h2 id="prev-h">Preview</h2>
@@ -96,14 +117,27 @@ export function IntakeScreen({repo, file, target, onCancel, onSaved}: Props) {
             <label className="check"><input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)} />
               <span>I have checked how these columns, dates and units are read</span></label>
             <div className="row">
-              <button type="button" className="primary" onClick={save} disabled={!canSave} aria-describedby="save-reason">{saving ? 'Saving to this device' : 'Save to this device'}</button>
+              <button type="button" id="save-button" className="primary" onClick={save} disabled={!canSave} aria-describedby="save-reason">{saving ? 'Saving to this device' : 'Save to this device'}</button>
               <div id="save-reason" className="save-reason">
                 {saving ? <p role="status">Saving to this device</p> : reasons.length === 0 && current
                   ? <p>Ready: {current.occurrences.length} observed records will be saved{current.quarantine.length ? `, ${current.quarantine.length} rows will be quarantined` : ''}.</p>
                   : <><p>Save is unavailable until:</p><ul>{reasons.map(r => <li key={r}>{r}</li>)}</ul></>}
               </div>
             </div>
-            {saveError && <p role="alert" className="status bad">{saveError}</p>}
+            {problem && (
+              <div role="alert" className="status bad">
+                <p>{problem.text}</p>
+                {problem.kind === 'conflict' && <button type="button" onClick={reload}>Reload case and retry</button>}
+                {problem.kind === 'retry' && <button type="button" onClick={save} disabled={!canSave}>Retry</button>}
+              </div>
+            )}
+            {reloaded && <p role="status" className="status">{reloaded}</p>}
+            {already && (
+              <div role="status" className="status">
+                <p>{already}</p>
+                {target && <button type="button" onClick={onCancel}>Back to {target.caseName}</button>}
+              </div>
+            )}
           </section>
         </>
       )}

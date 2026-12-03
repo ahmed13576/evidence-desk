@@ -2,28 +2,51 @@ import {DB_NAME, DB_VERSION, STORES, upgrade} from './schema.ts'
 import type {CaseRecord, EventRecord, ImportRecord, SourceRecord, StoreName} from './schema.ts'
 import {mappingJson} from '../domain/mapping.ts'
 import type {Draft, Occurrence, QuarantineEntry} from '../domain/types.ts'
+import {announceStall, readFaults} from './faults.ts'
 
 export class RevisionConflictError extends Error {
   expected: number
   actual: number
-  constructor(expected: number, actual: number) {
+  /** Labels of points the other writer committed that this draft also contains, computed from the committed pointKeys. */
+  sharedPoints: string[]
+  /** How many distinct points the other writer's commits touched. */
+  otherChangedPoints: number
+  constructor(expected: number, actual: number, sharedPoints: string[] = [], otherChangedPoints = 0) {
     super(`Case changed since you opened it (rev ${expected} → ${actual}).`)
     this.name = 'RevisionConflictError'
     this.expected = expected
     this.actual = actual
+    this.sharedPoints = sharedPoints
+    this.otherChangedPoints = otherChangedPoints
   }
 }
 
+export type StorageFailureKind = 'quota' | 'unavailable' | 'aborted' | 'newer-schema'
 export class StorageFailureError extends Error {
-  kind: 'quota' | 'unavailable' | 'aborted'
-  constructor(kind: 'quota' | 'unavailable' | 'aborted', message: string) {
+  kind: StorageFailureKind
+  found?: number
+  supported?: number
+  constructor(kind: StorageFailureKind, message: string, versions?: {found: number; supported: number}) {
     super(message)
     this.name = 'StorageFailureError'
     this.kind = kind
+    this.found = versions?.found
+    this.supported = versions?.supported
   }
 }
 
-export interface CommitResult {caseId: string; revision: number; importId: string}
+export type StorageStatus = {kind: 'ok'} | {kind: 'unavailable'; message: string} | {kind: 'newer-schema'; found: number; supported: number}
+
+export interface CommitResult {
+  caseId: string; revision: number; importId: string
+  /** 'already-imported': the same bytes with the same mapping are already in effect; nothing was written. */
+  outcome: 'saved' | 'already-imported'
+  mappingVersion: number
+  /** True when these bytes were imported before under another mapping. */
+  reinterpreted: boolean
+  /** Set for 'already-imported': the import that is in effect. An import's number is the case revision it created. */
+  existing?: {importNumber: number; importedAt: string}
+}
 export type StoredOccurrence = Occurrence & {id: string; caseId: string; importId: string}
 export type StoredQuarantine = QuarantineEntry & {id: string; caseId: string; importId: string}
 export interface LoadedCase {
@@ -40,24 +63,42 @@ export interface Repository {
   loadCase(caseId: string): Promise<LoadedCase | null>
   readSource(caseId: string, digest: string): Promise<Uint8Array | null>
   counts(): Promise<Record<StoreName, number>>
+  /** Opens storage and reports whether it can be used. Reads and writes nothing. */
+  status(): Promise<StorageStatus>
+  /** The committed revision of a case, or null when it does not exist. */
+  caseRevision(caseId: string): Promise<number | null>
 }
 
 const req = <T>(r: IDBRequest<T>) => new Promise<T>((resolve, reject) => { r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error) })
 
 function asFailure(e: unknown): unknown {
-  if (e instanceof DOMException && e.name === 'QuotaExceededError') return new StorageFailureError('quota', 'Not saved — storage is full.')
+  if (e instanceof DOMException && e.name === 'QuotaExceededError') return new StorageFailureError('quota', 'Browser storage is full.')
+  if (e instanceof DOMException) return new StorageFailureError('aborted', `The browser refused the write (${e.name}).`)
   return e
 }
 
 export function createRepository(idb: IDBFactory | undefined, options: RepositoryOptions = {}): Repository {
   let opened: Promise<IDBDatabase> | null = null
   const open = () => {
-    if (!idb) return Promise.reject(new StorageFailureError('unavailable', 'This browser does not provide local storage for the desk.'))
+    if (!idb || readFaults()?.mode === 'open-fails') return Promise.reject(new StorageFailureError('unavailable', 'This browser does not provide local storage for the desk.'))
+    const name = options.dbName ?? DB_NAME
     opened ??= new Promise<IDBDatabase>((resolve, reject) => {
-      const r = idb.open(options.dbName ?? DB_NAME, DB_VERSION)
+      const r = idb.open(name, DB_VERSION)
       r.onupgradeneeded = () => upgrade(r.result)
-      r.onsuccess = () => { r.result.onversionchange = () => r.result.close(); resolve(r.result) }
-      r.onerror = () => reject(new StorageFailureError('unavailable', `Local storage could not be opened (${r.error?.name ?? 'unknown error'}).`))
+      r.onsuccess = () => { r.result.onversionchange = () => { r.result.close(); opened = null }; resolve(r.result) }
+      r.onerror = () => {
+        if (r.error?.name !== 'VersionError') return reject(new StorageFailureError('unavailable', `Local storage could not be opened (${r.error?.name ?? 'unknown error'}).`))
+        // A database newer than this app: read its version without changing anything, then refuse to open it.
+        const probe = idb.open(name)
+        probe.onsuccess = () => {
+          const found = probe.result.version
+          probe.result.close()
+          reject(new StorageFailureError('newer-schema', `This browser holds data from a newer version of the app (found v${found}, this app supports v${DB_VERSION}). Nothing was opened or changed.`,
+            {found, supported: DB_VERSION}))
+        }
+        probe.onerror = () => reject(new StorageFailureError('unavailable', 'Local storage could not be opened (VersionError).'))
+        probe.onupgradeneeded = () => { try { probe.transaction?.abort() } catch { /* nothing was created */ } }
+      }
       r.onblocked = () => reject(new StorageFailureError('unavailable', 'Local storage is blocked by another tab.'))
     }).catch(e => { opened = null; throw e })
     return opened
@@ -79,6 +120,27 @@ export function createRepository(idb: IDBFactory | undefined, options: Repositor
     return result
   }
 
+  /** Test-only faults (see faults.ts). Called before each record write inside the commit transaction; a throw aborts it. */
+  async function injectFault(tx: IDBTransaction, writes: number): Promise<void> {
+    const f = readFaults()
+    if (!f || f.mode === 'open-fails' || writes <= (f.afterWrites ?? 0)) return
+    if (f.mode === 'quota') throw new DOMException('Injected quota fault', 'QuotaExceededError')
+    if (f.mode === 'abort-after-writes') throw new StorageFailureError('aborted', 'The browser refused the write (injected fault).')
+    // stall-commit: keep the transaction alive with cheap reads until the fault is cleared, so the page can be closed mid-write.
+    announceStall()
+    while (readFaults()?.mode === 'stall-commit') await req(tx.objectStore('cases').get('__stall__'))
+  }
+
+  /** Which points the other writer changed since `expected`, from the committed occurrences' point keys. */
+  async function conflictFor(tx: IDBTransaction, caseId: string, expected: number, actual: number, draft: Draft): Promise<RevisionConflictError> {
+    const newer = new Set((await all<ImportRecord>(tx, 'imports', caseId)).filter(i => i.revision > expected).map(i => i.importId))
+    const changed = new Map<string, string>()
+    for (const o of await all<StoredOccurrence>(tx, 'occurrences', caseId)) if (newer.has(o.importId)) changed.set(o.pointKey, o.pointLabel)
+    const mine = new Set(draft.occurrences.map(o => o.pointKey))
+    const shared = [...changed].filter(([k]) => mine.has(k)).map(([, label]) => label).sort((a, b) => a.localeCompare(b, 'en', {numeric: true}))
+    return new RevisionConflictError(expected, actual, shared, changed.size)
+  }
+
   const all = async <T>(tx: IDBTransaction, store: StoreName, caseId: string) => req<T[]>(tx.objectStore(store).index('caseId').getAll(caseId))
 
   return {
@@ -89,16 +151,29 @@ export function createRepository(idb: IDBFactory | undefined, options: Repositor
       if (caseId === null && !caseName?.trim()) throw new Error('Enter a case name.')
       let writes = 0
       return transact('readwrite', async tx => {
-        const put = (store: StoreName, value: unknown) => { options.beforeWrite?.(store, ++writes); return req(tx.objectStore(store).put(value)) }
+        const put = async (store: StoreName, value: unknown) => {
+          const n = ++writes
+          options.beforeWrite?.(store, n)
+          await injectFault(tx, n)
+          return req(tx.objectStore(store).put(value))
+        }
         const existing = caseId === null ? undefined : await req<CaseRecord | undefined>(tx.objectStore('cases').get(caseId))
         if (caseId !== null && !existing) throw new Error('Case not found.')
         if (caseId === null && expectedRevision !== 0) throw new RevisionConflictError(expectedRevision, 0)
         const current = existing?.revision ?? 0
+        if (existing && current !== expectedRevision) throw await conflictFor(tx, existing.caseId, expectedRevision, current, draft)
         if (current !== expectedRevision) throw new RevisionConflictError(expectedRevision, current)
         const id = existing?.caseId ?? crypto.randomUUID()
         const revision = current + 1
         const now = new Date().toISOString()
-        const sameBytes = existing ? (await all<ImportRecord>(tx, 'imports', id)).filter(i => i.digest === draft.fileDigest).length : 0
+        const sameBytes = existing ? (await all<ImportRecord>(tx, 'imports', id)).filter(i => i.digest === draft.fileDigest) : []
+        const inEffect = sameBytes.reduce<ImportRecord | null>((a, i) => (a && a.mappingVersion >= i.mappingVersion ? a : i), null)
+        if (inEffect && inEffect.mappingDigest === draft.mappingDigest) {
+          // Same bytes, same interpretation as the one in effect: nothing is written, no event is appended, the revision stays.
+          return {caseId: id, revision: current, importId: inEffect.importId, outcome: 'already-imported' as const, mappingVersion: inEffect.mappingVersion,
+            reinterpreted: inEffect.mappingVersion > 1, existing: {importNumber: inEffect.revision, importedAt: inEffect.importedAt}}
+        }
+        const mappingVersion = (inEffect?.mappingVersion ?? 0) + 1
         const hasSource = existing ? (await req(tx.objectStore('sources').get([id, draft.fileDigest]))) !== undefined : false
         const importId = crypto.randomUUID()
         const contexts = [...new Set([...(existing?.assetContexts ?? []), ...draft.assetContexts])]
@@ -108,7 +183,7 @@ export function createRepository(idb: IDBFactory | undefined, options: Repositor
           await put('sources', {caseId: id, digest: draft.fileDigest, fileName: draft.fileName, size: draft.size, bytes: draft.bytes, receivedAt: now} satisfies SourceRecord)
         }
         await put('imports', {importId, caseId: id, fileName: draft.fileName, size: draft.size, digest: draft.fileDigest, mappingJson: mappingJson(draft.mapping),
-          mappingDigest: draft.mappingDigest, mappingVersion: sameBytes + 1, parserSchemaVersion: draft.parserSchemaVersion,
+          mappingDigest: draft.mappingDigest, mappingVersion, parserSchemaVersion: draft.parserSchemaVersion,
           identitySchemaVersion: draft.mapping.identitySchemaVersion, occurrenceCount: draft.occurrences.length, quarantineCount: draft.quarantine.length,
           revision, importedAt: now} satisfies ImportRecord)
         let seq = 0
@@ -118,7 +193,7 @@ export function createRepository(idb: IDBFactory | undefined, options: Repositor
         await put('events', event('ImportConfirmed', [importId, draft.fileDigest, draft.mappingDigest]))
         for (const [i, o] of draft.occurrences.entries()) await put('occurrences', {...o, id: `${importId}:${i}`, caseId: id, importId})
         for (const [i, q] of draft.quarantine.entries()) await put('quarantine', {...q, id: `${importId}:${i}`, caseId: id, importId})
-        return {caseId: id, revision, importId}
+        return {caseId: id, revision, importId, outcome: 'saved' as const, mappingVersion, reinterpreted: mappingVersion > 1}
       })
     },
     listCases: () => transact('readonly', async tx => (await req<CaseRecord[]>(tx.objectStore('cases').getAll())).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))),
@@ -139,6 +214,14 @@ export function createRepository(idb: IDBFactory | undefined, options: Repositor
       events.sort((a, b) => a.resultingRevision - b.resultingRevision || a.seq - b.seq)
       return {case: c, imports, occurrences, quarantine, events}
     }),
+    status: async () => {
+      try { await open(); return {kind: 'ok' as const} } catch (e) {
+        if (e instanceof StorageFailureError && e.kind === 'newer-schema') return {kind: 'newer-schema' as const, found: e.found ?? 0, supported: e.supported ?? DB_VERSION}
+        if (e instanceof StorageFailureError) return {kind: 'unavailable' as const, message: e.message}
+        throw e
+      }
+    },
+    caseRevision: caseId => transact('readonly', async tx => (await req<CaseRecord | undefined>(tx.objectStore('cases').get(caseId)))?.revision ?? null),
     readSource: (caseId, digest) => transact('readonly', async tx => (await req<SourceRecord | undefined>(tx.objectStore('sources').get([caseId, digest])))?.bytes ?? null),
     counts: () => transact('readonly', async tx => {
       const out = {} as Record<StoreName, number>

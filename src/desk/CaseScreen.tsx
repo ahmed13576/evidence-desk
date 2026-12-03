@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useState} from 'react'
-import {project} from '../domain/projection.ts'
+import {effectiveImports, effectiveOccurrences, project} from '../domain/projection.ts'
 import type {LoadedCase} from '../storage/repository.ts'
 import {ObservationTable} from './ObservationTable.tsx'
 import {PointList} from './PointList.tsx'
@@ -28,7 +28,9 @@ export function CaseScreen({repo, caseId, caseName, onBack, onAdd}: Props) {
   }, [repo, caseId])
 
   const loaded = state.kind === 'ready' ? state.loaded : null
-  const view = useMemo(() => (loaded ? project(loaded.occurrences) : null), [loaded])
+  // Only the import in effect for each source counts; superseded interpretations stay stored and are labelled below.
+  const inEffect = useMemo(() => new Set(effectiveImports(loaded?.imports ?? []).map(i => i.importId)), [loaded])
+  const view = useMemo(() => (loaded ? project(effectiveOccurrences(loaded.imports, loaded.occurrences)) : null), [loaded])
   const importNames = useMemo(() => new Map((loaded?.imports ?? []).map(i => [i.importId, i.fileName])), [loaded])
 
   if (state.kind === 'loading') return <p role="status" className="status">Opening {caseName ?? 'case'}</p>
@@ -43,6 +45,8 @@ export function CaseScreen({repo, caseId, caseName, onBack, onAdd}: Props) {
   const point = view.points.find(p => p.pointKey === selected) ?? view.points[0]
   const c = loaded.case
   const quarantined = loaded.quarantine
+  const counted = quarantined.filter(q => inEffect.has(q.importId)).length
+  const effective = loaded.imports.filter(i => inEffect.has(i.importId))
 
   return (
     <>
@@ -54,19 +58,20 @@ export function CaseScreen({repo, caseId, caseName, onBack, onAdd}: Props) {
         <p className="note">This browser holds the only copy of this case. Clearing site data removes it.</p>
       </header>
       <p className="counts"><strong>{view.observationCount}</strong> observed records at <strong>{view.pointCount}</strong> {view.pointCount === 1 ? 'point' : 'points'}
-        {view.conflictCount > 0 && <> · {view.conflictCount} with competing values</>}{quarantined.length > 0 && <> · {quarantined.length} rows quarantined</>}</p>
+        {view.conflictCount > 0 && <> · {view.conflictCount} with competing values</>}{counted > 0 && <> · {counted} rows quarantined</>}</p>
       {loaded.imports.some(i => i.digest === SAMPLE_DIGEST) && (
         <p className="attribution">Data: A. Pudar (2025), Appendix A, WBT-S6 (<a href="https://doi.org/10.5281/zenodo.16780668">dataset and attribution</a>),
           licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Dates are normalized to ISO format.</p>
       )}
       <section aria-labelledby="imp-h">
         <h2 id="imp-h">Imports</h2>
+        <ul className="effective">{effective.map(i => <li key={i.importId}>{i.fileName}: Mapping in effect: v{i.mappingVersion}</li>)}</ul>
         <div className="scroll" role="region" aria-label="Imports table" tabIndex={0}>
           <table>
             <thead><tr><th scope="col">File</th><th scope="col">SHA-256 of the source bytes</th><th scope="col" className="num">Read</th><th scope="col" className="num">Quarantined</th><th scope="col" className="num">Mapping</th></tr></thead>
             <tbody>{loaded.imports.map(i => (
-              <tr key={i.importId}><td className="wrap">{i.fileName}</td><td className="wrap mono">{i.digest}</td><td className="num">{i.occurrenceCount}</td>
-                <td className="num">{i.quarantineCount}</td><td className="num">v{i.mappingVersion}</td></tr>))}</tbody>
+              <tr key={i.importId}><td className="wrap">{i.fileName}{i.mappingVersion > 1 && <><br /><em>Reinterpreted by mapping v{i.mappingVersion}</em></>}</td><td className="wrap mono">{i.digest}</td><td className="num">{i.occurrenceCount}</td>
+                <td className="num">{i.quarantineCount}</td><td className="num">v{i.mappingVersion}{!inEffect.has(i.importId) && <><br />superseded, not counted</>}</td></tr>))}</tbody>
           </table>
         </div>
         <div className="add"><RegisterInput id="add-file" label="Add a register to this case" onReceive={f => onAdd(f, {caseId: c.caseId, caseName: c.name, revision: c.revision})} /></div>
@@ -86,7 +91,7 @@ export function CaseScreen({repo, caseId, caseName, onBack, onAdd}: Props) {
           <p className="hint">These rows are kept with the case and excluded from the counts above.</p>
           <div className="scroll" role="region" aria-label="Quarantined rows table" tabIndex={0}>
             <table><thead><tr><th scope="col" className="num">Line</th><th scope="col">Reason</th><th scope="col">Row as received</th></tr></thead>
-              <tbody>{quarantined.map(q => <tr key={q.id}><td className="num">{q.line}</td><td>{q.reason}</td><td className="wrap">{q.rawFields.join(', ')}</td></tr>)}</tbody></table>
+              <tbody>{quarantined.map(q => <tr key={q.id}><td className="num">{q.line}{!inEffect.has(q.importId) && <><br />superseded import</>}</td><td>{q.reason}</td><td className="wrap">{q.rawFields.join(', ')}</td></tr>)}</tbody></table>
           </div>
         </section>
       )}
