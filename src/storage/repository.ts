@@ -187,7 +187,7 @@ export function createRepository(idb: IDBFactory | undefined, options: Repositor
           identitySchemaVersion: draft.mapping.identitySchemaVersion, occurrenceCount: draft.occurrences.length, quarantineCount: draft.quarantine.length,
           revision, importedAt: now, assetContexts: draft.assetContexts}
         // Only the interpretations in effect describe the case: a superseded mapping's asset context is history, not identity.
-        const contexts = [...new Set(effectiveImports([...prior, record]).flatMap(i => i.assetContexts))]
+        const contexts = [...new Set(effectiveImports([...prior, record]).flatMap(i => i.assetContexts ?? []))]
         await put('cases', {caseId: id, name: existing?.name ?? caseName!.trim(), assetContexts: contexts, revision, importCount: (existing?.importCount ?? 0) + 1,
           createdAt: existing?.createdAt ?? now, updatedAt: now, schemaVersion: 1} satisfies CaseRecord)
         if (!hasSource) {

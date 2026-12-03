@@ -137,13 +137,16 @@ export function IntakeScreen({repo, storage, file, target, onCancel, onSaved}: P
                 {problem.kind === 'retry' && <button type="button" onClick={save} disabled={!canSave}>Retry</button>}
               </div>
             )}
-            {reloaded && <p role="status" className="status">{reloaded}</p>}
-            {already && (
-              <div role="status" className="status">
-                <p>{already}</p>
-                {target && <button type="button" onClick={onCancel}>Back to {target.caseName}</button>}
-              </div>
-            )}
+            {/* One live region that is mounted before its text arrives, so a screen reader announces the notice. */}
+            <div role="status" aria-live="polite">
+              {reloaded && <p className="status">{reloaded}</p>}
+              {already && (
+                <div className="status">
+                  <p>{already}</p>
+                  {target && <button type="button" onClick={onCancel}>Back to {target.caseName}</button>}
+                </div>
+              )}
+            </div>
           </section>
         </>
       )}

@@ -69,3 +69,11 @@ test('review B2: a record that is only an empty quoted field is a row, not a bla
   assert.ok(r.ok)
   assert.deepEqual(r.records.map(x => [x.line, x.fields[0]]), [[1, 'a'], [2, ''], [3, 'x'], [5, 'y']], 'blank physical lines are skipped, the quoted empty record is kept')
 })
+
+test('recheck MA1: a quoted empty value that ends the file without a final newline is still a row', () => {
+  for (const [text, expected] of [['a\n""', [['a'], ['']]], ['a\n""\n', [['a'], ['']]], ['a,b\n"",""', [['a', 'b'], ['', '']]], ['a\nx\n""', [['a'], ['x'], ['']]]] as const) {
+    const r = parseCsv(enc(text))
+    assert.ok(r.ok, JSON.stringify(text))
+    assert.deepEqual(r.records.map(x => x.fields), expected, JSON.stringify(text))
+  }
+})

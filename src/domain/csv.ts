@@ -58,6 +58,6 @@ export function scanCsv(text: string): CsvResult {
     field += c; i++
   }
   if (quoted) return {ok: false, error: `A quoted value that starts on line ${quoteLine} never closes.`}
-  if (field !== '' || fields.length > 0) endRecord()
+  if (field !== '' || fields.length > 0 || sawQuote) endRecord()
   return {ok: true, records}
 }

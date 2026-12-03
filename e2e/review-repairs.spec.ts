@@ -1,5 +1,5 @@
 import {test, expect} from '@playwright/test'
-import {EVIDENCE, SAMPLE, addToCase, axe, chooseNew, createCase, csv, mapSmall, saveButton} from './support.ts'
+import {EVIDENCE, addToCase, axe, chooseNew, createCase, csv, mapSmall, saveButton} from './support.ts'
 
 const ROWS = 'A1,2026-03-15,7.6\nA5,2026-03-15,7.4'
 
@@ -87,4 +87,29 @@ test('review m1: a case screen left open in a tab that is now out of date says s
   await a.screenshot({path: `${EVIDENCE}/p03-review-repairs-reloaded-320.png`, fullPage: true})
 })
 
-void SAMPLE
+test('recheck m3 and m4: the stale-tab rejection and reloaded states keep 44 px targets at 320 px, and the reload notice appears inside a live region that was already there', async ({context}) => {
+  const a = await context.newPage()
+  await a.setViewportSize({width: 320, height: 800})
+  await a.goto('/desk')
+  await createCase(a, csv(ROWS, 'base.csv'))
+  const b = await context.newPage()
+  await b.setViewportSize({width: 320, height: 800})
+  await b.goto('/desk')
+  await b.getByRole('button', {name: /^Open base/}).click()
+  await addToCase(b, csv('A1,2026-03-20,7.1', 'more.csv'))
+  await mapSmall(b)
+  await addToCase(a, csv('A1,2026-03-21,7.2', 'a-more.csv'))
+  await mapSmall(a)
+  await saveButton(a).click()
+  await expect(a.getByText('Saved on this device · rev 2')).toBeVisible()
+  await saveButton(b).click()
+  await expect(b.getByRole('alert').filter({hasText: 'Not saved'})).toBeVisible()
+  const under = (page: typeof a) => page.evaluate(() => [...document.querySelectorAll('button, .linkish')].map(el => ({t: (el.textContent ?? '').trim().slice(0, 30), h: el.getBoundingClientRect().height})).filter(x => x.h > 0 && x.h < 43.5))
+  expect(await under(b), 'stale-tab state').toEqual([])
+  const liveBefore = await b.locator('[role=status][aria-live=polite]').count()
+  expect(liveBefore).toBeGreaterThan(0)
+  await b.getByRole('button', {name: 'Reload case and retry'}).click()
+  await expect(b.getByText(/^Reloaded: this case is now at revision 2/)).toBeVisible()
+  expect(await b.locator('[role=status][aria-live=polite]').filter({hasText: 'Reloaded: this case is now at revision 2'}).count(), 'the notice sits inside a live region').toBe(1)
+  expect(await under(b), 'reloaded state').toEqual([])
+})
