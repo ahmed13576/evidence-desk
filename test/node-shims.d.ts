@@ -22,6 +22,11 @@ declare module 'node:assert/strict' {
 }
 declare module 'node:fs' {
   export function readFileSync(path: string | URL): Uint8Array
+  export function writeFileSync(path: string, data: string): void
+  export function appendFileSync(path: string, data: string): void
+}
+declare module 'node:child_process' {
+  export function execFileSync(file: string, args: string[], options?: {encoding: 'utf8'; cwd?: string}): string
 }
 declare module 'node:http' {
   interface Address {port: number}

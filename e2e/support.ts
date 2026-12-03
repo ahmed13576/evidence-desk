@@ -68,3 +68,37 @@ export async function createCase(page: Page, file: ReturnType<typeof csv>, asset
   await saveButton(page).click()
   await expect(page.getByText('Saved on this device · rev 1')).toBeVisible()
 }
+
+/** Generic column mapping for any fixture. Fills mapping, unit, type, date format, actor and the confirmation. */
+export async function mapBy(page: Page, m: {point: string; date: string; value: string; asset?: string; entered?: string}) {
+  await page.getByLabel('Point label column', {exact: true}).selectOption(m.point)
+  await page.getByLabel('Measurement date column', {exact: true}).selectOption(m.date)
+  await page.getByLabel('Value column', {exact: true}).selectOption(m.value)
+  if (m.asset) await page.getByLabel('Asset context column', {exact: true}).selectOption(m.asset)
+  if (m.entered) await page.getByLabel('Or enter the asset context for every row').fill(m.entered)
+  await page.getByLabel('How units are read', {exact: true}).selectOption('mm')
+  await page.getByLabel('Measurement type', {exact: true}).fill('UT thickness')
+  await page.getByLabel('Year-month-day').check()
+  await page.getByLabel(/^Saved by/).fill('A. Reviewer')
+  await page.getByLabel('I have checked how these columns, dates and units are read').check()
+}
+
+const fx = (n: string) => decode(`../fixtures/csv/SYNTHETIC-${n}.csv`)
+export const CASES = {wbt: 'pudar-wbt-s6', p17: 'SYNTHETIC-p17-sheet-01', quarantine: 'SYNTHETIC-malformed-rows', longIds: 'SYNTHETIC-long-ids'}
+/** Saves the four finish-gate cases through the real intake path, one at a time, and ends on the Cases screen. */
+export async function seedCases(page: Page) {
+  const steps: [string, Parameters<typeof mapBy>[1]][] = [
+    [SAMPLE, {point: 'Grid_Position', date: 'Measurement_Date', value: 'Measured_Thickness_mm', asset: 'Tank'}],
+    [fx('p17-sheet-01'), {point: 'panel', date: 'date', value: 'thickness_mm', entered: 'Synthetic panel set'}],
+    [fx('malformed-rows'), {point: 'panel', date: 'date', value: 'thickness_mm', entered: 'Synthetic panel set'}],
+    [fx('long-ids'), {point: 'point', date: 'date', value: 'value', asset: 'asset'}]]
+  for (const [file, m] of steps) {
+    await page.getByLabel('Choose a CSV register').setInputFiles(file)
+    await expect(page.getByRole('heading', {name: 'Confirm how this register is read'})).toBeVisible()
+    await mapBy(page, m)
+    await expect(saveButton(page)).toBeEnabled()
+    await saveButton(page).click()
+    await expect(page.getByText(/Saved on this device · rev 1/)).toBeVisible()
+    await page.getByRole('button', {name: 'Back to cases'}).click()
+  }
+}

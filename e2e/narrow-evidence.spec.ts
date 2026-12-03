@@ -1,21 +1,9 @@
 import {test, expect} from '@playwright/test'
 import type {Page} from '@playwright/test'
-import {EVIDENCE, SAMPLE, axe, csv, decode, noOverflow, saveButton} from './support.ts'
+import {EVIDENCE, SAMPLE, axe, csv, decode, mapBy, noOverflow, saveButton} from './support.ts'
 
 const P17 = decode('../fixtures/csv/SYNTHETIC-p17-sheet-01.csv')
 
-async function mapBy(page: Page, m: {point: string; date: string; value: string; asset?: string; entered?: string; record?: string}) {
-  await page.getByLabel('Point label column', {exact: true}).selectOption(m.point)
-  await page.getByLabel('Measurement date column', {exact: true}).selectOption(m.date)
-  await page.getByLabel('Value column', {exact: true}).selectOption(m.value)
-  if (m.asset) await page.getByLabel('Asset context column', {exact: true}).selectOption(m.asset)
-  if (m.entered) await page.getByLabel('Or enter the asset context for every row').fill(m.entered)
-  await page.getByLabel('How units are read', {exact: true}).selectOption('mm')
-  await page.getByLabel('Measurement type', {exact: true}).fill('UT thickness')
-  await page.getByLabel('Year-month-day').check()
-  await page.getByLabel(/^Saved by/).fill('A. Reviewer')
-  await page.getByLabel('I have checked how these columns, dates and units are read').check()
-}
 const horizontallyVisible = (page: Page, selector: string) => page.$$eval(selector, els => els.length > 0 && els.every(e => {
   const r = e.getBoundingClientRect()
   return r.left >= 0 && r.right <= innerWidth + 0.5
