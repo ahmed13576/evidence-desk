@@ -135,3 +135,40 @@ kiro.dev/events (rendered; quoted text and retrieval time in `evidence/deadline-
 
 ### 6.7 Tool availability
 No `humanizer` skill exists in this session (explicit `load_resource` refused; filesystem search found none). Prose was not run through it.
+
+## 7. Cloud closeout run, 2026-12-03. Observed results
+Session: Kiro Web cloud, Vibe mode, orchestrator Claude Opus 5.5. Git root `/projects/sandbox/evidence-desk` (the workspace root `/projects/sandbox` is not a Git checkout). Branch `fix/phase00-local-reconciliation`, HEAD `0e87f50ece3f03e38d01cdf8195206d0eed5f52a` at start, clean tree. Raw outputs: `evidence/closeout/`.
+
+### 7.1 Node 24 suite and GSD
+Node v24.22.1, npm 11.4.2 (selected explicitly; the sandbox default is v22.23.4). `node --test`: 14 tests, 14 pass, exit 0 (`evidence/closeout/node24-suite.txt`). That count includes the nine hook-helper tests, among them the new sibling-repository case, so the Bash behavior suite now has a Linux run. `node test/gsd-kiro-compatibility.cjs`: PASS, exit 0. `runtime-identity`: `@opengsd/gsd-core` 1.19.0. `query roadmap.analyze`: phases 1 to 7, exit 0. `.planning/config.json` keeps `runtime kiro`, `resolve_model_ids omit`, `model_profile inherit`, `parallelization false` (`evidence/closeout/gsd-checks.txt`). The compatibility suite still pins the four unsupported converter errors; its pass does not certify installation or artifact staging. `init execute-phase` and `init verify-work` in the synthetic scratch project return empty `executor_model` and `verifier_model`; no model ID is invented by GSD.
+
+### 7.2 Personal agent definitions and named dispatch
+The cloud cache `user/agents/` holds 35 definitions; js-yaml parses all 35 frontmatters, and the three repaired files are byte-identical to the repository copies with `tools: ["read","write","shell","@mcp"]`. The `run_workflow` agent catalog lists all three as `(cloud)`, so the platform reports the personal definition as the source. Packets C01 to C06 were saved before dispatch.
+| Packet | Route | Run | Result |
+|---|---|---|---|
+| C01 | `agent://gsd-verifier` | wf_a357cf26e3a4d22f | `PROBE-OK gsd-verifier 0e87f50` |
+| C02 | `agent://gsd-code-reviewer` | wf_b7f36f83af29aca1 | `PROBE-OK gsd-code-reviewer 0e87f50` |
+| C03 | `agent://gsd-code-fixer` | wf_2da3f8d88859f4d2 | `PROBE-OK gsd-code-fixer 0e87f50` |
+| C05 | `agent://gsd-executor`, synthetic scratch | wf_1396d3d209aee321 | `EXEC-OK 4132d48`: two tasks, red then green each, 5 commits on a branch it created, final 3 pass 0 fail (re-run by the orchestrator: 3 pass, 0 fail). It reported that `advance-plan`, `update-progress` and `requirements.mark-complete` did not apply to the synthetic file formats |
+| C06 | `agent://gsd-verifier`, synthetic scratch | wf_00b949e46bd905eb | `VERIFY-PASSED`, 5 of 5 must-haves; ran `node --test` itself (3 pass, 0 fail, Node 24.22.1) and the purity grep. It reported that native `verify.key-links` gave a false negative for an extensionless `require` and checked that link by hand. It wrote only `01-VERIFICATION.md` in the scratch project |
+
+The launcher reported model `claude-opus-5.5`, effort medium, for every step. Each agent said its own model was not observable. Each probe listed `fs_write`, `execute_bash` and other write tools among its tools and modified nothing (tree unchanged at `0e87f50`).
+
+### 7.3 Permissions and the scratch canary
+The configured policy is `/projects/.kiro/settings/permissions.yaml`: deny `fs_write` on permission files, deny `fs_read` on nine outer-container paths. The workspace `permissions.json` and `permissions.yaml` under `/projects/sandbox/.kiro/settings/` are empty. No permission setting was changed.
+- Parent, file-read tool on `/var/lib/docker/evidence-desk-canary-nonexistent.txt`: refused, citing that rule and file.
+- Children C01 to C03, same call: each reports the same refusal.
+- Parent, shell `ls -d /var/lib/docker`: succeeds. The deny rule binds the file tools; it does not stop shell access to that path. It is not a filesystem boundary for shell commands.
+- C04 (`agent://gsd-code-reviewer`, wf_abf87c39fc9340fc): wrote `/projects/sandbox/.scratch-canary-2026-12-03/reviewer-canary.txt` with `fs_write`, no refusal, read back `CANARY gsd-code-reviewer 2026-12-03`.
+Consequence: reviewers can write and run shell. Review independence rests on bounded packets and serialized file ownership by the orchestrator, not on enforced isolation. No security isolation is claimed.
+
+### 7.4 Saved-file hook, real trigger
+The personal source-edit hook is present with `enabled: false`. A content-identical save of `test/replay.test.mjs` through the Kiro write tool produced no observable run from the repository hook: it loads relative to the workspace root, and its fixed `./scripts/...` path does not exist under `/projects/sandbox`, so it fails closed. A focused workspace-scoped hook was then created at `/projects/sandbox/.kiro/hooks/evidence-desk-tests-after-save.json` (copy: `evidence/closeout/hook-config-workspace-parent.json`): matcher limited to `^/projects/sandbox/evidence-desk/(src|test|tests)/...`, a fixed absolute path to this checkout's helper, Node 24 on PATH, no discovery. The helper's own Git-root check still refuses any other repository. A no-op `str_replace` on `test/replay.test.mjs` then triggered it in the same session (`evidence/closeout/hook-trigger-postfilesave.log`):
+`hook-start 2026-12-03T14:31:53Z cwd=/projects/sandbox config=/projects/sandbox/.kiro/hooks/evidence-desk-tests-after-save.json`, `repo=/projects/sandbox/evidence-desk saved=/projects/sandbox/evidence-desk/test/replay.test.mjs node=v24.22.1`, `npm test` ran `node --test` with 14 tests, 14 pass, `hook-exit=0`.
+One source is active in this workspace layout. The repository hook stays for repository-rooted workspaces. The workspace hook file lives outside the repository; whether `/projects/sandbox/.kiro` persists into later sessions is not observable from here.
+
+### 7.5 Not verified in this run
+Native Windows dialogs and print, real 200% zoom, screen reader, touch, a physical device, headless kiro-cli, `orchestrator-worktree` isolation, installation or artifact staging (unsupported by design), upstream certification of the patched engine.
+
+### 7.6 Disclosure
+While listing `/projects/.kiro/settings/`, the orchestrator printed `mcp.json` into its own tool output. That file contains session gateway tokens for MCP connections. They were not written to any file, committed or sent anywhere. The owner may wish to revoke or let them expire.

@@ -13,23 +13,23 @@ This section is the only statement of what is authorized in this repository. Oth
 **Authorization log** (owner instructions, newest last; each line is the owner's scope, not mine):
 1. 2026-12-02, first run: execute only Phase 00 (cloud readiness, design and planning preflight). Planning and design artifacts only. Commit on a session feature branch. No merge, no local-fallback change.
 2. 2026-12-02, second run: complete and verify all Phase 00 gates; publish only `kiro/phase-00-planning`; incorporate ce7561e; never set runtime claude.
-3. 2026-12-02, third run (this one): finish Phase 00 only, do not start Phase 01. Added: (a) GitLab MR-changes docs and GOV.UK question-page guidance accepted as interaction-research references only (D26); (b) two disposable non-production synthetic interactive layout prototypes inside the Phase 00 evidence area, plus the confirmed starter accessibility repairs only (D27); (c) document and research tasks allowed in Phase 00, vertical user workflows required in implementation phases (D28); (d) focused repairs to the GSD adapter and config, the project hook and cloud-agent definitions (D29); (e) one more focused independent review cycle with repair and recheck of its blockers; (f) the R7.4 amendment (D25); (g) push only the session branch.
+3. 2026-12-02, third run: finish Phase 00 only, do not start Phase 01. Added: (a) GitLab MR-changes docs and GOV.UK question-page guidance accepted as interaction-research references only (D26); (b) two disposable non-production synthetic interactive layout prototypes inside the Phase 00 evidence area, plus the confirmed starter accessibility repairs only (D27); (c) document and research tasks allowed in Phase 00, vertical user workflows required in implementation phases (D28); (d) focused repairs to the GSD adapter and config, the project hook and cloud-agent definitions (D29); (e) one more focused independent review cycle with repair and recheck of its blockers; (f) the R7.4 amendment (D25); (g) push only the session branch.
+4. 2026-12-03, cloud closeout run (current): get the project operational for Phase 01. First the bounded setup and Phase 00 closeout; then, only if its gates pass, execute Phase 01 and stop before Phase 02. This supersedes the earlier PHASE 00 ONLY and PLAN ONLY restrictions for that scope. Owner decisions in the same instruction: keep the full product scope and do not cut it for the contest (D31); keep TypeScript/React and browser IndexedDB and choose only the tooling Phase 01 needs (D32); policy B for R7.4 accepted, with no new broad review rounds (D25); historical packets P04 to P06 accepted as a disclosed evidence gap (D33). Session branch: `fix/phase00-local-reconciliation`.
 
-**Currently authorized**
-- Read, research, and write planning documents under `.planning/` and `docs/`.
-- The Phase 00 prototypes under `.planning/phases/00-product-and-interaction-contract/prototypes/`, synthetic data only.
-- The two starter repairs in `src/browser.mjs`, `src/replay.mjs` and `style.css`, with their tests.
-- The adapter, config, hook and agent-definition repairs listed in item 3(d). Local Windows Kiro installation untouched.
-- Commits on `kiro/phase-00-planning`, and a plain push of that branch only.
-- Scratch GSD probes under `/projects/sandbox/.scratch-gsd/` with synthetic scope.
-- Read-only checks of permissions.
+**Currently authorized (item 4)**
+- Phase 00 closeout: setup repairs that are ordinary and reversible, readiness probes, a scratch canary inside a named disposable folder, one focused closeout review, SUMMARY and LEARNINGS when the gates pass.
+- Phase 01 (receive and recover a case) end to end: context, research, plan, plan check, implementation, real browser verification, review, repair and recheck, summary and learnings.
+- The dependencies Phase 01 needs, installed into this repository (`package.json` and lockfile).
+- Commits on `fix/phase00-local-reconciliation` and a plain push of that branch. A pull request from it is allowed; merging is not.
+- Scratch GSD probes with synthetic scope under `/projects/sandbox/.scratch-*`.
 
 **Not authorized** (each needs a new, explicit owner instruction)
-- Phase 01 or any later phase, and any product implementation, including "just testing orchestration" on a real phase.
-- Installing dependencies or a competing GSD framework, running an installer, or setting runtime claude.
+- Phase 02 or any later phase, Phase 07, and milestone cleanup.
+- A competing GSD framework, an installer run, or runtime claude.
 - Editing permissions, sandbox settings or `permissions.*`, or bypassing a protection failure.
-- Merging into `main`, force-pushing, deleting branches or files, history rewrites, deployment, publication of private inspection records, or paid provider calls.
+- Merging into `main`, force-pushing, deleting user files or branches, history rewrites, deployment, publication of private inspection records, or paid provider calls.
 - Treating an `init` success as end-to-end orchestration.
+- Any safety, compliance or FlawCheck integration claim.
 
 **Cloud-only persistence rule.** Planning artifacts are committed on the session branch (`commit_docs: true`). The local Windows fallback keeps its own no-planning-commits preference and is not changed.
 

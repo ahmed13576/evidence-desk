@@ -34,12 +34,19 @@
 ## Phase 00 completion decisions — 2026-12-02 (owner instructions of the completion run)
 | ID | Decision | Reason and consequence |
 |---|---|---|
-| D25 | **Policy B, confirmed 2026-12-03:** only relevant evidence or mapping changes make a return stale. Decisions and identity-review items alone do not. Snapshot contains evidence and mapping dependencies only | Owner delegated the decision to the local reviewer. Supersedes the unapproved widening from rounds 5-8. Wrong-case/point rejection, identity readiness blockers, stale-write rejection and explicit review remain mandatory. R7.4, design and LC section 4 reconciled; independent recheck pending |
+| D25 | **Policy B, confirmed 2026-12-03:** only relevant evidence or mapping changes make a return stale. Decisions and identity-review items alone do not. Snapshot contains evidence and mapping dependencies only | Owner delegated the decision to the local reviewer, and accepted the result in the 2026-12-03 closeout instruction. Supersedes the unapproved widening from rounds 5-8. Wrong-case/point rejection, identity readiness blockers, stale-write rejection and explicit review remain mandatory. R7.4, design and LC section 4 reconciled; independent local review passed (00-LOCAL-POLICY-B-REVIEW.md, including V01 and V02) |
 | D26 | GitLab merge-request changes docs and GOV.UK question-page guidance are **interaction-research references only**, not infrastructure or branding. Folio character and the Apple/Emil/frontend contract stay | Owner decision. Licences and URLs verified in 00-DESIGN-REFERENCES.md |
 | D27 | Two disposable synthetic layout prototypes are authorized **inside the Phase 00 evidence area only**, plus confirmed starter accessibility repairs. This does not authorize Phase 01 product code | Owner decision. Result and choice in 00-PROTOTYPE-RESULTS.md |
 | D28 | Phase 00 may use document and research tasks. Implementation phases must use vertical user workflows | Owner decision; supersedes the open question A11 |
 | D29 | Focused repairs to the GSD adapter/config, project hook and cloud agent definitions are authorized, without installing a competing framework, weakening permissions, bypassing protection or setting runtime claude. The local Windows installation is untouched | Owner decision |
 | D30 | One execution-policy section in STATE.md is the only statement of what is authorized. Other documents point to it | Removes conflicting copies (runbook header, CLOUD-START, PROJECT constraints) |
+
+## Closeout decisions — 2026-12-03 (owner instruction of the cloud closeout run)
+| ID | Decision | Reason and consequence |
+|---|---|---|
+| D31 | Keep the complete agreed product scope (Phases 01 to 06 plus the Phase 07 pilot boundary). Do not cut the product to meet the contest deadline, and do not describe an unfinished product as complete. Phase 01 is the first bounded implementation slice, not a reduction of release scope | Closes the release-cut question (matrix A12). Options B and C in 00-DEADLINE-AND-RELEASE-CUT.md are not applied. The deadline is kept as a date (2026-12-04 14:00 PT); hours-remaining figures in older notes are historical |
+| D32 | Keep the documented TypeScript/React direction with browser IndexedDB storage. Phase 01 adds only the tooling it needs and preserves the starter replay and data behavior | Closes the toolchain question (matrix G10). No stack switch to save effort |
+| D33 | Historical delegation packets P04 to P06 are unavailable. This is a disclosed evidence gap, not a functional blocker. They are never re-typed or described as recovered. Every new packet is saved before dispatch | Closes matrix D3 and I12 as an accepted gap |
 
 ## Open inputs for later work
 - IDE 1.4.154 confirmed; separate headless CLI availability, harness, available models and version-matched tool schemas remain to establish.

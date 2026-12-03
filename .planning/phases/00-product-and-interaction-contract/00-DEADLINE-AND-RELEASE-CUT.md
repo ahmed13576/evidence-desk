@@ -1,5 +1,7 @@
 # Phase 00 deadline check and release cut
-Recorded 2026-12-02 19:35 UTC; the deadline source was retrieved at 20:18 UTC, so the time left is stated at 20:18 UTC (49 h 41 min). This is a **proposal for the owner**. It does not reduce the agreed product scope. Scope changes are made only by the owner, in writing, in ROADMAP.md.
+**Owner decision, 2026-12-03 (D31):** keep the complete agreed scope; none of options A, B or C below is applied as a scope cut, and nothing unfinished is described as complete. Phase 01 is the first bounded implementation slice. The deadline is kept as a date: **2026-12-04, 2:00 pm Pacific (22:00 UTC)**. The hours-remaining figures below were computed on 2026-12-02 and are historical.
+
+Recorded 2026-12-02 19:35 UTC; the deadline source was retrieved at 20:18 UTC. This was a proposal for the owner and did not reduce the agreed product scope.
 
 ## The official deadline
 | Fact | Value | Source and how it was verified |

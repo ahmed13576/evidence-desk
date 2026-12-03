@@ -1,0 +1,135 @@
+PASS: Kiro identity, paths, slash syntax, phases 1-7, project agents (clean HOME), config mutations, omitted model IDs, unknown-runtime refusal, reserved phase 0, descriptor validator pin and artifact-layout refusal. Temp fixtures (created by this test only, never deleted by it) are under /tmp
+compat exit=0
+{
+  "packageName": "@opengsd/gsd-core",
+  "version": "1.19.0"
+}
+identity exit=0
+{
+  "milestones": [],
+  "phases": [
+    {
+      "number": "1",
+      "name": "Receive and recover a case",
+      "goal": "Import, confirm units/mapping and reopen the same evidence",
+      "mode": null,
+      "depends_on": "Phase 00",
+      "plan_count": 0,
+      "summary_count": 0,
+      "has_context": false,
+      "has_research": false,
+      "disk_status": "no_directory",
+      "roadmap_complete": false,
+      "context_read_error": null,
+      "context_scope": "complete"
+    },
+    {
+      "number": "2",
+      "name": "Compare revisions",
+      "goal": "Linked comparison, history and raw sources explain a selected change",
+      "mode": null,
+      "depends_on": "Phase 1",
+      "plan_count": 0,
+      "summary_count": 0,
+      "has_context": false,
+      "has_research": false,
+      "disk_status": "no_directory",
+      "roadmap_complete": false,
+      "context_read_error": null,
+      "context_scope": "complete"
+    },
+    {
+      "number": "3",
+      "name": "Resolve with evidence",
+      "goal": "Append decisions and reconstruct recorded revisions",
+      "mode": null,
+      "depends_on": "Phase 2",
+      "plan_count": 0,
+      "summary_count": 0,
+      "has_context": false,
+      "has_research": false,
+      "disk_status": "no_directory",
+      "roadmap_complete": false,
+      "context_read_error": null,
+      "context_scope": "complete"
+    },
+    {
+      "number": "4",
+      "name": "Close a field request",
+      "goal": "Issue a request and review returned observations",
+      "mode": null,
+      "depends_on": "Phase 3",
+      "plan_count": 0,
+      "summary_count": 0,
+      "has_context": false,
+      "has_research": false,
+      "disk_status": "no_directory",
+      "roadmap_complete": false,
+      "context_read_error": null,
+      "context_scope": "complete"
+    },
+    {
+      "number": "5",
+      "name": "Issue a reproducible handoff",
+      "goal": "Export and restore an evidence-complete case",
+      "mode": null,
+      "depends_on": "Phase 4",
+      "plan_count": 0,
+      "summary_count": 0,
+      "has_context": false,
+      "has_research": false,
+      "disk_status": "no_directory",
+      "roadmap_complete": false,
+      "context_read_error": null,
+      "context_scope": "complete"
+    },
+    {
+      "number": "6",
+      "name": "Release evidence and craft",
+      "goal": "Verified complete standalone user journey",
+      "mode": null,
+      "depends_on": "Phase 5",
+      "plan_count": 0,
+      "summary_count": 0,
+      "has_context": false,
+      "has_research": false,
+      "disk_status": "no_directory",
+      "roadmap_complete": false,
+      "context_read_error": null,
+      "context_scope": "complete"
+    },
+    {
+      "number": "7",
+      "name": "FlawCheck supervised pilot",
+      "goal": "Verified receiving import and supervised field exercise",
+      "mode": null,
+      "depends_on": "Phase 6 and approved external inputs",
+      "plan_count": 0,
+      "summary_count": 0,
+      "has_context": false,
+      "has_research": false,
+      "disk_status": "no_directory",
+      "roadmap_complete": false,
+      "context_read_error": null,
+      "context_scope": "complete"
+    }
+  ],
+  "phase_count": 7,
+  "completed_phases": 0,
+  "total_plans": 0,
+  "total_summaries": 0,
+  "progress_percent": 0,
+  "progress_scope": "complete",
+  "current_phase": null,
+  "next_phase": "1",
+  "checkbox_conflict": [],
+  "missing_phase_details": null,
+  "scope": "complete"
+}roadmap exit=0
+{
+  "runtime": "kiro",
+  "resolve_model_ids": "omit",
+  "model_profile": "inherit",
+  "commit_docs": true,
+  "parallelization": false
+}

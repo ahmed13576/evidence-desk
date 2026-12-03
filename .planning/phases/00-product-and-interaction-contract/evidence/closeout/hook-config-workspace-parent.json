@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Evidence Desk tests after source save",
+      "trigger": "PostFileSave",
+      "description": "Workspace-parent hook for the nested Evidence Desk checkout: fixed absolute helper path (no discovery), Node 24, helper refuses saves from any other Git root. Logs to a disposable scratch folder.",
+      "matcher": "^/projects/sandbox/evidence-desk/(?:src|test|tests)/.*\\.(?:[cm]?[jt]s|[jt]sx)$",
+      "action": {
+        "type": "command",
+        "command": "{ echo \"hook-start $(date -u +%FT%TZ) cwd=$(pwd) config=/projects/sandbox/.kiro/hooks/evidence-desk-tests-after-save.json\"; PATH=/root/.nvm/versions/node/v24.22.1/bin:$PATH bash /projects/sandbox/evidence-desk/scripts/run-tests-for-saved-file.sh; echo \"hook-exit=$?\"; } >> /projects/sandbox/.scratch-hook-2026-12-03/hook.log 2>&1",
+        "timeout": 120
+      }
+    }
+  ]
+}
