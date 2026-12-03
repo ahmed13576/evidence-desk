@@ -16,7 +16,7 @@ Use Node 24 or newer. From this folder run `npm test`, then `npm start` and open
 
 ## Planning revision: Evidence Desk
 
-The expanded direction is a connected inspection evidence workspace: compare register revisions, investigate a changed point, request a field response, review the return and restore a reproducible handoff. **This revision is planning-only. The runnable starter above is unchanged.**
+The expanded direction is a connected inspection evidence workspace: compare register revisions, investigate a changed point, request a field response, review the return and restore a reproducible handoff. **Status 2026-12-03:** Phase 01 (receive and recover a case) is implemented and verified in a cloud sandbox: run `npm run build`, then `npm start`, and open http://127.0.0.1:4173/desk. It imports one supported CSV with explicit mapping, units and context, saves it locally in IndexedDB, and reopens it. Comparing revisions, review decisions, field requests, handoff export and restore, and FlawCheck are not built. The starter replay and register pages are unchanged. Native dialog, zoom, print, screen reader and touch checks and owner acceptance testing have not been done. See `.planning/phases/01-receive-and-recover-a-case/01-VERIFICATION.md`.
 
 ## Where to start
 
