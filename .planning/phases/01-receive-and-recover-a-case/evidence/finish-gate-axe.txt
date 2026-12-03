@@ -1,4 +1,4 @@
-Axe (@axe-core/playwright) at tested revision 793fbb31c1a010c2eebcb07458b27b34fa7d0504
+Axe (@axe-core/playwright) at tested revision cecc0eee39f7c0153d48d1f4e53dd466c0a5e7d9
 cases 320px: 0 violations (serious/critical: 0)
 cases 1440px: 0 violations (serious/critical: 0)
 intake 320px: 0 violations (serious/critical: 0)
