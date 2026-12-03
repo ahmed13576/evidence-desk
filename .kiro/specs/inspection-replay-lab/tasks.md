@@ -1,7 +1,8 @@
 # Evidence Desk tasks — planning revision
-All tasks are unchecked. The existing starter is a baseline, not completion evidence for these expanded tasks. What is authorized is stated only in the Execution policy section of .planning/STATE.md. Reconcile task IDs with native GSD phase plans before execution; do not maintain divergent completion states.
+T00 is checked (2026-12-03, Phase 00 closed); the others are unchecked. The existing starter is a baseline, not completion evidence for these expanded tasks. What is authorized is stated only in the Execution policy section of .planning/STATE.md. Reconcile task IDs with native GSD phase plans before execution; do not maintain divergent completion states.
 
-- [ ] T00. Confirm product, interaction and execution contracts (Phase 00)
+- [x] T00. Confirm product, interaction and execution contracts (Phase 00)
+  - 2026-12-03: closed. Evidence: .planning/phases/00-product-and-interaction-contract/00-SUMMARY.md, 00-EXIT-MATRIX.md section H (none open), 00-CLOSEOUT-RECHECK.md PASS.
   - Read supplied design skills through DESIGN-CONTRACT; inspect two permitted reference screens.
     - 2026-12-02: interaction specification added to DESIGN-CONTRACT. Reference pair accepted by the owner as interaction research only (D26); observations and verified licences in 00-DESIGN-REFERENCES.md.
   - Evaluate two desk layouts against find-change, inspect-source and issue-request tasks with disposable interactive synthetic prototypes inside Phase 00 (owner authorization D27; not Phase 01 code).

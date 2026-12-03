@@ -1,5 +1,5 @@
 # Evidence Desk roadmap
-All phases below are **proposed / not executed**. This is a standalone milestone; these numbers do not continue Nebuis phases.
+Phase 00 is closed (2026-12-03). Phases 01 onward are not yet complete; Phase 01 is authorized in STATE item 4. This is a standalone milestone; these numbers do not continue Nebuis phases.
 Kiro task IDs T00–T07 correspond to phases 00–07.
 
 | Phase | User-visible outcome | Dependencies | Required exit evidence |
@@ -34,7 +34,7 @@ Preserve these goals when reconciling with the installed runtime. Plans are not 
 2. Two disposable synthetic layout prototypes built and measured inside Phase 00 (not product code, not reused in Phase 01); no product prototype, and no native GSD run on real phases, recorded.
 3. Matching verification and review evidence exists at the final tested revision.
 **Plans**: 1 plan — 00-01-PLAN.md (orchestrator-written; native GSD reserves phase 0, see D15)
-**Status 2026-12-02**: in progress. Preflight, lifecycle/interaction contract, interactive prototype comparison (revision-led chosen), reference research and independent reviews are recorded under phases/00-product-and-interaction-contract/. Closure state: see 00-EXIT-MATRIX.md and STATE.
+**Status 2026-12-03**: closed; see 00-SUMMARY.md. Earlier status, 2026-12-02: in progress. Preflight, lifecycle/interaction contract, interactive prototype comparison (revision-led chosen), reference research and independent reviews are recorded under phases/00-product-and-interaction-contract/. Closure state: see 00-EXIT-MATRIX.md and STATE.
 
 ### Phase 1: Receive and recover a case
 **Goal**: Import, confirm units/mapping and reopen the same evidence
@@ -107,7 +107,7 @@ Preserve these goals when reconciling with the installed runtime. Plans are not 
 **Plans**: TBD — planning only
 
 ## Phases
-- [ ] **Phase 00: Product and interaction contract** — planning preflight
+- [x] **Phase 00: Product and interaction contract** — planning preflight (closed 2026-12-03, 00-SUMMARY.md)
 - [ ] **Phase 1: Receive and recover a case** — supported CSV and durable case
 - [ ] **Phase 2: Compare revisions** — linked comparison desk
 - [ ] **Phase 3: Resolve with evidence** — cited decisions and recorded history

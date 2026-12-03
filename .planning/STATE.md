@@ -1,11 +1,11 @@
 # Inspection Replay Lab state
-Updated: 2026-12-03 (Kiro Web cloud session, closeout run; execution policy item 4). **Status: Phase 00 closeout in progress. The focused closeout review (00-CLOSEOUT-REVIEW.md) returned NEEDS_CHANGES with 2 blockers and 3 majors; repairs applied, recheck of those findings pending. Phase 01 has not started.**
+Updated: 2026-12-03 (Kiro Web cloud session, closeout run; execution policy item 4). **Status: Phase 00 closed (00-SUMMARY.md; closeout review NEEDS_CHANGES 2/3, repaired, recheck PASS at 87fe1c5). Phase 01 in progress: context, research and plan drafted (a context draft was committed in 87fe1c5 before closure, with no work claimed).**
 Mode: Phase 00 closeout, then Phase 01 if the closeout gates pass (item 4 below)
 Milestone: Evidence Desk — closed inspection evidence lifecycle
 Baseline: main @ 79e42716da5a23c5e355fd75c03e64166f70e1c0. This run started from `0e87f50` on `fix/phase00-local-reconciliation`.
 Session branch: `fix/phase00-local-reconciliation` (not merged to main). The earlier session branch `kiro/phase-00-planning` is historical.
 Tested/final revision: the SHA reported with the final status message. A commit cannot contain its own hash, so STATE names the **last committed SHA before this file's final edit** in the "Revision log" below.
-Current phase: 00 — product and interaction contract, closing. Next: 01 — receive and recover a case.
+Current phase: 01 — receive and recover a case (in progress). Phase 00 closed 2026-12-03.
 
 ## Execution policy (single source of truth)
 This section is the only statement of what is authorized in this repository. Other documents point here and must not restate it. If this section and another file disagree, this section wins and the other file is a defect to fix.
@@ -48,13 +48,14 @@ This section is the only statement of what is authorized in this repository. Oth
 | 5341667 | Kiro: round 8 record and refused push (third run, last Kiro commit before the local recovery) |
 | 0e87f50 | Imported local repair by the owner's local reviewer (author ahmed13576): policy B reconciliation, hook helper restricted to its own checkout, sibling-save test. Not a Kiro contribution |
 | ce26031 | Kiro closeout: D31 to D33, readiness probes C01 to C06, hook trigger, matrix update |
-| (next) | Closeout review repairs. The SHA in the final status message is authoritative |
+| 87fe1c5 | Kiro closeout review repairs (B1, B2, M1 to M3, m1 to m8); recheck C08 PASS |
+| (next) | Phase 00 closure documents; then Phase 01 commits. The SHA in the final status message is authoritative |
 
 ## Where things are
 Phase 00 evidence: `phases/00-product-and-interaction-contract/`. Closeout results are in 00-VERIFICATION.md section 7 and `evidence/closeout/`; the generated gate list is 00-EXIT-MATRIX.md section H; the closeout review is 00-CLOSEOUT-REVIEW.md. Packets C01 to C07 are in `delegation-packets/`, saved before dispatch. Kiro contributions: docs/KIRO-EVIDENCE.md.
 
 ## Open gates (generated list: 00-EXIT-MATRIX.md section H)
-Owner-side gates from earlier runs are closed: personal agent definitions (D2, I5) and named dispatch, hook trigger (E7, I6), toolchain (G10, D32), release cut (A12, D31), permission probe (D6, I10), packets P04 to P06 (D3, I12, accepted gap D33), Humanizer availability (loaded this run). Rows still open are the review and closure rows (A3, A8, A9, E6, E10, E11, G4, G13, I13, I14). They close only on a passing recheck of the closeout findings, SUMMARY and LEARNINGS, and a final STATE update.
+Owner-side gates from earlier runs are closed: personal agent definitions (D2, I5) and named dispatch, hook trigger (E7, I6), toolchain (G10, D32), release cut (A12, D31), permission probe (D6, I10), packets P04 to P06 (D3, I12, accepted gap D33), Humanizer availability (loaded this run). Phase 00: section H lists no open rows (81 MET, 8 N/A-P0, 2 ACCEPTED). Phase 01 gates are in its PLAN and VERIFICATION once written.
 **Closure rule:** Phase 00 closes only when every matrix row is MET, N/A-P0 or ACCEPTED. T00 stays unchecked until then, and no SUMMARY or LEARNINGS file exists before that.
 
 ## Setup changes outside the repository (this run)
