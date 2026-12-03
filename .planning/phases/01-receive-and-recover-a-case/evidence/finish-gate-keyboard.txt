@@ -1,0 +1,5 @@
+Cases: 6 tab stops, 0 without a visible outline of at least 2 px
+Intake (file chosen through the input): 12 tab stops, 0 without a visible outline of at least 2 px
+Intake (mapped, save row enabled): 12 tab stops, 0 without a visible outline of at least 2 px
+Case: 6 tab stops, 0 without a visible outline of at least 2 px
+Point list: ArrowDown, End, ArrowUp, Home each moved the selection and the detail heading (40 points)

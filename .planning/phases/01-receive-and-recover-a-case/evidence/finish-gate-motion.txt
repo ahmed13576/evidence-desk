@@ -1,0 +1,4 @@
+.point: transition-duration 0s, animation none (no transition on list navigation, selection or rows)
+.point.on: transition-duration 0s, animation none (no transition on list navigation, selection or rows)
+tbody tr: transition-duration 0s, animation none (no transition on list navigation, selection or rows)
+button press, no-preference: transform matrix(0.97, 0, 0, 0.97, 0, 0)|active=true|hover=true; reduce: transform none|active=true|hover=true; button transition-duration under reduce 0s

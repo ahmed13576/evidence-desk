@@ -1,0 +1,31 @@
+Contrast ratios computed from browser-computed colors (worst case over every matching visible element on the Cases, Intake and Case screens).
+name | worst ratio | target | result
+body text | 12.32:1 | 4.5:1 | pass
+subtitle | 7.46:1 | 4.5:1 | pass
+note | 7.46:1 | 4.5:1 | pass
+case meta | 7.46:1 | 4.5:1 | pass
+case title (large) | 12.32:1 | 3:1 | pass
+case open link | 7.14:1 | 4.5:1 | pass
+default button label | 13.44:1 | 4.5:1 | pass
+hint | 7.46:1 | 4.5:1 | pass
+table header | 13.44:1 | 4.5:1 | pass
+table cell | 13.44:1 | 4.5:1 | pass
+field error | 7.74:1 | 4.5:1 | pass
+text link button | 6.45:1 | 4.5:1 | pass
+disabled button label | 6.55:1 | 4.5:1 | pass
+text input border | 3.35:1 | 3:1 | pass
+select border | 3.35:1 | 3:1 | pass
+primary button label | 7.92:1 | 4.5:1 | pass
+status bad | 13.44:1 | 4.5:1 | pass
+status bar (bad) | 7.74:1 | 3:1 | pass
+quarantine marker | 8.45:1 | 3:1 | pass
+source line | 8.14:1 | 4.5:1 | pass
+point meta | 6.73:1 | 4.5:1 | pass
+selected point text | 11.13:1 | 4.5:1 | pass
+status ok | 13.44:1 | 4.5:1 | pass
+attribution link | 7.14:1 | 4.5:1 | pass
+selection indicator (row marker) | 7.79:1 | 3:1 | pass
+status bar (ok) | 7.36:1 | 3:1 | pass
+focus ring vs page background | 6.20:1 | 3:1 | pass
+focus ring vs panel background | 3.05:1 | 3:1 | pass
+Pairs with no matching element on any checked screen: none
