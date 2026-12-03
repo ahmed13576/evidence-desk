@@ -1,5 +1,5 @@
 # Evidence Desk roadmap
-Phase 00 is closed (2026-12-03). Phases 01 onward are not yet complete; Phase 01 is authorized in STATE item 4. This is a standalone milestone; these numbers do not continue Nebuis phases.
+Phases 00 and 01 are closed (2026-12-03). Phases 02 onward are not started and need a new owner instruction. This is a standalone milestone; these numbers do not continue Nebuis phases.
 Kiro task IDs T00–T07 correspond to phases 00–07.
 
 | Phase | User-visible outcome | Dependencies | Required exit evidence |
@@ -44,7 +44,7 @@ Preserve these goals when reconciling with the installed runtime. Plans are not 
 1. Import, confirm units/mapping and reopen the same evidence.
 2. Malformed inputs, atomic-write failure and exact reimport verified.
 3. Matching verification and review evidence exists at the final tested revision.
-**Plans**: TBD — planning only
+**Plans**: 3 plans, all complete (01-01, 01-02, 01-03). Verified 2026-12-03, see 01-VERIFICATION.md.
 
 ### Phase 2: Compare revisions
 **Goal**: Linked comparison, history and raw sources explain a selected change
@@ -108,7 +108,7 @@ Preserve these goals when reconciling with the installed runtime. Plans are not 
 
 ## Phases
 - [x] **Phase 00: Product and interaction contract** — planning preflight (closed 2026-12-03, 00-SUMMARY.md)
-- [ ] **Phase 1: Receive and recover a case** — supported CSV and durable case
+- [x] **Phase 1: Receive and recover a case** — supported CSV and durable case (closed 2026-12-03, 01-SUMMARY.md)
 - [ ] **Phase 2: Compare revisions** — linked comparison desk
 - [ ] **Phase 3: Resolve with evidence** — cited decisions and recorded history
 - [ ] **Phase 4: Close a field request** — request/return/review loop

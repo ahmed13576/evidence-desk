@@ -1,5 +1,5 @@
 # Evidence Desk tasks — planning revision
-T00 is checked (2026-12-03, Phase 00 closed); the others are unchecked. The existing starter is a baseline, not completion evidence for these expanded tasks. What is authorized is stated only in the Execution policy section of .planning/STATE.md. Reconcile task IDs with native GSD phase plans before execution; do not maintain divergent completion states.
+T00 and T01 are checked (2026-12-03); the others are unchecked. The existing starter is a baseline, not completion evidence for these expanded tasks. What is authorized is stated only in the Execution policy section of .planning/STATE.md. Reconcile task IDs with native GSD phase plans before execution; do not maintain divergent completion states.
 
 - [x] T00. Confirm product, interaction and execution contracts (Phase 00)
   - 2026-12-03: closed. Evidence: .planning/phases/00-product-and-interaction-contract/00-SUMMARY.md, 00-EXIT-MATRIX.md section H (none open), 00-CLOSEOUT-RECHECK.md PASS.
@@ -14,7 +14,8 @@ T00 is checked (2026-12-03, Phase 00 closed); the others are unchecked. The exis
     - 2026-12-02: 00-REVIEW.md, D15–D30, release slice in 00-LIFECYCLE-CONTRACT §9.
   - _Requirements: R9, R12_
 
-- [ ] T01. Receive and recover a case (Phase 1; depends T00)
+- [x] T01. Receive and recover a case (Phase 1; depends T00)
+  - 2026-12-03: closed. Evidence: .planning/phases/01-receive-and-recover-a-case/01-VERIFICATION.md, 01-SUMMARY.md (100 unit tests, 33 browser tests, three independent plan checks and three code reviews, all repaired). Open for the owner: F7 (10,000-row save about 1.87 s against the 200 ms target) and the native checks the cloud sandbox cannot do.
   - Build supported CSV preview, explicit units/identity mapping, deterministic grouping and immutable source storage.
   - Establish TypeScript domain/React presentation boundaries while preserving baseline fixtures.
   - Implement atomic saves, visible save failures and reload.

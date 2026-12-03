@@ -21,3 +21,4 @@ All expanded capabilities are planned, not verified. Phase planning rule (D28): 
 | Date | Revision | Scope | Location |
 |---|---|---|---|
 | 2026-12-02 | 79e4271 (app files) | Starter readiness only: 2/2 tests (Node 22 and 24), replay + register click-through (Node 22; core steps re-run on Node 24), 320 px overflow (Node 22). Does **not** verify R1–R12 | phases/00-product-and-interaction-contract/00-PREFLIGHT.md |
+| 2026-12-03 | tested revision stamped in `phases/01-*/evidence/tested-revision.txt` (code last changed e7fc18e) | Phase 01 (R1, R2, R5, R8 Phase 01 parts): 100 unit and integration tests x3, 33 Playwright tests x2 in headless Chromium, three plan checks, three code reviews, finish gate at 320/768/1024/1440. Agent verification, not owner acceptance. Limits: F7 save time for 10,000 rows, no native dialog, zoom, print, screen reader or touch checks | phases/01-receive-and-recover-a-case/01-VERIFICATION.md |

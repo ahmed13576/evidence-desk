@@ -1,11 +1,11 @@
 # Inspection Replay Lab state
-Updated: 2026-12-03 (Kiro Web cloud session, closeout run; execution policy item 4). **Status: Phase 00 closed (00-SUMMARY.md; closeout review NEEDS_CHANGES 2/3, repaired, recheck PASS at 87fe1c5). Phase 01 in progress: context, research and plan drafted (a context draft was committed in 87fe1c5 before closure, with no work claimed).**
+Updated: 2026-12-03 (Kiro Web cloud session, closeout run; execution policy item 4). **Status: Phase 00 closed (00-SUMMARY.md). Phase 01 closed 2026-12-03 (01-SUMMARY.md, 01-VERIFICATION.md). Stopped before Phase 02, as the execution policy requires. Next: owner decisions listed under "Next owner decisions".**
 Mode: Phase 00 closeout, then Phase 01 if the closeout gates pass (item 4 below)
 Milestone: Evidence Desk — closed inspection evidence lifecycle
 Baseline: main @ 79e42716da5a23c5e355fd75c03e64166f70e1c0. This run started from `0e87f50` on `fix/phase00-local-reconciliation`.
 Session branch: `fix/phase00-local-reconciliation` (not merged to main). The earlier session branch `kiro/phase-00-planning` is historical.
 Tested/final revision: the SHA reported with the final status message. A commit cannot contain its own hash, so STATE names the **last committed SHA before this file's final edit** in the "Revision log" below.
-Current phase: 01 — receive and recover a case (in progress). Phase 00 closed 2026-12-03.
+Current phase: none open. Phases 00 and 01 closed 2026-12-03. Phase 02 needs a new owner instruction.
 
 ## Execution policy (single source of truth)
 This section is the only statement of what is authorized in this repository. Other documents point here and must not restate it. If this section and another file disagree, this section wins and the other file is a defect to fix.
@@ -49,13 +49,21 @@ This section is the only statement of what is authorized in this repository. Oth
 | 0e87f50 | Imported local repair by the owner's local reviewer (author ahmed13576): policy B reconciliation, hook helper restricted to its own checkout, sibling-save test. Not a Kiro contribution |
 | ce26031 | Kiro closeout: D31 to D33, readiness probes C01 to C06, hook trigger, matrix update |
 | 87fe1c5 | Kiro closeout review repairs (B1, B2, M1 to M3, m1 to m8); recheck C08 PASS |
-| (next) | Phase 00 closure documents; then Phase 01 commits. The SHA in the final status message is authoritative |
+| b12ed7a | Phase 00 closed and pushed |
+| 40cbb02 to 433b726 | Phase 01: research, three plans and checks, three executed plans, reviews and repairs, verification, summary and learnings |
+| (next) | Closure records (this file, ROADMAP, tasks.md, REQUIREMENTS, KIRO-EVIDENCE). The SHA in the final status message is authoritative |
 
 ## Where things are
 Phase 00 evidence: `phases/00-product-and-interaction-contract/`. Closeout results are in 00-VERIFICATION.md section 7 and `evidence/closeout/`; the generated gate list is 00-EXIT-MATRIX.md section H; the closeout review is 00-CLOSEOUT-REVIEW.md. Packets C01 to C07 are in `delegation-packets/`, saved before dispatch. Kiro contributions: docs/KIRO-EVIDENCE.md.
 
+## Next owner decisions
+1. **F7:** accept the 1.87 s save for a 10,000-row register, or ask for batched writes in a later phase.
+2. **Native acceptance** of Phase 01: file dialog, real 200% zoom, print, screen reader, touch, a named device. The cloud run cannot do these.
+3. **Phase 02** (compare revisions): an explicit instruction is needed. Nothing past Phase 01 was started.
+4. Whether to open a pull request from this branch (merging is not authorized).
+
 ## Open gates (generated list: 00-EXIT-MATRIX.md section H)
-Owner-side gates from earlier runs are closed: personal agent definitions (D2, I5) and named dispatch, hook trigger (E7, I6), toolchain (G10, D32), release cut (A12, D31), permission probe (D6, I10), packets P04 to P06 (D3, I12, accepted gap D33), Humanizer availability (loaded this run). Phase 00: section H lists no open rows (81 MET, 8 N/A-P0, 2 ACCEPTED). Phase 01 gates are in its PLAN and VERIFICATION once written.
+Owner-side gates from earlier runs are closed: personal agent definitions (D2, I5) and named dispatch, hook trigger (E7, I6), toolchain (G10, D32), release cut (A12, D31), permission probe (D6, I10), packets P04 to P06 (D3, I12, accepted gap D33), Humanizer availability (loaded this run). Phase 00: section H lists no open rows (81 MET, 8 N/A-P0, 2 ACCEPTED). Phase 01: its gates are in 01-VERIFICATION.md; open items are F7 and the native checks.
 **Closure rule:** Phase 00 closes only when every matrix row is MET, N/A-P0 or ACCEPTED. T00 stays unchecked until then, and no SUMMARY or LEARNINGS file exists before that.
 
 ## Setup changes outside the repository (this run)
@@ -64,10 +72,13 @@ Owner-side gates from earlier runs are closed: personal agent definitions (D2, I
 - No permission or sandbox setting was changed. The personal hooks stay disabled.
 
 ## Not verified
-Native Windows dialogs and print, real 200% zoom, screen reader, touch, a physical device, Chrome DevTools MCP, headless kiro-cli, the native `/gsd-execute-phase` workflow with waves and state updates (first run is Phase 01), `orchestrator-worktree` isolation, installation or artifact staging (unsupported by design), Windows Node 24.14.1 results (owner-reported), upstream certification of the patched engine, the Devpost rules page (blocked by Cloudflare), whether the repository hook loads in a parent-rooted workspace, the configured write deny on permission files (not exercised by design). Figma and Miro were not used.
+Native Windows dialogs and print, real 200% zoom, screen reader, touch, a physical device, Chrome DevTools MCP, headless kiro-cli, the native `/gsd-execute-phase` workflow with waves and state updates (Phase 01 was executed by dispatching `gsd-executor` per plan, sequenced by the orchestrator, not by that workflow), `orchestrator-worktree` isolation, installation or artifact staging (unsupported by design), Windows Node 24.14.1 results (owner-reported), upstream certification of the patched engine, the Devpost rules page (blocked by Cloudflare), whether the repository hook loads in a parent-rooted workspace, the configured write deny on permission files (not exercised by design). Figma and Miro were not used.
 
 ## Push status
 The third-run push of `kiro/phase-00-planning` was refused by the session safety check twice; that branch and its message are historical. This run publishes only `fix/phase00-local-reconciliation`, when authorized steps are complete. Any refusal will be recorded here verbatim.
+
+## Phase 01 notes
+The app lives under `src/domain`, `src/storage`, `src/desk`; build with `npm run build`, serve with `npm start`, open `/desk`. The workspace-scoped hook did not produce output for Phase 01 file writes that the orchestrator could see (its log holds only Phase 00 entries). Scratch folders added: none beyond those listed above. Reviewers and executors could write files; independence rests on bounded packets and serialized ownership.
 
 ## Completion rule
 Check off a task only with matching observed evidence at the tested revision. Kiro spec checkboxes are authoritative; ROADMAP and STATE summarize them. Starter test counts never validate planned features.
