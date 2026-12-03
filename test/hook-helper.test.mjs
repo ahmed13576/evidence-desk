@@ -18,12 +18,15 @@ function fixture({npmBody = 'exit 0'} = {}) {
   execFileSync('git', ['init', '-q', repo])
   writeFileSync(path.join(repo, 'package.json'), '{"name":"x","private":true}')
   writeFileSync(path.join(repo, 'src', 'a.mjs'), '')
+  mkdirSync(path.join(repo, 'scripts'))
+  const trustedHelper = path.join(repo, 'scripts', 'run-tests-for-saved-file.sh')
+  writeFileSync(trustedHelper, readFileSync(helper, 'utf8').replaceAll('\r\n', '\n'))
   const bin = path.join(base, 'bin')
   mkdirSync(bin)
   const log = path.join(base, 'npm.log')
   writeFileSync(path.join(bin, 'npm'), `#!/usr/bin/env bash\necho "npm $*" >> "${log}"\n${npmBody}\n`)
   chmodSync(path.join(bin, 'npm'), 0o755)
-  const run = (file, cwd = base) => spawnSync('bash', [helper], {
+  const run = (file, cwd = base) => spawnSync('bash', [trustedHelper], {
     cwd, input: JSON.stringify({hook_event_name: 'PostFileSave', file_path: file}),
     env: {...process.env, PATH: `${bin}:${process.env.PATH}`}, encoding: 'utf8'
   })
@@ -119,5 +122,22 @@ test('shell metacharacters in the saved path are data, not commands', {skip: !ha
     assert.equal(existsSync(path.join(f.base, 'PWNED')), false)
     assert.equal(existsSync(path.join(f.repo, 'PWNED')), false)
     assert.equal(existsSync(path.join(f.repo, 'src', 'PWNED')), false)
+  } finally { f.cleanup() }
+})
+
+
+test('a sibling repository save is refused without tests or lock writes', {skip: !haveGit}, () => {
+  const f = fixture()
+  try {
+    const sibling = path.join(f.base, 'sibling')
+    mkdirSync(path.join(sibling, 'src'), {recursive: true})
+    execFileSync('git', ['init', '-q', sibling])
+    writeFileSync(path.join(sibling, 'package.json'), '{"scripts":{"test":"echo should-not-run"}}')
+    const r = f.run(path.join(sibling, 'src', 'other.mjs'))
+    assert.equal(r.status, 2, r.stderr)
+    assert.match(r.stderr, /different repository/)
+    assert.equal(f.runs(), 0)
+    assert.equal(existsSync(path.join(sibling, '.git', 'evidence-desk-tests.lock.d')), false)
+    assert.equal(existsSync(path.join(f.gitdir, 'evidence-desk-tests.lock.d')), false)
   } finally { f.cleanup() }
 })

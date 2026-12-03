@@ -120,16 +120,16 @@ Evidence paths are relative to `.planning/phases/00-product-and-interaction-cont
 | I5 | P | Fix the three invalid `@mcp` declarations in personal cloud definitions; verify named agents in a fresh session | OWNER | Owner | Cloud-cache is read-only. Exact handoff prepared. Cannot be verified until you fix and start a new session. **Open gate** |
 | I6 | P | Fix hook working directory without hard-coding a transient path or a recursive scan; capture a real successful trigger; commit a redacted extract; avoid duplicate runs | PARTIAL | Owner | Helper and hook command done and unit-tested; real successful trigger captured and committed (see E7). Remaining: live personal hook still `npm test`; verify the repo hook in a new session after you install it |
 | I7 | P | Repair correction-button focus loss and missing glyph; regression checks; rerun browser flows on Node 24; preserve 24-order invariant and 420-row sample | MET | - | VER 6.2; `test/starter-ui.test.mjs`; mutation checks U1, U2 |
-| I8 | P | R7.4 explicit amendment with acceptance examples; independent domain review | PARTIAL | Phase 00 | Amendment in requirements.md with amendment record, D25, LC section 4 (43 examples). **Independent domain review**: rounds 4 and 5 NEEDS_CHANGES, repairs applied, recheck of round 8 repairs not run (00-REVIEW.md) |
+| I8 | P | R7.4 explicit amendment with acceptance examples; independent domain review | MET | - | Policy B selected under owner delegation on 2026-12-03. R7.4, D25, design, requirement index and LC section 4 agree. Independent local review PASS for amended clauses and round-8 V01/V02; see 00-LOCAL-POLICY-B-REVIEW.md. This is contract verification, not Phase 04 implementation testing |
 | I9 | P | Demonstrate native GSD entry points in a scratch project; separate CLI init, named dispatch, end-to-end | PARTIAL | Owner (personal agent fix, new session) | VER 6.5. CLI init, named dispatch of gsd-planner and gsd-plan-checker, and a plan, check, revise, re-check loop all ran. **Execution, agent-based verification and code review were not demonstrated** because gsd-verifier, gsd-code-reviewer and gsd-code-fixer are unregistered in this session (see D2, E9). A generic reviewer is not native dispatch |
 | I10 | P | Check parent/child permissions read-only where possible | PARTIAL | Owner | D6 |
 | I11 | P | Verify official deadline and record a realistic release cut without silently reducing scope | MET | - | A10 |
 | I12 | P | Save actual delegation packets | PARTIAL | Owner (accept or waive) | See D3. Every packet from the third run is saved verbatim; earlier ones are reconstructed or lost |
 | I13 | P | Fresh reviewer rechecks all previous findings and final artifacts; blockers repaired and rechecked | PENDING | Phase 00 | Rounds 4 to 8 in 00-REVIEW.md; recheck of round 8 repairs not run |
-| I14 | P | Use the humanizer skill on final prose | OWNER | Owner | **Not installed in this session** (explicit load refused, filesystem search empty). Not run, not claimed. Install it or release the duty |
+| I14 | P | Use the humanizer skill on final prose | PARTIAL | Phase 00 | Full skill and MIT license saved in cloud configuration; owner-downloaded HANDOFF reports successful loading. Local reconciliation uses the skill. Closure prose must use it when written; no claim of retroactive rewriting of earlier documents |
 
 ## H. Gates that decide whether Phase 00 may close (generated from the rows above)
-Counts: MET 58, N/A-P0 7, OWNER 4, PARTIAL 15, PENDING 7, total 91. Rows that are neither MET nor N/A-P0:
+Counts: MET 59, N/A-P0 7, OWNER 3, PARTIAL 15, PENDING 7, total 91. Rows that are neither MET nor N/A-P0:
 | Row | Status | Owner | What closes it |
 |---|---|---|---|
 | A3 | PENDING | Phase 00 | Rounds 1, 2a, 2b, 3 to 8 are in 00-REVIEW.md |
@@ -152,11 +152,10 @@ Counts: MET 58, N/A-P0 7, OWNER 4, PARTIAL 15, PENDING 7, total 91. Rows that ar
 | G13 | PENDING | Phase 00 | Closure rule, section H |
 | I5 | OWNER | Owner | Cloud-cache is read-only |
 | I6 | PARTIAL | Owner | Helper and hook command done and unit-tested; real successful trigger captured and committed (see E7) |
-| I8 | PARTIAL | Phase 00 | Amendment in requirements.md with amendment record, D25, LC section 4 (43 examples) |
 | I9 | PARTIAL | Owner (personal agent fix, new session) | VER 6.5 |
 | I10 | PARTIAL | Owner | D6 |
 | I12 | PARTIAL | Owner (accept or waive) | See D3 |
 | I13 | PENDING | Phase 00 | Rounds 4 to 8 in 00-REVIEW.md; recheck of round 8 repairs not run |
-| I14 | OWNER | Owner | **Not installed in this session** (explicit load refused, filesystem search empty) |
+| I14 | PARTIAL | Phase 00 | Full skill and MIT license saved in cloud configuration; owner-downloaded HANDOFF reports successful loading |
 
 **Closure rule applied by the generator:** Phase 00 may close only when every row above is MET or N/A-P0. Any other status keeps T00 unchecked and writes no SUMMARY or LEARNINGS. This file never rewrites a status to make it pass.

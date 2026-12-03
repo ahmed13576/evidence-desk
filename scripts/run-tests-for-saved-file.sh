@@ -28,6 +28,15 @@ fi
 dir="$(dirname -- "$file")"
 if [ ! -d "$dir" ]; then echo "run-tests-for-saved-file: directory of saved file does not exist: $dir" >&2; exit 2; fi
 root="$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null)" || { echo "run-tests-for-saved-file: $dir is not inside a git repository" >&2; exit 2; }
+# Trust is bound to the checkout containing this helper, not the event's arbitrary Git root.
+helperdir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)" || exit 2
+trustedroot="$(git -C "$helperdir" rev-parse --show-toplevel 2>/dev/null)" || { echo "run-tests-for-saved-file: helper is not in a trusted Git checkout" >&2; exit 2; }
+root="$(cd -- "$root" && pwd -P)" || exit 2
+trustedroot="$(cd -- "$trustedroot" && pwd -P)" || exit 2
+if [ "$root" != "$trustedroot" ]; then
+  echo "run-tests-for-saved-file: saved file belongs to a different repository; refusing to run tests" >&2
+  exit 2
+fi
 if [ ! -f "$root/package.json" ]; then echo "run-tests-for-saved-file: no package.json at repository root $root" >&2; exit 2; fi
 gitdir="$(git -C "$root" rev-parse --absolute-git-dir 2>/dev/null)" || { echo "run-tests-for-saved-file: cannot resolve the git directory of $root" >&2; exit 2; }
 # Lock: one directory per repository, inside its own git directory (not a shared /tmp name), created with mkdir (atomic).

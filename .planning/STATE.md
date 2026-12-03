@@ -1,5 +1,5 @@
 # Inspection Replay Lab state
-Updated: 2026-12-02 (Kiro Web cloud session, third Phase 00 run). **Status: Phase 00 open. Independent reviews rounds 4 to 8 done: adapter/UI PASS in round 5; docs/domain NEEDS_CHANGES in rounds 4 to 8, each repaired; the round 8 repairs are not rechecked; owner-side gates remain (see Open gates).**
+Updated: 2026-12-03 (Kiro Web cloud session, third Phase 00 run). **Status: Phase 00 open. Independent reviews rounds 4 to 8 done: adapter/UI PASS in round 5; docs/domain NEEDS_CHANGES in rounds 4 to 8, each repaired; the round 8 repairs are not rechecked; owner-side gates remain (see Open gates).**
 Mode: PHASE 00 ONLY (cloud authorization below)
 Milestone: Evidence Desk — closed inspection evidence lifecycle
 Baseline: main @ 79e42716da5a23c5e355fd75c03e64166f70e1c0 (earlier local baseline 651a6b6 is historical)
@@ -58,12 +58,12 @@ Third run changed: the compatibility test (clean HOME, config mutations, validat
 **Owner-side, cannot be closed from this session:**
 1. **Personal agent definitions (D2, I5).** `gsd-verifier`, `gsd-code-reviewer`, `gsd-code-fixer` have an unquoted `@mcp` in the personal cloud config, which is read-only here. Fix, then start a new session and run the three probes in OWNER-HANDOFF-agents-and-hook.md. Until then no named verify or review agent can be dispatched.
 2. **Live hook (E7, I6).** The hook Kiro runs is the personal copy (`npm test` from the workspace root, which fails). Replace it with the repaired repo copy and confirm one trigger in a new session. A real successful run through the earlier helper version is captured (through a temporary shim). The rewritten helper (per-repo lock, queued rerun) is unit-tested but has not been run behind a real trigger.
-3. **humanizer skill (I14).** Not installed. Install it or release the duty.
+3. **Humanizer (I14).** Saved in personal cloud configuration with the full skill and MIT license; the downloaded HANDOFF reports it loaded successfully in Kiro. Earlier missing-skill statements are historical. Recheck availability when starting a new session; no claim that earlier documents were retroactively humanized.
 4. **Toolchain (G10).** Needed before any Phase 01 plan, not for Phase 00.
 5. **Release cut (A12).** Choose option A, B or C. No scope was reduced.
 6. **Parent/child permission enforcement (D6).** Needs an attempted denied write, which I did not make.
 **Phase 00 work still open:**
-7. **Independent review (A3, A8, E10, E11, G4, I8, I13).** Round 4 ran (docs/domain NEEDS_CHANGES 0 blocker 8 major; adapter/UI NEEDS_CHANGES 0 blocker 1 major). Repairs are applied. Round 5, a fresh recheck of all prior IDs and of the R7.4 domain rules, closes these rows only if it finds no blocker or major.
+7. **Independent review (A3, A8, E10, E11, G4, I8, I13).** Rounds 4-8 ran in Kiro; round-8 repairs were not rechecked there. Local policy-B reconciliation is now under independent review. Historical verdicts remain unchanged; no final PASS or closure is inferred.
 8. **Delegation packets P04 to P06 (D3, I12).** Not saved at the time and not recoverable. Owner accepts or waives.
 **Closure:** Phase 00 closes only when every matrix row is MET or N/A-P0. T00 stays unchecked until then, and no SUMMARY or LEARNINGS file exists.
 
@@ -78,3 +78,13 @@ Standalone repository. No hard deletion, paid call, deployment, installer run, p
 
 ## Completion rule
 Check off a task only with matching observed evidence at the tested revision. Kiro spec checkboxes are authoritative; ROADMAP and STATE summarize them. Starter test counts never validate planned features. No SUMMARY or LEARNINGS file is written until Phase 00 actually closes.
+
+## Local recovery and reconciliation - 2026-12-03
+Recovered HEAD 53416670346044adf1ee6b9482e4b244b49d4070 from the owner-downloaded bundle. All seven supplied SHA256 checks matched. Git bundle verification and fsck passed; 1,519 archived files match the commit after line-ending normalization. The recovery archive remains untouched. The local branch fix/phase00-local-reconciliation is for review/fixes only; no remote update or main integration is authorized by this recovery step.
+
+The owner delegated the return-staleness decision. Selected policy B: relevant evidence and mapping only. R7.4, LC section 4, design, requirement index and D25 reconciled. Identity validation/readiness and explicit review stay mandatory. Local independent reviews are in progress. Phase 00 and T00 remain open; no Phase 01 authorization.
+
+Local verification so far: Windows Node 24.14.1; five GSD/starter checks pass (GSD compatibility, two replay, two UI unit checks). This is not a browser interaction check, Linux hook verification or named cloud-agent dispatch. The compatibility suite intentionally pins four unsupported converter errors; its passing result does not certify installation/artifact staging.
+
+## Local review and cloud changes - 2026-12-03
+Policy B independent contract review PASS in 00-LOCAL-POLICY-B-REVIEW.md. Setup review found unsafe hook selection/cross-repository execution; fixed locally and static recheck PASS (00-LOCAL-HOOK-RECHECK.md). Bash behavior and real trigger remain unverified. All three personal cloud agent definitions were corrected through Kiro Web and saved. The broken personal source-edit hook was disabled and saved. Fresh-session named dispatches and project-hook loading remain open. See 00-LOCAL-RECONCILIATION.md for exact scope, local checks and safe handoff. T00 stays unchecked; no Phase 01 work is authorized.
