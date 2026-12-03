@@ -15,6 +15,8 @@ export interface ImportRecord {
   occurrenceCount: number; quarantineCount: number; revision: number; importedAt: string
 }
 export interface EventRecord {
+  /** Position of this event within its transaction. Event IDs are random UUIDs, so order must never depend on key order. */
+  seq: number
   eventId: string; caseId: string; type: 'SourceReceived' | 'ImportConfirmed'; expectedRevision: number; resultingRevision: number
   actorLabel: string; timestamp: string; refs: string[]
 }

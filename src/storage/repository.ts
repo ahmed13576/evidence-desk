@@ -111,8 +111,9 @@ export function createRepository(idb: IDBFactory | undefined, options: Repositor
           mappingDigest: draft.mappingDigest, mappingVersion: sameBytes + 1, parserSchemaVersion: draft.parserSchemaVersion,
           identitySchemaVersion: draft.mapping.identitySchemaVersion, occurrenceCount: draft.occurrences.length, quarantineCount: draft.quarantine.length,
           revision, importedAt: now} satisfies ImportRecord)
+        let seq = 0
         const event = (type: EventRecord['type'], refs: string[]): EventRecord =>
-          ({eventId: crypto.randomUUID(), caseId: id, type, expectedRevision, resultingRevision: revision, actorLabel: actor, timestamp: now, refs})
+          ({seq: seq++, eventId: crypto.randomUUID(), caseId: id, type, expectedRevision, resultingRevision: revision, actorLabel: actor, timestamp: now, refs})
         await put('events', event('SourceReceived', [draft.fileDigest]))
         await put('events', event('ImportConfirmed', [importId, draft.fileDigest, draft.mappingDigest]))
         for (const [i, o] of draft.occurrences.entries()) await put('occurrences', {...o, id: `${importId}:${i}`, caseId: id, importId})
@@ -129,6 +130,7 @@ export function createRepository(idb: IDBFactory | undefined, options: Repositor
         all<StoredQuarantine>(tx, 'quarantine', caseId), all<EventRecord>(tx, 'events', caseId)])
       imports.sort((a, b) => a.revision - b.revision || a.importedAt.localeCompare(b.importedAt))
       occurrences.sort((a, b) => a.physicalStartLine - b.physicalStartLine)
+      events.sort((a, b) => a.resultingRevision - b.resultingRevision || a.seq - b.seq)
       return {case: c, imports, occurrences, quarantine, events}
     }),
     readSource: (caseId, digest) => transact('readonly', async tx => (await req<SourceRecord | undefined>(tx.objectStore('sources').get([caseId, digest])))?.bytes ?? null),

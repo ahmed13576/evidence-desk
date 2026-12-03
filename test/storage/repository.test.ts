@@ -114,3 +114,14 @@ test('an unavailable IndexedDB is a StorageFailureError, never a silent success'
   const repo = createRepository(undefined)
   await assert.rejects(() => repo.listCases(), (e: unknown) => e instanceof StorageFailureError && e.kind === 'unavailable')
 })
+
+test('events come back in commit order whatever their random IDs are (regression: UUID key order made this intermittent)', async () => {
+  for (let i = 0; i < 40; i++) {
+    const idb = idbOf()
+    const draft = await buildDraft(enc('p,d,v\nA,2026-03-15,7.6\n'), 'order.csv', small)
+    const saved = await createRepository(idb).commitImport(null, 0, draft, 'AR', 'Order case')
+    const loaded = await createRepository(idb).loadCase(saved.caseId)
+    assert.ok(loaded)
+    assert.deepEqual(loaded.events.map(e => e.type), ['SourceReceived', 'ImportConfirmed'], 'run ' + i)
+  }
+})
