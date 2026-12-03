@@ -118,3 +118,16 @@ th{font-size:.8125rem;font-weight:600}
 
 /* Mapping in effect, per source */
 .effective{list-style:none;margin:0 0 .5rem;padding:0;font-size:.9375rem;overflow-wrap:anywhere}
+
+/* Stacked evidence cell: date, candidate label and source line stay together at every width (no evidence column behind a sideways scroll) */
+td.stack{min-width:0}
+.stack>span{display:block}
+.stack-date{font-weight:600}
+.stack-cand{font-weight:600}
+.stack-src,.mono-line{color:var(--ink-2);font-size:.875rem}
+.mono-line{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8125rem;overflow-wrap:anywhere}
+th{white-space:normal}
+.qtable .wrap{min-width:0}
+@media (max-width:48rem){
+  th,td{padding:.45rem .4rem}
+}

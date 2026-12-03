@@ -15,7 +15,7 @@ export function QuarantineList({draft}: {draft: Draft}) {
           <li key={q.line}><button type="button" className="linkish" onClick={() => go(q.line)}>Line {q.line}: {q.reason}</button></li>
         ))}
       </ul>
-      {total > shown.length && <p className="hint">{total - shown.length} more are not listed here. All are saved with the case.</p>}
+      {total > shown.length && <p className="hint">{total - shown.length} more quarantined {total - shown.length === 1 ? 'row is' : 'rows are'} not shown here; all are saved and listed on the case.</p>}
     </div>
   )
 }

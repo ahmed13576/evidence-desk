@@ -68,10 +68,16 @@ export function CaseScreen({repo, caseId, caseName, onBack, onAdd}: Props) {
         <ul className="effective">{effective.map(i => <li key={i.importId}>{i.fileName}: Mapping in effect: v{i.mappingVersion}</li>)}</ul>
         <div className="scroll" role="region" aria-label="Imports table" tabIndex={0}>
           <table>
-            <thead><tr><th scope="col">File</th><th scope="col">SHA-256 of the source bytes</th><th scope="col" className="num">Read</th><th scope="col" className="num">Quarantined</th><th scope="col" className="num">Mapping</th></tr></thead>
+            <thead><tr><th scope="col">Import, source SHA-256 and mapping</th><th scope="col" className="num">Read</th><th scope="col" className="num">Quarantined</th></tr></thead>
             <tbody>{loaded.imports.map(i => (
-              <tr key={i.importId}><td className="wrap">{i.fileName}{i.mappingVersion > 1 && <><br /><em>Reinterpreted by mapping v{i.mappingVersion}</em></>}</td><td className="wrap mono">{i.digest}</td><td className="num">{i.occurrenceCount}</td>
-                <td className="num">{i.quarantineCount}</td><td className="num">v{i.mappingVersion}{!inEffect.has(i.importId) && <><br />superseded, not counted</>}</td></tr>))}</tbody>
+              <tr key={i.importId}>
+                <td className="wrap stack">
+                  <span className="stack-date">{i.fileName}</span>
+                  <span className="mono-line">SHA-256 {i.digest}</span>
+                  <span className="stack-src">Mapping v{i.mappingVersion}{i.mappingVersion > 1 ? ` · Reinterpreted by mapping v${i.mappingVersion}` : ''}{!inEffect.has(i.importId) ? ' · superseded, not counted' : ''}</span>
+                </td>
+                <td className="num">{i.occurrenceCount}</td><td className="num">{i.quarantineCount}</td>
+              </tr>))}</tbody>
           </table>
         </div>
         <div className="add"><RegisterInput id="add-file" label="Add a register to this case" onReceive={f => onAdd(f, {caseId: c.caseId, caseName: c.name, revision: c.revision})} /></div>
@@ -90,8 +96,8 @@ export function CaseScreen({repo, caseId, caseName, onBack, onAdd}: Props) {
           <h2 id="q-h">Quarantined rows</h2>
           <p className="hint">These rows are kept with the case and excluded from the counts above.</p>
           <div className="scroll" role="region" aria-label="Quarantined rows table" tabIndex={0}>
-            <table><thead><tr><th scope="col" className="num">Line</th><th scope="col">Reason</th><th scope="col">Row as received</th></tr></thead>
-              <tbody>{quarantined.map(q => <tr key={q.id}><td className="num">{q.line}{!inEffect.has(q.importId) && <><br />superseded import</>}</td><td>{q.reason}</td><td className="wrap">{q.rawFields.join(', ')}</td></tr>)}</tbody></table>
+            <table className="qtable"><thead><tr><th scope="col" className="num">Line</th><th scope="col">Reason</th><th scope="col">Row as received</th></tr></thead>
+              <tbody>{quarantined.map(q => <tr key={q.id}><td className="num">{q.line}{!inEffect.has(q.importId) && <><br />superseded import</>}</td><td className="wrap">{q.reason}</td><td className="wrap">{q.rawFields.join(', ')}</td></tr>)}</tbody></table>
           </div>
         </section>
       )}
