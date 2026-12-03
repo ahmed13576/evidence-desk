@@ -77,3 +77,9 @@ test('recheck MA1: a quoted empty value that ends the file without a final newli
     assert.deepEqual(r.records.map(x => x.fields), expected, JSON.stringify(text))
   }
 })
+
+test('recheck MN-3: a quote inside an unquoted field is kept as text (documented leniency), nothing is lost', () => {
+  const r = parseCsv(enc('a,b\nab"c,2\n'))
+  assert.ok(r.ok)
+  assert.deepEqual(r.records[1].fields, ['ab"c', '2'])
+})

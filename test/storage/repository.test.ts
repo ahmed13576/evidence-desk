@@ -147,3 +147,26 @@ test('review m3: commitImport recomputes the source and mapping digests and refu
   await assert.rejects(() => createRepository(idb).commitImport(null, 0, {...draft, mappingDigest: 'e'.repeat(64)}, 'AR', 'X'), /digest/i)
   assert.equal((await createRepository(idb).listCases()).length, 0, 'nothing was written')
 })
+
+test('recheck MN-2: an import record saved before assetContexts existed does not put undefined into the case contexts', async () => {
+  const idb = idbOf()
+  const repo = createRepository(idb)
+  const first = await repo.commitImport(null, 0, await buildDraft(enc('p,d,v\nA,2026-03-15,7.6\n'), 'r.csv', small), 'AR', 'Legacy case')
+  await new Promise<void>((resolve, reject) => {
+    const open = idb.open('evidence-desk')
+    open.onerror = () => reject(open.error)
+    open.onsuccess = () => {
+      const db = open.result
+      const tx = db.transaction('imports', 'readwrite')
+      const store = tx.objectStore('imports')
+      store.getAll().onsuccess = e => {
+        for (const rec of (e.target as IDBRequest<Record<string, unknown>[]>).result) { delete rec.assetContexts; store.put(rec) }
+      }
+      tx.oncomplete = () => { db.close(); resolve() }
+      tx.onerror = () => reject(tx.error)
+    }
+  })
+  await repo.commitImport(first.caseId, first.revision, await buildDraft(enc('p,d,v\nB,2026-03-16,7.5\n'), 'o.csv', {...small, enteredAssetContext: 'Tank C'}), 'AR')
+  const contexts = (await repo.loadCase(first.caseId))?.case.assetContexts
+  assert.deepEqual(contexts, ['Tank C'], 'the legacy import contributes no context; no undefined')
+})

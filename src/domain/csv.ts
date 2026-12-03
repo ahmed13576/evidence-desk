@@ -2,7 +2,8 @@ import type {CsvRecord} from './types.ts'
 
 export type CsvResult = {ok: true; records: CsvRecord[]} | {ok: false; error: string}
 
-/** RFC 4180 scanner. Strict UTF-8; a leading BOM is stripped from the first header only. Input bytes are never modified. */
+/** RFC 4180 scanner, lenient in one place: a quote inside an unquoted field (`ab"c`) is kept as text, so no characters of the file are lost. Text after a closing quote is an error.
+ *  Strict UTF-8; a leading BOM is stripped from the first header only. Input bytes are never modified. */
 export function parseCsv(bytes: Uint8Array): CsvResult {
   let text: string
   try {
