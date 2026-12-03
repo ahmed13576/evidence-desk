@@ -1,0 +1,103 @@
+# PostFileSave hook log, copied from /projects/sandbox/.scratch-hook-2026-12-03/hook.log (no secrets; paths and test output only)
+# Entry 14:31:53Z: real Kiro trigger, first hook version (save via fs_write tool's str_replace on test/replay.test.mjs).
+# Entries 14:48:39Z and 14:48:44Z: NOT Kiro triggers. Manual `sh -c "<hook command>"` dry runs by the orchestrator with a synthetic
+#   payload: the first for test/replay.test.mjs (exit 0), the second for /tmp/x.mjs outside any Git repo (helper exit 2, refused).
+# Entry 14:48:49Z: real Kiro trigger, revised hook version (timeout at hook level, output shown and logged), no-op str_replace save.
+hook-start 2026-12-03T14:31:53Z cwd=/projects/sandbox config=/projects/sandbox/.kiro/hooks/evidence-desk-tests-after-save.json
+run-tests-for-saved-file: repo=/projects/sandbox/evidence-desk saved=/projects/sandbox/evidence-desk/test/replay.test.mjs node=v24.22.1
+
+> inspection-replay-lab@0.1.0 test
+> node --test
+
+PASS: Kiro identity, paths, slash syntax, phases 1-7, project agents (clean HOME), config mutations, omitted model IDs, unknown-runtime refusal, reserved phase 0, descriptor validator pin and artifact-layout refusal. Temp fixtures (created by this test only, never deleted by it) are under /tmp
+✔ test/gsd-kiro-compatibility.cjs (4620.003498ms)
+✔ runs npm test once in the repo that owns the saved file, from a parent working directory (64.284087ms)
+✔ a failing test run propagates its exit code (61.630974ms)
+✔ a file outside any git repository exits 2 and runs nothing (41.980201ms)
+✔ a save during a held lock queues a rerun and says it is not a pass (55.947412ms)
+✔ the running process reruns once when a save arrives during the run (73.653119ms)
+✔ a stale lock (older than 2 minutes) is taken over (68.320506ms)
+✔ a symlink at the lock path is refused and the link target is untouched (51.710013ms)
+✔ shell metacharacters in the saved path are data, not commands (61.453417ms)
+✔ a sibling repository save is refused without tests or lock writes (54.305234ms)
+✔ all 24 orders yield two illustrative results and one corrected result (3.009556ms)
+✔ competing latest readings require a source link (0.583539ms)
+✔ order labels are plain Latin-1 text and unique (2.519345ms)
+✔ the correction button stays focusable after it is used (103.148949ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4690.366829
+npm notice
+npm notice New major version of npm available! 11.4.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+hook-exit=0
+hook-start 2026-12-03T14:48:39Z cwd=/projects/sandbox config=/projects/sandbox/.kiro/hooks/evidence-desk-tests-after-save.json
+run-tests-for-saved-file: repo=/projects/sandbox/evidence-desk saved=/projects/sandbox/evidence-desk/test/replay.test.mjs node=v24.22.1
+
+> inspection-replay-lab@0.1.0 test
+> node --test
+
+PASS: Kiro identity, paths, slash syntax, phases 1-7, project agents (clean HOME), config mutations, omitted model IDs, unknown-runtime refusal, reserved phase 0, descriptor validator pin and artifact-layout refusal. Temp fixtures (created by this test only, never deleted by it) are under /tmp
+✔ test/gsd-kiro-compatibility.cjs (4575.398068ms)
+✔ runs npm test once in the repo that owns the saved file, from a parent working directory (61.842243ms)
+✔ a failing test run propagates its exit code (58.079161ms)
+✔ a file outside any git repository exits 2 and runs nothing (42.656677ms)
+✔ a save during a held lock queues a rerun and says it is not a pass (54.492517ms)
+✔ the running process reruns once when a save arrives during the run (72.005075ms)
+✔ a stale lock (older than 2 minutes) is taken over (62.138812ms)
+✔ a symlink at the lock path is refused and the link target is untouched (51.694448ms)
+✔ shell metacharacters in the saved path are data, not commands (61.865404ms)
+✔ a sibling repository save is refused without tests or lock writes (50.489533ms)
+✔ all 24 orders yield two illustrative results and one corrected result (2.736109ms)
+✔ competing latest readings require a source link (0.596713ms)
+✔ order labels are plain Latin-1 text and unique (1.829062ms)
+✔ the correction button stays focusable after it is used (103.015594ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4646.470773
+hook-exit=0
+hook-start 2026-12-03T14:48:44Z cwd=/projects/sandbox config=/projects/sandbox/.kiro/hooks/evidence-desk-tests-after-save.json
+run-tests-for-saved-file: /tmp is not inside a git repository
+hook-exit=2
+hook-start 2026-12-03T14:48:49Z cwd=/projects/sandbox config=/projects/sandbox/.kiro/hooks/evidence-desk-tests-after-save.json
+run-tests-for-saved-file: repo=/projects/sandbox/evidence-desk saved=/projects/sandbox/evidence-desk/test/replay.test.mjs node=v24.22.1
+
+> inspection-replay-lab@0.1.0 test
+> node --test
+
+PASS: Kiro identity, paths, slash syntax, phases 1-7, project agents (clean HOME), config mutations, omitted model IDs, unknown-runtime refusal, reserved phase 0, descriptor validator pin and artifact-layout refusal. Temp fixtures (created by this test only, never deleted by it) are under /tmp
+✔ test/gsd-kiro-compatibility.cjs (4524.566631ms)
+✔ runs npm test once in the repo that owns the saved file, from a parent working directory (63.042978ms)
+✔ a failing test run propagates its exit code (67.506575ms)
+✔ a file outside any git repository exits 2 and runs nothing (44.280954ms)
+✔ a save during a held lock queues a rerun and says it is not a pass (56.211929ms)
+✔ the running process reruns once when a save arrives during the run (76.907833ms)
+✔ a stale lock (older than 2 minutes) is taken over (67.69703ms)
+✔ a symlink at the lock path is refused and the link target is untouched (49.48192ms)
+✔ shell metacharacters in the saved path are data, not commands (63.051047ms)
+✔ a sibling repository save is refused without tests or lock writes (54.201345ms)
+✔ all 24 orders yield two illustrative results and one corrected result (3.277867ms)
+✔ competing latest readings require a source link (0.639594ms)
+✔ order labels are plain Latin-1 text and unique (2.607359ms)
+✔ the correction button stays focusable after it is used (102.827022ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4605.743615
+hook-exit=0

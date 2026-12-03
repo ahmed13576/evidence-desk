@@ -8,6 +8,7 @@ All tasks are unchecked. The existing starter is a baseline, not completion evid
     - 2026-12-02: method in 00-LAYOUT-ALTERNATIVES.md; results and choice (revision-led) in 00-PROTOTYPE-RESULTS.md. T02 builds the real desk on this layout and re-measures; it does not repeat the layout comparison.
   - Confirm native GSD runtime/phase discovery and version-matched tools; preserve Kiro storage layout.
     - 2026-12-02: runtime-identity 1.19.0 OK; phases 1–7 discovered, phase 0 reserved (D15). First pass: `init.*` blocked (runtime `kiro` unregistered). Codex patch ce7561e fixes it; `init plan-phase 1..7` returns metadata on Linux Node 24 (00-VERIFICATION.md). End-to-end native planning not run; patch not upstream-certified.
+    - 2026-12-03 closeout: named dispatch of gsd-verifier, gsd-code-reviewer, gsd-code-fixer and gsd-executor, and an orchestrator-sequenced execute-then-verify loop on synthetic scratch scope (00-VERIFICATION.md section 7). The native execute-phase workflow is first run in Phase 01. Owner decisions D31 to D33 recorded.
   - Produce adversarial plan review, locked decisions and bounded release scope.
     - 2026-12-02: 00-REVIEW.md, D15–D30, release slice in 00-LIFECYCLE-CONTRACT §9.
   - _Requirements: R9, R12_

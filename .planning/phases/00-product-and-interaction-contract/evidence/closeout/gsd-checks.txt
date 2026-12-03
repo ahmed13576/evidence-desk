@@ -133,3 +133,20 @@ identity exit=0
   "commit_docs": true,
   "parallelization": false
 }
+# 2026-12-03T14:43:57Z raw model fields, scratch project /projects/sandbox/.scratch-gsd-exec-2026-12-03, config = repo .planning/config.json copy
+$ gsd-tools init execute-phase 1
+  "executor_model": "",
+  "verifier_model": "",
+  "agent_runtime": "kiro",
+exit=0
+$ gsd-tools init verify-work 1
+  "planner_model": "",
+  "checker_model": "",
+  "agent_runtime": "kiro",
+exit=0
+$ gsd-tools init plan-phase 1
+  "researcher_model": "",
+  "planner_model": "",
+  "checker_model": "",
+  "agent_runtime": "kiro",
+exit=0

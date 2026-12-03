@@ -44,7 +44,7 @@
 ## Closeout decisions — 2026-12-03 (owner instruction of the cloud closeout run)
 | ID | Decision | Reason and consequence |
 |---|---|---|
-| D31 | Keep the complete agreed product scope (Phases 01 to 06 plus the Phase 07 pilot boundary). Do not cut the product to meet the contest deadline, and do not describe an unfinished product as complete. Phase 01 is the first bounded implementation slice, not a reduction of release scope | Closes the release-cut question (matrix A12). Options B and C in 00-DEADLINE-AND-RELEASE-CUT.md are not applied. The deadline is kept as a date (2026-12-04 14:00 PT); hours-remaining figures in older notes are historical |
+| D31 | Keep the complete agreed product scope (Phases 01 to 06 plus the Phase 07 pilot boundary). Do not cut the product to meet the contest deadline, and do not describe an unfinished product as complete. Phase 01 is the first bounded implementation slice, not a reduction of release scope | Closes the release-cut question (matrix A12). For 00-DEADLINE-AND-RELEASE-CUT.md options A to C: No option below is applied. The full scope is kept and is not cut to fit the deadline; Phase 01 is the first bounded slice. The deadline is recorded as a date, 2026-12-04 2:00 pm Pacific (22:00 UTC). Whether and what to submit by then is the owner's choice, and nothing unfinished is described as complete. Hours-remaining figures in older notes are historical |
 | D32 | Keep the documented TypeScript/React direction with browser IndexedDB storage. Phase 01 adds only the tooling it needs and preserves the starter replay and data behavior | Closes the toolchain question (matrix G10). No stack switch to save effort |
 | D33 | Historical delegation packets P04 to P06 are unavailable. This is a disclosed evidence gap, not a functional blocker. They are never re-typed or described as recovered. Every new packet is saved before dispatch | Closes matrix D3 and I12 as an accepted gap |
 
@@ -54,6 +54,6 @@
 - Two permitted design references and alternative-layout evaluation.
 - Pilot's expected-point scope and supported vendor fields.
 - Actual FlawCheck receiving-contract revision and authorized test workspace.
-- Owner's next implementation scope and, separately, any publication/setup authorization.
+- Owner's next implementation scope and, separately, any publication/setup authorization. (2026-12-03: answered by STATE execution policy item 4 and D31 to D33. Design references were settled by D26.)
 
 These do not prevent a planning revision. They constrain implementation claims and release gates.
