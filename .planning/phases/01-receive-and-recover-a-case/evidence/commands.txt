@@ -8,3 +8,12 @@
 2026-12-03 orchestrator: verify plan-structure 01-01-PLAN.md -> valid true, 3 tasks, 0 errors, 0 warnings.
 2026-12-03 orchestrator: plan check P1-01 returned NEEDS_CHANGES 4 blockers 10 warnings (01-01-PLAN-CHECK.md). Plan split into 01-01, 01-02, 01-03 plus 01-CONVENTIONS.md; v1 kept in superseded/. verify plan-structure on each new plan: see next lines.
 2026-12-03 orchestrator: plan recheck 1 (01-PLAN-RECHECK.md) NEEDS_CHANGES 1 blocker 6 warnings; repaired (a6bcd69); recheck 2 (01-PLAN-RECHECK-2.md, gsd-plan-checker, claude-sonnet-5.5 per launcher) PASS 0 blockers 1 warning (W-G, fixed by one line) 3 info (two wording items fixed; I-3 accepted: build config first built in the tracer task; SHA-stamp clause is checked by the orchestrator at review).
+2026-12-03 executor E1-01: node --version -> v24.22.1
+2026-12-03 executor: npm install react@19.3.1 react-dom@19.3.1 -> exit 0, 0 vulnerabilities
+2026-12-03 executor: npm install -D vite@8.4.1 @vitejs/plugin-react@6.3.1 typescript@7.0.2 @types/react@19.3.3 @types/react-dom@19.3.0 @playwright/test@1.65.2 fake-indexeddb@6.2.8 @axe-core/playwright@4.14.1 -> exit 0; npm audit: found 0 vulnerabilities
+2026-12-03 executor: npx playwright install chromium-headless-shell -> exit 0 (OS not officially supported; fallback ubuntu24.04-x64 build, already cached revision 1255)
+2026-12-03 executor: baseline npm test before changes -> 14 pass, 0 fail; tsc --version 7.0.2
+2026-12-03 executor T1: red run (test files written first, modules absent) -> npm test: ERR_MODULE_NOT_FOUND for csv.ts, dates.ts, intake.ts (17 reported, domain suites failing); then implemented
+2026-12-03 executor T1: npm test (Node v24.22.1) -> exit 0, tests 49 pass 49 fail 0 (14 starter + 35 new: csv 7, units-dates-keys 9, intake-projection 15, server 4)
+2026-12-03 executor T1: npm run typecheck (tsc 7.0.2) -> exit 0
+2026-12-03 executor T1: PORT=0 node src/server.mjs -> prints "Replay ready at http://127.0.0.1:<port>" (entry-point listen kept)

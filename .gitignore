@@ -5,3 +5,5 @@ scratch/
 .env.*
 *.log
 __pycache__/
+test-results/
+playwright-report/
