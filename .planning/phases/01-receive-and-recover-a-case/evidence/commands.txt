@@ -1,0 +1,9 @@
+# Phase 01 command log (Node v24.22.1 unless stated). Newest last.
+2026-12-03 orchestrator: GSD state verbs checked against a copy of the real .planning files (/projects/sandbox/.scratch-closeout-2026-12-03/verbcheck), not the repository:
+  state advance-plan          -> exit 0, error plan_position_unreadable ("Cannot read the plan position from STATE.md...")
+  state update-progress       -> exit 0, updated false ("no Progress: line found in STATE.md body")
+  requirements mark-complete R1 -> exit 0, updated false, not_found [R1]
+  The copies of STATE.md, REQUIREMENTS.md and ROADMAP.md were unchanged afterwards (diff -q silent).
+  Disposition: these verbs do not fit this repository's STATE/REQUIREMENTS formats. They are not used. The orchestrator updates STATE.md, ROADMAP.md and tasks.md by hand. Executors must not call them.
+2026-12-03 orchestrator: verify plan-structure 01-01-PLAN.md -> valid true, 3 tasks, 0 errors, 0 warnings.
+2026-12-03 orchestrator: plan check P1-01 returned NEEDS_CHANGES 4 blockers 10 warnings (01-01-PLAN-CHECK.md). Plan split into 01-01, 01-02, 01-03 plus 01-CONVENTIONS.md; v1 kept in superseded/. verify plan-structure on each new plan: see next lines.
