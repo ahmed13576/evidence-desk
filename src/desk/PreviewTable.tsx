@@ -3,7 +3,10 @@ import type {Draft} from '../domain/types.ts'
 /** Cells line up with the headers: a short row leaves its missing cells empty, a long row keeps its extra text in the last cell. */
 const cellAt = (f: string[], i: number, n: number) => (i === n - 1 && f.length > n ? f.slice(i).join(',') : (f[i] ?? ''))
 
-/** The first rows and every quarantined row (up to the listing cap), as received, with the date and millimetre value the mapping produces. */
+/**
+ * The first rows and every quarantined row (up to the listing cap). Four columns at every width, so the date and millimetre value the mapping
+ * produces and the row status never sit behind a sideways scroll: "As received" stacks each header with its cell, "As read" stacks date and value.
+ */
 export function PreviewTable({draft}: {draft: Draft}) {
   const flagged = draft.preview.filter(r => r.problem).length
   return (
@@ -15,9 +18,8 @@ export function PreviewTable({draft}: {draft: Draft}) {
         <thead>
           <tr>
             <th scope="col" className="num">Line</th>
-            {draft.headers.map((h, i) => <th scope="col" key={i}>{h}</th>)}
-            <th scope="col">Date read as</th>
-            <th scope="col" className="num">Value in mm</th>
+            <th scope="col">As received</th>
+            <th scope="col">As read</th>
             <th scope="col">Row status</th>
           </tr>
         </thead>
@@ -25,10 +27,14 @@ export function PreviewTable({draft}: {draft: Draft}) {
           {draft.preview.map(r => (
             <tr key={r.line} id={`prev-row-${r.line}`} tabIndex={-1} className={r.problem ? 'q' : undefined}>
               <td className="num">{r.line}</td>
-              {draft.headers.map((_, i) => <td key={i} className="wrap">{cellAt(r.rawFields, i, draft.headers.length)}</td>)}
-              <td>{r.canonicalDate ?? '—'}</td>
-              <td className="num">{r.normalizedMm ?? '—'}</td>
-              <td className="wrap">{r.problem ? <><span className="marker" aria-hidden="true" />Quarantined: {r.problem}</> : 'Read'}</td>
+              <td className="wrap prev-raw">
+                {draft.headers.map((h, i) => <div key={i}><span className="prev-h">{h}</span> {cellAt(r.rawFields, i, draft.headers.length) || '(empty)'}</div>)}
+              </td>
+              <td className="wrap prev-read">
+                <div>{r.canonicalDate ?? '—'}</div>
+                <div className="num-inline">{r.normalizedMm === null || r.normalizedMm === undefined ? '—' : `${r.normalizedMm} mm`}</div>
+              </td>
+              <td className="wrap prev-status">{r.problem ? <><span className="marker" aria-hidden="true" />Quarantined: {r.problem}</> : 'Read'}</td>
             </tr>
           ))}
         </tbody>

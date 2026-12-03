@@ -131,3 +131,8 @@ th{white-space:normal}
 @media (max-width:48rem){
   th,td{padding:.45rem .4rem}
 }
+
+/* Intake preview: stacked cells, so nothing the user must check sits behind a sideways scroll */
+.prev-raw,.prev-read,.prev-status{min-width:0}
+.prev-h{color:var(--ink-2);font-size:.8125rem}
+.num-inline{font-variant-numeric:tabular-nums}

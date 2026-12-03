@@ -65,3 +65,22 @@ test('F5: 60 bad rows: the preview says how many are not listed, the case lists 
   expect(await axe(page)).toEqual([])
   await page.screenshot({path: `${EVIDENCE}/p03-quarantine-60-320.png`, fullPage: true})
 })
+
+test('F8: at 320 and 768 px the Intake preview shows the date and millimetre value the mapping produces, and the row status, without sideways scrolling', async ({page}) => {
+  await page.goto('/desk')
+  await page.getByLabel('Choose a CSV register').setInputFiles(decode('../fixtures/csv/SYNTHETIC-malformed-rows.csv'))
+  await mapBy(page, {point: 'panel', date: 'date', value: 'thickness_mm', entered: 'Synthetic panel set'})
+  const preview = page.getByRole('region', {name: 'Preview of the first rows'})
+  await expect(preview.locator('tbody tr#prev-row-6')).toContainText('Quarantined: not a valid thickness')
+  for (const width of [320, 768]) {
+    await page.setViewportSize({width, height: 800})
+    expect(await noOverflow(page), `page at ${width}`).toBe(true)
+    expect(await noInnerScroll(page), `the preview scrolls sideways at ${width}`).toBe(true)
+    expect(await horizontallyVisible(page, '.prev-read'), `the as-read cell at ${width}`).toBe(true)
+    expect(await horizontallyVisible(page, '.prev-status'), `the row status at ${width}`).toBe(true)
+    await expect(preview.locator('tbody tr#prev-row-2')).toContainText('2026-03-01')
+    await expect(preview.locator('tbody tr#prev-row-2')).toContainText('7.60 mm')
+    expect(await axe(page)).toEqual([])
+    await page.screenshot({path: `${EVIDENCE}/p03-narrow-intake-preview-${width}.png`, fullPage: true})
+  }
+})
