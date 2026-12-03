@@ -43,3 +43,9 @@
 2026-12-03 executor E1-03 T1 final: npm run test:browser runs 1,2 -> exit 0,0 (19 passed each: 9 earlier + 7 recovery + 3 two-tabs)
 2026-12-03 executor E1-03 T1: screenshots p03-{already-imported,reinterpreted,not-saved-quota,not-saved-generic,stale-same-point,stale-different-point,storage-unavailable,newer-schema}-{1440,320}.png (headless viewport emulation, not native). Query-string URLs 404 on the starter server (exact-path route list), so the "no URL switch" check uses the hash.
 2026-12-03 executor E1-03 T2 F2/F5: regression spec e2e/narrow-evidence.spec.ts written first; run against the pre-fix UI files (20b46e5) -> 2 failed (F2: "a table region scrolls sideways at 320"; F5 assertions); after fix: first run exposed a 3 px overflow of the A1 observation table at 320 (scrollWidth 289 > clientWidth 286), fixed by narrower cell padding at <=48rem; npm run test:browser -> 21 passed
+2026-12-03 executor E1-03 T2: F2/F5 repaired in commit 67de030 (regression spec e2e/narrow-evidence.spec.ts, red against 20b46e5 UI first). Finish-gate specs e2e/finish-gate.spec.ts and e2e/gate-measure.spec.ts in 953ccdf; development-run evidence committed in 793fbb3 so the tree was clean.
+2026-12-03 executor E1-03 T2 final: tested revision 793fbb31c1a010c2eebcb07458b27b34fa7d0504 (git status --porcelain empty before the run; evidence/tested-revision.txt stamped by the spec)
+2026-12-03 executor E1-03 T2 final: npm test runs 1,2,3 -> exit 0,0,0 (92 tests, 92 pass, 0 fail each)
+2026-12-03 executor E1-03 T2 final: npm run typecheck -> exit 0
+2026-12-03 executor E1-03 T2 final: npm run test:browser runs 1,2 -> exit 0,0 (27 passed each, 49.0 s)
+2026-12-03 executor E1-03 T2 final: axe 0 violations on 6 screens x 2 widths; contrast all pass (lowest: focus ring vs panel 3.05:1, target 3:1); response selection worst 37.5 ms (target 100); 10,000-row save wall 1.86 s vs 200 ms target = MISSED, reported as finding F7
