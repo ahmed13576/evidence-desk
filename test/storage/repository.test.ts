@@ -125,3 +125,25 @@ test('events come back in commit order whatever their random IDs are (regression
     assert.deepEqual(loaded.events.map(e => e.type), ['SourceReceived', 'ImportConfirmed'], 'run ' + i)
   }
 })
+
+test('review M1: after a re-map to another asset context the case lists only the contexts of the interpretations in effect', async () => {
+  const idb = idbOf()
+  const bytes = enc('p,d,v\nA,2026-03-15,7.6\n')
+  const repo = createRepository(idb)
+  const first = await repo.commitImport(null, 0, await buildDraft(bytes, 'r.csv', {...small, enteredAssetContext: 'Tank A'}), 'AR', 'Context case')
+  assert.deepEqual((await repo.loadCase(first.caseId))?.case.assetContexts, ['Tank A'])
+  await repo.commitImport(first.caseId, first.revision, await buildDraft(bytes, 'r.csv', {...small, enteredAssetContext: 'Tank B'}), 'AR')
+  const loaded = await repo.loadCase(first.caseId)
+  assert.deepEqual(loaded?.case.assetContexts, ['Tank B'], 'Tank A belonged to the superseded interpretation')
+  const other = await repo.commitImport(first.caseId, 2, await buildDraft(enc('p,d,v\nB,2026-03-16,7.5\n'), 'o.csv', {...small, enteredAssetContext: 'Tank C'}), 'AR')
+  assert.deepEqual((await repo.loadCase(first.caseId))?.case.assetContexts?.slice().sort(), ['Tank B', 'Tank C'], 'a different source adds its own context')
+  assert.equal(other.revision, 3)
+})
+
+test('review m3: commitImport recomputes the source and mapping digests and refuses a draft whose digests do not match its content', async () => {
+  const idb = idbOf()
+  const draft = await buildDraft(enc('p,d,v\nA,2026-03-15,7.6\n'), 'r.csv', small)
+  await assert.rejects(() => createRepository(idb).commitImport(null, 0, {...draft, fileDigest: 'f'.repeat(64)}, 'AR', 'X'), /digest/i)
+  await assert.rejects(() => createRepository(idb).commitImport(null, 0, {...draft, mappingDigest: 'e'.repeat(64)}, 'AR', 'X'), /digest/i)
+  assert.equal((await createRepository(idb).listCases()).length, 0, 'nothing was written')
+})

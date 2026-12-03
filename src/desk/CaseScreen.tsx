@@ -4,6 +4,7 @@ import type {LoadedCase} from '../storage/repository.ts'
 import {ObservationTable} from './ObservationTable.tsx'
 import {PointList} from './PointList.tsx'
 import {RegisterInput} from './RegisterInput.tsx'
+import {useHeadingFocus} from './focus.ts'
 import {SAMPLE_DIGEST} from './types.ts'
 import type {DeskProps, IntakeTarget, ReceivedFile} from './types.ts'
 
@@ -19,15 +20,26 @@ type State = {kind: 'loading'} | {kind: 'missing'} | {kind: 'error'; message: st
 export function CaseScreen({repo, caseId, caseName, onBack, onAdd}: Props) {
   const [state, setState] = useState<State>({kind: 'loading'})
   const [selected, setSelected] = useState('')
+  const [reloadKey, setReloadKey] = useState(0)
+  // The newest revision another tab may have committed. Checked when this tab regains attention, never polled.
+  const [latest, setLatest] = useState<number | null>(null)
   useEffect(() => {
     let live = true
     repo.loadCase(caseId).then(
       loaded => { if (live) setState(loaded ? {kind: 'ready', loaded} : {kind: 'missing'}) },
       (e: unknown) => { if (live) setState({kind: 'error', message: e instanceof Error ? e.message : 'Unknown error'}) })
     return () => { live = false }
+  }, [repo, caseId, reloadKey])
+  useEffect(() => {
+    const check = () => { repo.caseRevision(caseId).then(r => setLatest(r), () => undefined) }
+    const onVisible = () => { if (document.visibilityState === 'visible') check() }
+    addEventListener('focus', check)
+    document.addEventListener('visibilitychange', onVisible)
+    return () => { removeEventListener('focus', check); document.removeEventListener('visibilitychange', onVisible) }
   }, [repo, caseId])
 
   const loaded = state.kind === 'ready' ? state.loaded : null
+  const headingRef = useHeadingFocus<HTMLHeadingElement>(loaded !== null)
   // Only the import in effect for each source counts; superseded interpretations stay stored and are labelled below.
   const inEffect = useMemo(() => new Set(effectiveImports(loaded?.imports ?? []).map(i => i.importId)), [loaded])
   const view = useMemo(() => (loaded ? project(effectiveOccurrences(loaded.imports, loaded.occurrences)) : null), [loaded])
@@ -44,6 +56,7 @@ export function CaseScreen({repo, caseId, caseName, onBack, onAdd}: Props) {
   }
   const point = view.points.find(p => p.pointKey === selected) ?? view.points[0]
   const c = loaded.case
+  const outOfDate = latest !== null && latest !== c.revision
   const quarantined = loaded.quarantine
   const counted = quarantined.filter(q => inEffect.has(q.importId)).length
   const effective = loaded.imports.filter(i => inEffect.has(i.importId))
@@ -52,9 +65,15 @@ export function CaseScreen({repo, caseId, caseName, onBack, onAdd}: Props) {
     <>
       <p className="crumbs"><button type="button" className="linkish" onClick={onBack}>Back to cases</button></p>
       <header className="masthead">
-        <h1 className="title">{c.name}</h1>
-        <p className="identity">{c.assetContexts.join(', ')} · rev {c.revision} (current)</p>
-        <p role="status" className="status ok">Saved on this device · rev {c.revision}</p>
+        <h1 className="title" tabIndex={-1} ref={headingRef}>{c.name}</h1>
+        <p className="identity">{c.assetContexts.join(', ')} · rev {c.revision} {outOfDate ? `(out of date, now ${latest})` : '(current)'}</p>
+        {outOfDate && (
+          <div role="alert" className="status bad">
+            <p>This case changed in another tab (now revision {latest}). What you see is revision {c.revision}.</p>
+            <button type="button" onClick={() => { setLatest(null); setState({kind: 'loading'}); setReloadKey(k => k + 1) }}>Reload case</button>
+          </div>
+        )}
+        <p className="status ok">Saved on this device · rev {c.revision}</p>
         <p className="note">This browser holds the only copy of this case. Clearing site data removes it.</p>
       </header>
       <p className="counts"><strong>{view.observationCount}</strong> observed records at <strong>{view.pointCount}</strong> {view.pointCount === 1 ? 'point' : 'points'}

@@ -4,11 +4,13 @@ import {StorageFailureError} from '../storage/repository.ts'
 import {RegisterInput} from './RegisterInput.tsx'
 import {SAMPLE_URL} from './types.ts'
 import {storageReason} from './saveMessages.ts'
+import {useHeadingFocus} from './focus.ts'
 import type {DeskProps, ReceivedFile, StorageProps} from './types.ts'
 
 interface Props extends DeskProps, StorageProps {onReceive: (f: ReceivedFile) => void; onOpen: (caseId: string, caseName: string) => void; onRecheck: () => void}
 
 export function CasesScreen({repo, storage, onRecheck, onReceive, onOpen}: Props) {
+  const headingRef = useHeadingFocus<HTMLHeadingElement>(true)
   const [cases, setCases] = useState<CaseRecord[] | null>(null)
   const [problem, setProblem] = useState<{unavailable: boolean; message: string} | null>(null)
   const [fetching, setFetching] = useState(false)
@@ -36,7 +38,7 @@ export function CasesScreen({repo, storage, onRecheck, onReceive, onOpen}: Props
 
   return (
     <>
-      <header className="masthead"><h1 className="title">Evidence Desk</h1><p className="sub">Receive an inspection register and keep the evidence on this device.</p></header>
+      <header className="masthead"><h1 className="title" tabIndex={-1} ref={headingRef}>Evidence Desk</h1><p className="sub">Receive an inspection register and keep the evidence on this device.</p></header>
       <section aria-labelledby="receive-h">
         <h2 id="receive-h">Receive a register</h2>
         <div className="row">

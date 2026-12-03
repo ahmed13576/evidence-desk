@@ -34,6 +34,10 @@ export function validateMapping(m: Mapping, headers: string[], rows: CsvRecord[]
     if (!h) errs.push({field, message: `Choose the ${label} column.`})
     else if (!has(h)) errs.push({field, message: `Column "${h}" is not in this file.`})
   }
+  const lone = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/
+  for (const [field, text, label] of [['assetContext', m.enteredAssetContext, 'asset context'], ['measurementType', m.measurementType, 'measurement type'], ['sourceSystem', m.sourceSystem, 'source system']] as const) {
+    if (text && lone.test(text)) errs.push({field, message: `The ${label} contains characters that are not valid text. Retype it.`})
+  }
   need('pointLabel', c.pointLabel, 'point label')
   need('measurementDate', c.measurementDate, 'date')
   need('value', c.value, 'value')

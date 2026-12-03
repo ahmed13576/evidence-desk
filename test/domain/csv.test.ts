@@ -54,3 +54,18 @@ test('blank lines are skipped, bytes are not altered', () => {
   assert.deepEqual(r.records.map(x => x.line), [1, 3])
   assert.deepEqual(bytes, copy)
 })
+
+test('review B2: text after a closing quote is a parse error naming the line, never silently merged into the field', () => {
+  const r = parseCsv(enc('a,b\n"A-1"x,2\n'))
+  assert.equal(r.ok, false)
+  assert.match(r.ok ? '' : r.error, /line 2/)
+  assert.match(r.ok ? '' : r.error, /closing quote/)
+  assert.equal(parseCsv(enc('a,b\n"A-1" ,2\n')).ok, false, 'a space after the closing quote is also text')
+  assert.ok(parseCsv(enc('a,b\n"A-1",2\n"B ""2""",3\n')).ok, 'valid quoting still parses')
+})
+
+test('review B2: a record that is only an empty quoted field is a row, not a blank line', () => {
+  const r = parseCsv(enc('a\n""\nx\n\ny\n'))
+  assert.ok(r.ok)
+  assert.deepEqual(r.records.map(x => [x.line, x.fields[0]]), [[1, 'a'], [2, ''], [3, 'x'], [5, 'y']], 'blank physical lines are skipped, the quoted empty record is kept')
+})

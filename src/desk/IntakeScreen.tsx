@@ -6,6 +6,7 @@ import {MappingForm} from './MappingForm.tsx'
 import {PreviewTable} from './PreviewTable.tsx'
 import {QuarantineList} from './QuarantineList.tsx'
 import {TextField} from './Fields.tsx'
+import {useHeadingFocus} from './focus.ts'
 import {describeSaveFailure, storageReason} from './saveMessages.ts'
 import type {SaveProblem} from './saveMessages.ts'
 import type {DeskProps, IntakeTarget, ReceivedFile, StorageProps} from './types.ts'
@@ -14,13 +15,15 @@ interface Props extends DeskProps, StorageProps {
   file: ReceivedFile
   target: IntakeTarget | null
   onCancel: () => void
-  onSaved: (caseId: string, caseName: string) => void
+  onSaved: (caseId: string, caseName: string, revision: number) => void
 }
 
 const kib = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MiB` : `${Math.max(1, Math.round(n / 1024))} KiB`)
 
 export function IntakeScreen({repo, storage, file, target, onCancel, onSaved}: Props) {
   const info = useMemo(() => readHeaders(file.bytes), [file])
+  const headingRef = useHeadingFocus<HTMLHeadingElement>(true)
+  const [readError, setReadError] = useState<string | null>(null)
   const [mapping, setMapping] = useState<Mapping>(emptyMapping)
   const [draft, setDraft] = useState<Draft | null>(null)
   const [touched, setTouched] = useState<ReadonlySet<string>>(new Set())
@@ -36,7 +39,9 @@ export function IntakeScreen({repo, storage, file, target, onCancel, onSaved}: P
 
   useEffect(() => {
     let live = true
-    buildDraft(file.bytes, file.fileName, mapping).then(d => { if (live) setDraft(d) })
+    setReadError(null)
+    buildDraft(file.bytes, file.fileName, mapping).then(d => { if (live) setDraft(d) },
+      (e: unknown) => { if (live) setReadError(e instanceof Error ? e.message : 'Unknown error') })
     return () => { live = false }
   }, [file, mapping])
 
@@ -50,6 +55,7 @@ export function IntakeScreen({repo, storage, file, target, onCancel, onSaved}: P
 
   const reasons: string[] = []
   if (!info.ok) reasons.push(info.error)
+  else if (readError) reasons.push(`This register could not be read with these settings: ${readError}`)
   else if (!current) reasons.push('The file is still being read.')
   else {
     reasons.push(...current.fileErrors, ...current.mappingErrors.map(e => e.message))
@@ -68,7 +74,7 @@ export function IntakeScreen({repo, storage, file, target, onCancel, onSaved}: P
       if (done.outcome === 'already-imported') {
         setAlready(`Already imported as import ${done.existing?.importNumber} on ${new Date(done.existing?.importedAt ?? '').toLocaleDateString('en-CA')}. Nothing was added.`)
         setSaving(false)
-      } else onSaved(done.caseId, target?.caseName ?? caseName.trim())
+      } else onSaved(done.caseId, target?.caseName ?? caseName.trim(), done.revision)
     } catch (e) {
       setProblem(describeSaveFailure(e))
       setSaving(false)
@@ -90,7 +96,7 @@ export function IntakeScreen({repo, storage, file, target, onCancel, onSaved}: P
     <>
       <p className="crumbs"><button type="button" className="linkish" onClick={onCancel}>{target ? `Back to ${target.caseName}` : 'Back to cases'}</button></p>
       <header className="masthead">
-        <h1 className="title">Confirm how this register is read</h1>
+        <h1 className="title" tabIndex={-1} ref={headingRef}>Confirm how this register is read</h1>
         <p className="identity">{target ? <>Adding to case <strong>{target.caseName}</strong> · rev {revision} (current)</> : 'New case'} · {file.fileName} · {kib(file.bytes.length)}</p>
       </header>
       {!info.ok ? (
@@ -102,7 +108,7 @@ export function IntakeScreen({repo, storage, file, target, onCancel, onSaved}: P
           <section aria-labelledby="map-h">
             <h2 id="map-h">Columns, units and dates</h2>
             <p className="hint">{info.headers.length} columns, {info.rowCount} data rows. Nothing is guessed: choose each column and the date format.</p>
-            <MappingForm headers={info.headers} mapping={mapping} onChange={m => { setAlready(null); setMapping(m) }} errors={errors} touch={touch} dateNote={dateNote} />
+            <MappingForm headers={info.headers} mapping={mapping} onChange={m => { setAlready(null); setConfirmed(false); setMapping(m) }} errors={errors} touch={touch} dateNote={dateNote} />
           </section>
           <section aria-labelledby="prev-h">
             <h2 id="prev-h">Preview</h2>

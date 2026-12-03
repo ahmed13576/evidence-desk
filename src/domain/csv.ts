@@ -20,28 +20,33 @@ export function scanCsv(text: string): CsvResult {
   let line = 1
   let recordLine = 1
   let quoted = false
+  let closed = false // the previous character closed a quoted value: only a comma, a line break or the end may follow
+  let sawQuote = false // this record had a quoted value, so a lone empty field is data, not a blank line
   let quoteLine = 1
   let i = 0
   const n = text.length
   const endRecord = () => {
     fields.push(field)
-    if (!(fields.length === 1 && fields[0] === '')) records.push({fields, line: recordLine})
+    if (!(fields.length === 1 && fields[0] === '' && !sawQuote)) records.push({fields, line: recordLine})
     fields = []
     field = ''
+    sawQuote = false
+    closed = false
   }
   while (i < n) {
     const c = text[i]
     if (quoted) {
       if (c === '"') {
         if (text[i + 1] === '"') { field += '"'; i += 2; continue }
-        quoted = false; i++; continue
+        quoted = false; closed = true; i++; continue
       }
       if (c === '\r') { field += '\r'; if (text[i + 1] === '\n') { field += '\n'; i++ } ; line++; i++; continue }
       if (c === '\n') line++
       field += c; i++; continue
     }
-    if (c === '"' && field === '') { quoted = true; quoteLine = line; i++; continue }
-    if (c === ',') { fields.push(field); field = ''; i++; continue }
+    if (closed && c !== ',' && c !== '\r' && c !== '\n') return {ok: false, error: `Unexpected text after a closing quote on line ${line}. A quoted value must end the field.`}
+    if (c === '"' && field === '') { quoted = true; sawQuote = true; quoteLine = line; i++; continue }
+    if (c === ',') { fields.push(field); field = ''; closed = false; i++; continue }
     if (c === '\r' || c === '\n') {
       if (c === '\r' && text[i + 1] === '\n') i++
       i++

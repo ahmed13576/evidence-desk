@@ -1,6 +1,8 @@
 import {DB_NAME, DB_VERSION, STORES, upgrade} from './schema.ts'
 import type {CaseRecord, EventRecord, ImportRecord, SourceRecord, StoreName} from './schema.ts'
-import {mappingJson} from '../domain/mapping.ts'
+import {mappingDigest, mappingJson} from '../domain/mapping.ts'
+import {sha256Hex} from '../domain/keys.ts'
+import {effectiveImports} from '../domain/projection.ts'
 import type {Draft, Occurrence, QuarantineEntry} from '../domain/types.ts'
 import {announceStall, readFaults} from './faults.ts'
 
@@ -149,6 +151,9 @@ export function createRepository(idb: IDBFactory | undefined, options: Repositor
       const actor = actorLabel.trim()
       if (!actor) throw new Error('Enter a label for who is saving this (an entered label, not an authenticated identity).')
       if (caseId === null && !caseName?.trim()) throw new Error('Enter a case name.')
+      // Recomputed here, outside the transaction (an await on crypto inside one would let it close): a draft never carries a digest it does not match.
+      if ((await sha256Hex(draft.bytes)) !== draft.fileDigest) throw new Error('This draft cannot be saved: its source digest does not match its bytes.')
+      if ((await mappingDigest(draft.mapping)) !== draft.mappingDigest) throw new Error('This draft cannot be saved: its mapping digest does not match its mapping.')
       let writes = 0
       return transact('readwrite', async tx => {
         const put = async (store: StoreName, value: unknown) => {
@@ -166,7 +171,8 @@ export function createRepository(idb: IDBFactory | undefined, options: Repositor
         const id = existing?.caseId ?? crypto.randomUUID()
         const revision = current + 1
         const now = new Date().toISOString()
-        const sameBytes = existing ? (await all<ImportRecord>(tx, 'imports', id)).filter(i => i.digest === draft.fileDigest) : []
+        const prior = existing ? await all<ImportRecord>(tx, 'imports', id) : []
+        const sameBytes = prior.filter(i => i.digest === draft.fileDigest)
         const inEffect = sameBytes.reduce<ImportRecord | null>((a, i) => (a && a.mappingVersion >= i.mappingVersion ? a : i), null)
         if (inEffect && inEffect.mappingDigest === draft.mappingDigest) {
           // Same bytes, same interpretation as the one in effect: nothing is written, no event is appended, the revision stays.
@@ -176,16 +182,18 @@ export function createRepository(idb: IDBFactory | undefined, options: Repositor
         const mappingVersion = (inEffect?.mappingVersion ?? 0) + 1
         const hasSource = existing ? (await req(tx.objectStore('sources').get([id, draft.fileDigest]))) !== undefined : false
         const importId = crypto.randomUUID()
-        const contexts = [...new Set([...(existing?.assetContexts ?? []), ...draft.assetContexts])]
+        const record: ImportRecord = {importId, caseId: id, fileName: draft.fileName, size: draft.size, digest: draft.fileDigest, mappingJson: mappingJson(draft.mapping),
+          mappingDigest: draft.mappingDigest, mappingVersion, parserSchemaVersion: draft.parserSchemaVersion,
+          identitySchemaVersion: draft.mapping.identitySchemaVersion, occurrenceCount: draft.occurrences.length, quarantineCount: draft.quarantine.length,
+          revision, importedAt: now, assetContexts: draft.assetContexts}
+        // Only the interpretations in effect describe the case: a superseded mapping's asset context is history, not identity.
+        const contexts = [...new Set(effectiveImports([...prior, record]).flatMap(i => i.assetContexts))]
         await put('cases', {caseId: id, name: existing?.name ?? caseName!.trim(), assetContexts: contexts, revision, importCount: (existing?.importCount ?? 0) + 1,
           createdAt: existing?.createdAt ?? now, updatedAt: now, schemaVersion: 1} satisfies CaseRecord)
         if (!hasSource) {
           await put('sources', {caseId: id, digest: draft.fileDigest, fileName: draft.fileName, size: draft.size, bytes: draft.bytes, receivedAt: now} satisfies SourceRecord)
         }
-        await put('imports', {importId, caseId: id, fileName: draft.fileName, size: draft.size, digest: draft.fileDigest, mappingJson: mappingJson(draft.mapping),
-          mappingDigest: draft.mappingDigest, mappingVersion, parserSchemaVersion: draft.parserSchemaVersion,
-          identitySchemaVersion: draft.mapping.identitySchemaVersion, occurrenceCount: draft.occurrences.length, quarantineCount: draft.quarantine.length,
-          revision, importedAt: now} satisfies ImportRecord)
+        await put('imports', record)
         let seq = 0
         const event = (type: EventRecord['type'], refs: string[]): EventRecord =>
           ({seq: seq++, eventId: crypto.randomUUID(), caseId: id, type, expectedRevision, resultingRevision: revision, actorLabel: actor, timestamp: now, refs})
@@ -222,7 +230,11 @@ export function createRepository(idb: IDBFactory | undefined, options: Repositor
       }
     },
     caseRevision: caseId => transact('readonly', async tx => (await req<CaseRecord | undefined>(tx.objectStore('cases').get(caseId)))?.revision ?? null),
-    readSource: (caseId, digest) => transact('readonly', async tx => (await req<SourceRecord | undefined>(tx.objectStore('sources').get([caseId, digest])))?.bytes ?? null),
+    async readSource(caseId, digest) {
+      const bytes = await transact('readonly', async tx => (await req<SourceRecord | undefined>(tx.objectStore('sources').get([caseId, digest])))?.bytes ?? null)
+      if (bytes && (await sha256Hex(bytes)) !== digest) throw new Error('The stored source no longer matches its digest.')
+      return bytes
+    },
     counts: () => transact('readonly', async tx => {
       const out = {} as Record<StoreName, number>
       for (const s of STORES) out[s] = await req(tx.objectStore(s).count())

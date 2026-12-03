@@ -13,6 +13,8 @@ export interface ImportRecord {
   importId: string; caseId: string; fileName: string; size: number; digest: string; mappingJson: string; mappingDigest: string
   mappingVersion: number; parserSchemaVersion: number; identitySchemaVersion: string
   occurrenceCount: number; quarantineCount: number; revision: number; importedAt: string
+  /** Asset contexts of this import's occurrences. The case lists only the contexts of imports in effect. */
+  assetContexts: string[]
 }
 export interface EventRecord {
   /** Position of this event within its transaction. Event IDs are random UUIDs, so order must never depend on key order. */
