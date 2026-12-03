@@ -20,3 +20,8 @@
 2026-12-03 executor T2: red run (repository.ts absent) -> node --test test/storage: ERR_MODULE_NOT_FOUND; then implemented schema.ts and repository.ts
 2026-12-03 executor T2: npm test -> exit 0, tests 58 pass 58 fail 0 (49 + 9 storage)
 2026-12-03 executor T2: npm run typecheck -> exit 0
+2026-12-03 executor T3: skills loaded via load_resource: frontend-ui-engineering, apple-design, emil-design-eng
+2026-12-03 executor T3: first npm run test:browser run -> 1 failed: axe landmark-unique (duplicate region/section names "Imports", "Observations at A5"); fixed by naming scroll regions "... table"
+2026-12-03 executor T3: npm test -> exit 0, tests 58 pass 58 fail 0
+2026-12-03 executor T3: npm run typecheck -> exit 0
+2026-12-03 executor T3: npm run test:browser -- e2e/receive.spec.ts -> exit 0, 1 passed (headless shell, 2.5s); axe violations [] on intake and case screens; no CSP violation, no console error; screenshots p01-reopened-1440.png and p01-reopened-320.png (viewport emulation, not native)

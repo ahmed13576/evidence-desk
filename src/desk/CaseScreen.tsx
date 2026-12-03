@@ -1,0 +1,101 @@
+import {useEffect, useMemo, useState} from 'react'
+import type {ChangeEvent} from 'react'
+import {project} from '../domain/projection.ts'
+import type {LoadedCase} from '../storage/repository.ts'
+import {ObservationTable} from './ObservationTable.tsx'
+import {PointList} from './PointList.tsx'
+import {readFile} from './files.ts'
+import {SAMPLE_DIGEST} from './types.ts'
+import type {DeskProps, IntakeTarget, ReceivedFile} from './types.ts'
+
+interface Props extends DeskProps {
+  caseId: string
+  caseName?: string
+  onBack: () => void
+  onAdd: (file: ReceivedFile, target: IntakeTarget) => void
+}
+
+type State = {kind: 'loading'} | {kind: 'missing'} | {kind: 'error'; message: string} | {kind: 'ready'; loaded: LoadedCase}
+
+export function CaseScreen({repo, caseId, caseName, onBack, onAdd}: Props) {
+  const [state, setState] = useState<State>({kind: 'loading'})
+  const [selected, setSelected] = useState('')
+  useEffect(() => {
+    let live = true
+    repo.loadCase(caseId).then(
+      loaded => { if (live) setState(loaded ? {kind: 'ready', loaded} : {kind: 'missing'}) },
+      (e: unknown) => { if (live) setState({kind: 'error', message: e instanceof Error ? e.message : 'Unknown error'}) })
+    return () => { live = false }
+  }, [repo, caseId])
+
+  const loaded = state.kind === 'ready' ? state.loaded : null
+  const view = useMemo(() => (loaded ? project(loaded.occurrences) : null), [loaded])
+  const importNames = useMemo(() => new Map((loaded?.imports ?? []).map(i => [i.importId, i.fileName])), [loaded])
+
+  if (state.kind === 'loading') return <p role="status" className="status">Opening {caseName ?? 'case'}</p>
+  if (state.kind !== 'ready' || !loaded || !view) {
+    return (
+      <>
+        <p className="crumbs"><button type="button" className="linkish" onClick={onBack}>Back to cases</button></p>
+        <p role="alert" className="status bad">{state.kind === 'missing' ? 'This case is not in this browser.' : `The case could not be opened: ${state.kind === 'error' ? state.message : ''}`}</p>
+      </>
+    )
+  }
+  const point = view.points.find(p => p.pointKey === selected) ?? view.points[0]
+  const c = loaded.case
+  const add = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (file) onAdd(await readFile(file), {caseId: c.caseId, caseName: c.name, revision: c.revision})
+  }
+  const quarantined = loaded.quarantine
+
+  return (
+    <>
+      <p className="crumbs"><button type="button" className="linkish" onClick={onBack}>Back to cases</button></p>
+      <header className="masthead">
+        <h1 className="title">{c.name}</h1>
+        <p className="identity">{c.assetContexts.join(', ')} · rev {c.revision} (current)</p>
+        <p role="status" className="status ok">Saved on this device · rev {c.revision}</p>
+        <p className="note">This browser holds the only copy of this case. Clearing site data removes it.</p>
+      </header>
+      <p className="counts"><strong>{view.observationCount}</strong> observed records at <strong>{view.pointCount}</strong> points
+        {view.conflictCount > 0 && <> · {view.conflictCount} with competing values</>}{quarantined.length > 0 && <> · {quarantined.length} rows quarantined</>}</p>
+      {loaded.imports.some(i => i.digest === SAMPLE_DIGEST) && (
+        <p className="attribution">Data: A. Pudar (2025), Appendix A, WBT-S6 (<a href="https://doi.org/10.5281/zenodo.16780668">dataset and attribution</a>),
+          licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Dates are normalized to ISO format.</p>
+      )}
+      <section aria-labelledby="imp-h">
+        <h2 id="imp-h">Imports</h2>
+        <div className="scroll" role="region" aria-label="Imports table" tabIndex={0}>
+          <table>
+            <thead><tr><th scope="col">File</th><th scope="col">SHA-256 of the source bytes</th><th scope="col" className="num">Read</th><th scope="col" className="num">Quarantined</th><th scope="col" className="num">Mapping</th></tr></thead>
+            <tbody>{loaded.imports.map(i => (
+              <tr key={i.importId}><td className="wrap">{i.fileName}</td><td className="wrap mono">{i.digest}</td><td className="num">{i.occurrenceCount}</td>
+                <td className="num">{i.quarantineCount}</td><td className="num">v{i.mappingVersion}</td></tr>))}</tbody>
+          </table>
+        </div>
+        <div className="field add"><label htmlFor="add-file">Add a register to this case</label><input id="add-file" type="file" accept=".csv,text/csv" onChange={add} /></div>
+      </section>
+      <section aria-labelledby="pts-h" className="desk-grid">
+        <h2 id="pts-h">Points</h2>
+        {point ? (
+          <>
+            <PointList points={view.points} selected={point.pointKey} onSelect={setSelected} />
+            <div className="detail"><h3 className="point-title">{point.assetContext} / {point.pointLabel}</h3><ObservationTable point={point} importNames={importNames} /></div>
+          </>
+        ) : <p className="empty">No observed records. Every row in this case was quarantined.</p>}
+      </section>
+      {quarantined.length > 0 && (
+        <section aria-labelledby="q-h">
+          <h2 id="q-h">Quarantined rows</h2>
+          <p className="hint">These rows are kept with the case and excluded from the counts above.</p>
+          <div className="scroll" role="region" aria-label="Quarantined rows table" tabIndex={0}>
+            <table><thead><tr><th scope="col" className="num">Line</th><th scope="col">Reason</th><th scope="col">Row as received</th></tr></thead>
+              <tbody>{quarantined.map(q => <tr key={q.id}><td className="num">{q.line}</td><td>{q.reason}</td><td className="wrap">{q.rawFields.join(', ')}</td></tr>)}</tbody></table>
+          </div>
+        </section>
+      )}
+    </>
+  )
+}
