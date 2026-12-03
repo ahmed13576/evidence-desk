@@ -80,6 +80,11 @@ test('P-17 is blocked until an asset context is entered; after reload the confli
 
   await page.getByLabel('Or enter the asset context for every row').fill('Synthetic panel set')
   await expect(page.locator('#f-asset-err')).toHaveCount(0)
+  // Review B1: entering the context changed the interpretation, so the earlier confirmation no longer stands and must be given again.
+  await expect(page.getByLabel('I have checked how these columns, dates and units are read')).not.toBeChecked()
+  await expect(save).toBeDisabled()
+  await expect(page.locator('#save-reason')).toContainText('Confirm that you checked how the columns, dates and units are read')
+  await page.getByLabel('I have checked how these columns, dates and units are read').check()
   await expect(page.locator('#save-reason')).toContainText('Ready: 4 observed records will be saved')
   await save.click()
   await expect(page.getByText('Saved on this device · rev 1')).toBeVisible()
